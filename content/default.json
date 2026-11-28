@@ -1,0 +1,230 @@
+{
+  "settings": {
+    "currentEventId": "2026",
+    "capacity": 100,
+    "registration": {
+      "open": false,
+      "deadline": "",
+      "finalLink": "",
+      "tickets": [
+        {
+          "id": "student",
+          "label": "دانشجویی",
+          "price": "",
+          "labelEn": "Student"
+        },
+        {
+          "id": "regular",
+          "label": "آزاد",
+          "price": "",
+          "labelEn": "Regular"
+        }
+      ]
+    },
+    "contact": {
+      "email": "tedxsut@gmail.com",
+      "telegram": "@Tedxsutinfo"
+    },
+    "social": [
+      {
+        "label": "اینستاگرام",
+        "handle": "@tedx.sut",
+        "url": "https://instagram.com/tedx.sut",
+        "labelEn": "Instagram"
+      },
+      {
+        "label": "تلگرام",
+        "handle": "@TEDxSUT",
+        "url": "https://t.me/TEDxSUT",
+        "labelEn": "Telegram"
+      },
+      {
+        "label": "لینکدین",
+        "handle": "TEDxSUT",
+        "url": "https://linkedin.com/company/tedxsut",
+        "labelEn": "LinkedIn"
+      }
+    ]
+  },
+  "faq": [
+    {
+      "q": "TEDx چیست و چه نسبتی با TED دارد؟",
+      "a": "TED سازمانی غیرانتفاعی است که با سخنرانی‌های کوتاه و اثرگذار شناخته می‌شود. TEDx برنامه‌ای است که به گروه‌های محلی اجازه می‌دهد با لایسنس TED رویدادی مستقل در همان قالب برگزار کنند. TEDxSUT را تیمی داوطلب از دانشجویان و فارغ‌التحصیلان شریف برگزار می‌کند و رویدادی رسمی از طرف خود TED نیست.",
+      "qEn": "What is TEDx, and how is it related to TED?",
+      "aEn": "TED is a nonprofit known for short, powerful talks. TEDx is a program that lets local groups organize independent events in the same format under a free license from TED. TEDxSUT is run by a volunteer team of Sharif students and alumni; it is not an event organized by TED itself."
+    },
+    {
+      "q": "چرا ثبت‌نام دو مرحله‌ای است؟",
+      "a": "ظرفیت رویدادهای دانشگاهی TEDx طبق قوانین TED محدود است، اما تعداد متقاضیان هر سال چند برابر این ظرفیت بوده است. به جای «هر که زودتر رسید»، ترجیح می‌دهیم سالن را با جمعی متنوع و درگیر با ایده‌ها پر کنیم؛ پس اول فرم را پر می‌کنید و بعد از بررسی، از منتخبان دعوت می‌کنیم.",
+      "qEn": "Why is registration in two stages?",
+      "aEn": "Under TED's rules, university TEDx events have a capped audience, yet we receive several times more applications than seats every year. Instead of first-come-first-served, we'd rather fill the room with a diverse, engaged group — so you apply first, and after review we invite the selected applicants."
+    },
+    {
+      "q": "پر کردن فرم هزینه دارد؟",
+      "a": "نه. فرم ثبت‌نام رایگان است. پرداخت فقط برای افرادی است که انتخاب می‌شوند و در مرحله‌ی ثبت‌نام نهایی بلیت تهیه می‌کنند.",
+      "qEn": "Does applying cost anything?",
+      "aEn": "No. The application is free. Only selected applicants pay, when they buy a ticket during final registration."
+    },
+    {
+      "q": "بر چه اساسی انتخاب می‌کنید؟",
+      "a": "دنبال رزومه‌ی خاص یا رشته‌ی مشخصی نیستیم. پاسخ سؤال «چرا می‌خواهید حاضر باشید؟» برای ما مهم‌ترین بخش فرم است. تلاش می‌کنیم ترکیبی از دانشجوها، متخصص‌ها و آدم‌هایی با زمینه‌ها و نگاه‌های متفاوت کنار هم باشند.",
+      "qEn": "How do you select attendees?",
+      "aEn": "We aren't looking for a particular résumé or field. Your answer to \"Why do you want to attend?\" matters most to us. We aim for a mix of students, professionals and people with different backgrounds and perspectives."
+    },
+    {
+      "q": "کی از نتیجه باخبر می‌شوم؟",
+      "a": "بعد از بسته شدن فرم، درخواست‌ها بررسی می‌شوند و به منتخبان ایمیل دعوت ارسال می‌شود. پوشه‌ی Spam ایمیلتان را هم چک کنید. زمان دقیق در اینستاگرام و تلگرام TEDxSUT اعلام می‌شود.",
+      "qEn": "When will I hear back?",
+      "aEn": "Once applications close, we review them and email invitations to those selected. Please check your spam folder too. Exact dates are announced on TEDxSUT's Instagram and Telegram."
+    },
+    {
+      "q": "می‌توانم دعوت‌نامه یا کدم را به کس دیگری بدهم؟",
+      "a": "خیر. هر کد به نام یک نفر صادر می‌شود و فقط یک بار قابل استفاده است. اگر خودتان نمی‌توانید بیایید، به ما خبر بدهید تا جای شما به نفر بعدی برسد.",
+      "qEn": "Can I give my invitation or code to someone else?",
+      "aEn": "No. Each code is issued to one person and can be used only once. If you can't make it, let us know so your seat can go to someone else."
+    },
+    {
+      "q": "بلیت دانشجویی برای چه کسانی است؟",
+      "a": "برای دانشجویان در حال تحصیل هر دانشگاهی، نه فقط شریف. ممکن است هنگام ورود کارت دانشجویی معتبر از شما خواسته شود.",
+      "qEn": "Who can buy a student ticket?",
+      "aEn": "Current students of any university — not only Sharif. You may be asked to show a valid student ID at the entrance."
+    },
+    {
+      "q": "سخنرانی‌ها منتشر می‌شوند؟",
+      "a": "بله. ویدئوی سخنرانی‌ها پس از ویرایش، طبق سیاست انتشار TEDx، در کانال یوتیوب رسمی TEDx منتشر می‌شود و لینکش را در صفحه‌ی همان دوره در این سایت می‌گذاریم.",
+      "qEn": "Will the talks be published?",
+      "aEn": "Yes. After editing, talks are published on the official TEDx YouTube channel in line with TEDx publishing policy, and we link them on that edition's page on this site."
+    },
+    {
+      "q": "می‌خواهم سخنرانی را پیشنهاد کنم یا داوطلب همکاری باشم.",
+      "a": "خوشحال می‌شویم. ایده‌تان را با معرفی کوتاه فرد یا سوابق خودتان به ایمیل TEDxSUT بفرستید یا در تلگرام پیام بدهید.",
+      "qEn": "I'd like to suggest a speaker or volunteer.",
+      "aEn": "We'd love to hear from you. Send a short introduction of the person or your background to TEDxSUT's email, or message us on Telegram."
+    },
+    {
+      "q": "برای حمایت مالی از رویداد با چه کسی صحبت کنم؟",
+      "a": "از طریق ایمیل یا تلگرام پشتیبانی با ما در تماس باشید تا بسته‌های حمایت را برایتان بفرستیم.",
+      "qEn": "Who do I talk to about sponsoring the event?",
+      "aEn": "Reach out via email or Telegram support and we'll send you our partnership packages."
+    }
+  ],
+  "events": [
+    {
+      "id": "2026",
+      "published": true,
+      "title": "TEDxSUT 2026",
+      "yearFa": "۱۴۰۵",
+      "themeEn": "",
+      "themeFa": "",
+      "date": "",
+      "time": "",
+      "venue": "دانشگاه صنعتی شریف",
+      "mapUrl": "https://maps.google.com/?q=Sharif+University+of+Technology",
+      "intro": "",
+      "cover": "",
+      "speakers": [],
+      "gallery": [],
+      "sponsors": [],
+      "team": [],
+      "venueEn": "Sharif University of Technology"
+    },
+    {
+      "id": "2025",
+      "published": true,
+      "title": "TEDxSUT 2025",
+      "yearFa": "۱۴۰۴",
+      "themeEn": "Where the light gets in",
+      "themeFa": "جایی که نور وارد می‌شود",
+      "date": "",
+      "time": "",
+      "venue": "دانشگاه صنعتی شریف",
+      "mapUrl": "",
+      "intro": "TEDxSUT 2025 با تم «جایی که نور وارد می‌شود» برگزار شد؛ درباره‌ی ترک‌ها، شکست‌ها و لحظه‌هایی که از دلشان نور راه پیدا می‌کند.",
+      "cover": "",
+      "speakers": [],
+      "gallery": [],
+      "sponsors": [],
+      "team": [],
+      "venueEn": "Sharif University of Technology",
+      "introEn": "TEDxSUT 2025 explored the theme \"Where the light gets in\" — about cracks, failures, and the moments when light finds its way through them."
+    },
+    {
+      "id": "2024",
+      "published": true,
+      "title": "TEDxSUT 2024",
+      "yearFa": "۱۴۰۳",
+      "themeEn": "",
+      "themeFa": "",
+      "date": "",
+      "time": "",
+      "venue": "دانشگاه صنعتی شریف",
+      "mapUrl": "",
+      "intro": "",
+      "cover": "",
+      "speakers": [],
+      "gallery": [],
+      "sponsors": [],
+      "team": [],
+      "venueEn": "Sharif University of Technology"
+    },
+    {
+      "id": "2023",
+      "published": true,
+      "title": "TEDxSUT 2023",
+      "yearFa": "۱۴۰۲",
+      "themeEn": "",
+      "themeFa": "",
+      "date": "پنجشنبه ۷ دی ۱۴۰۲",
+      "time": "۸ تا ۱۶",
+      "venue": "دانشگاه صنعتی شریف، سالن استاد ربیعی",
+      "mapUrl": "",
+      "intro": "",
+      "cover": "",
+      "speakers": [],
+      "gallery": [],
+      "sponsors": [],
+      "team": [],
+      "venueEn": "Sharif University of Technology, Rabiei Hall",
+      "dateEn": "Thursday, December 28, 2023",
+      "timeEn": "8:00–16:00"
+    },
+    {
+      "id": "women",
+      "published": false,
+      "title": "TEDxSUTWomen",
+      "yearFa": "",
+      "themeEn": "",
+      "themeFa": "",
+      "date": "",
+      "time": "",
+      "venue": "دانشگاه صنعتی شریف",
+      "mapUrl": "",
+      "intro": "",
+      "cover": "",
+      "speakers": [],
+      "gallery": [],
+      "sponsors": [],
+      "team": [],
+      "venueEn": "Sharif University of Technology"
+    },
+    {
+      "id": "2019",
+      "published": false,
+      "title": "TEDxSUT 2019",
+      "yearFa": "۱۳۹۸",
+      "themeEn": "",
+      "themeFa": "",
+      "date": "",
+      "time": "",
+      "venue": "دانشگاه صنعتی شریف",
+      "mapUrl": "",
+      "intro": "",
+      "cover": "",
+      "speakers": [],
+      "gallery": [],
+      "sponsors": [],
+      "team": [],
+      "venueEn": "Sharif University of Technology"
+    }
+  ]
+}

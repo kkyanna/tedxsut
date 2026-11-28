@@ -12,25 +12,23 @@
 <meta property="og:description" content="حامیان رویداد تدکس دانشگاه صنعتی شریف.">
 <meta property="og:url" content="https://tedxsut.com/sponsors">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="fa_IR">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/Vazirmatn-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;var q=new URLSearchParams(location.search).get("lang"),l=q||localStorage.getItem("lang");if(l==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}}catch(e){}</script>
 </head>
-<body>
+<body data-page="sponsors" data-title-en="Partners | TEDxSUT">
+<a class="skip" href="#main">Skip</a>
 <div id="site-header"></div>
 
-<main><section><div class="wrap">
-  <div class="sec-head"><span class="eyebrow">با سپاس</span><h1 class="sec-title">حامیان TEDxSUT</h1>
-  <p class="sec-sub">برگزاری این رویداد بدون همراهی حامیانمان ممکن نبود.</p></div>
+<main id="main"><section><div class="wrap">
+  <div class="sec-head"><span class="eyebrow" data-i18n="sp.eyebrow">با سپاس</span><h1 class="sec-title" data-i18n="sp.title">حامیان TEDxSUT</h1>
+  <p class="sec-sub" data-i18n="sp.sub">برگزاری این رویداد بدون همراهی حامیانمان ممکن نبود.</p></div>
   <div id="sponsors"></div>
-  <div class="notice" style="margin-top:40px">برای حمایت از TEDxSUT با ما در ارتباط باشید: <a class="purple ltr" data-email></a></div>
+  <div class="notice" style="margin-top:40px"><span data-i18n="sp.contact">برای حمایت از TEDxSUT با ما در ارتباط باشید:</span> <a class="purple ltr" data-email></a></div>
 </div></section></main>
 <div id="site-footer"></div>
-<script src="/assets/data.js"></script>
+<script src="/assets/i18n.js"></script>
 <script src="/assets/main.js"></script>
 </body>
 </html>

@@ -1,15 +1,25 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    { "source": "/events/:id", "destination": "/event" }
+  ],
   "redirects": [
     { "source": "/contact", "destination": "/links", "permanent": false },
-    { "source": "/follow", "destination": "/links", "permanent": false }
+    { "source": "/follow", "destination": "/links", "permanent": false },
+    { "source": "/2025", "destination": "/events/2025", "permanent": false }
   ],
+  "functions": {
+    "api/**/*.js": { "includeFiles": "content/**" }
+  },
   "headers": [
     { "source": "/(.*)", "headers": [
-      { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
       { "key": "X-Content-Type-Options", "value": "nosniff" },
-      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
-    ] }
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+      { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+    ] },
+    { "source": "/(.*)\\.html", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
+    { "source": "/assets/fonts/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/admin(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }, { "key": "Cache-Control", "value": "no-store" }] }
   ]
 }

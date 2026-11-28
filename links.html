@@ -12,31 +12,29 @@
 <meta property="og:description" content="همه‌ی لینک‌های TEDxSUT در یک صفحه.">
 <meta property="og:url" content="https://tedxsut.com/links">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="fa_IR">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/Vazirmatn-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;var q=new URLSearchParams(location.search).get("lang"),l=q||localStorage.getItem("lang");if(l==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}}catch(e){}</script>
 </head>
-<body>
+<body data-page="links" data-title-en="Follow us | TEDxSUT">
+<a class="skip" href="#main">Skip</a>
 <div id="site-header"></div>
 
-<main class="links">
-  <div class="logo">TED<b class="red">x</b>SUT</div>
-  <p style="color:var(--muted)">تدکس دانشگاه صنعتی شریف</p>
-  <h2>رویداد امسال</h2>
-  <a class="link-btn primary" href="/register">پیش‌ثبت‌نام<span>←</span></a>
-  <a class="link-btn" href="/">سایت TEDxSUT<span>←</span></a>
-  <h2>شبکه‌های اجتماعی و تماس</h2>
+<main id="main" class="links">
+  <div class="logo"><b>TEDx</b>SUT</div>
+  <p style="color:var(--muted)" data-i18n="links.sub">تدکس دانشگاه صنعتی شریف</p>
+  <h2 data-i18n="links.event">رویداد امسال</h2>
+  <a class="link-btn primary" href="/register"><span data-i18n="links.register">ثبت‌نام</span><span class="arr" aria-hidden="true"></span></a>
+  <a class="link-btn" href="/"><span data-i18n="links.site">سایت TEDxSUT</span><span class="arr" aria-hidden="true"></span></a>
+  <h2 data-i18n="links.social">شبکه‌های اجتماعی و تماس</h2>
   <div id="social-list"></div>
-  <h2>بیشتر</h2>
-  <a class="link-btn" href="/2025">TEDxSUT 2025<span>←</span></a>
-  <a class="link-btn" href="/sponsors">حامیان<span>←</span></a>
+  <h2 data-i18n="links.more">بیشتر</h2>
+  <a class="link-btn" href="/events"><span data-i18n="links.events">رویدادهای گذشته</span><span class="arr" aria-hidden="true"></span></a>
+  <a class="link-btn" href="/sponsors"><span data-i18n="links.sponsors">حامیان</span><span class="arr" aria-hidden="true"></span></a>
 </main>
 <div id="site-footer"></div>
-<script src="/assets/data.js"></script>
+<script src="/assets/i18n.js"></script>
 <script src="/assets/main.js"></script>
 </body>
 </html>

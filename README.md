@@ -1,32 +1,23 @@
 # TEDxSUT
 
-وب‌سایت تدکس دانشگاه صنعتی شریف — HTML/CSS/JS ساده، بدون build، روی Vercel.
+وب‌سایت دو زبانه‌ی (فارسی/انگلیسی) تدکس دانشگاه صنعتی شریف، با پنل مدیریت. روی Vercel.
 
-## صفحه‌ها
-| آدرس | فایل | محتوا |
-|---|---|---|
-| `/` | `index.html` | هدر، مسیر ثبت‌نام دومرحله‌ای، درباره، سخنرانان، بلیت‌ها، معرفی ۲۰۲۵، سؤالات متداول |
-| `/register` | `register.html` | فرم پیش‌ثبت‌نام |
-| `/2025` | `2025.html` | سخنرانان ۲۰۲۵ با لینک یوتیوب + گالری |
-| `/sponsors` | `sponsors.html` | لوگو و لینک حامیان (طبق گایدلاین TED، جدا از صفحه‌ی اصلی) |
-| `/team` | `team.html` | تیم (لینکش وقتی در منو می‌آید که حداقل یک عضو در `data.js` باشد) |
-| `/links` | `links.html` | صفحه‌ی لینک‌ها (لینک‌تری) با آدرس ثابت برای QR — `/contact` هم به این‌جا می‌آید |
+- **صفحه‌ها:** `/` · `/register` · `/events` · `/events/<id>` · `/sponsors` · `/team` · `/faq` · `/links` (لینک‌تری برای QR؛ `/contact` هم به این‌جا می‌آید)
+- **پنل مدیریت:** `/admin` — ویرایش همه‌ی محتوا (رویدادها، سخنرانان، حامیان، تیم، سؤالات، تنظیمات ثبت‌نام)، آپلود عکس، مدیریت ثبت‌نام‌ها، ساخت کد یک‌بارمصرف و ارسال ایمیل دعوت، خروجی اکسل.
+- **فنی:** HTML/CSS/JS بدون build · توابع سرورلس Node در `api/` · Neon Postgres · Vercel Blob · SMTP (nodemailer)
+- **محتوای پیش‌فرض:** `content/default.json` (تا وقتی ادمین اولین بار ذخیره کند)
 
-## ویرایش محتوا
-تقریباً همه‌چیز در **`assets/data.js`** است: تم و تاریخ، باز/بسته بودن ثبت‌نام، قیمت بلیت، سخنرانان، ۲۰۲۵، حامیان، تیم، لینک‌ها، سؤالات متداول.
+راه‌اندازی: [`docs/setup.md`](docs/setup.md)
 
-عکس‌ها:
-- `assets/img/speakers/` — نسبت ۴:۵ (عمودی)
-- `assets/img/sponsors/` — PNG/SVG با پس‌زمینه‌ی شفاف
-- `assets/img/team/`, `assets/img/gallery/`
-
-رنگ‌ها: بالای `assets/style.css` (`--red`, `--purple`).
-
-## پیش‌ثبت‌نام
-راهنما: [`docs/registration-setup.md`](docs/registration-setup.md)
-فرم → Google Sheet (+ ایمیل تأیید) → تیک زدن منتخب‌ها → ساخت کد یک‌بارمصرف و ارسال دعوت از منوی شیت.
-
-## اجرای محلی
-```bash
-npx serve .
+## ساختار
+```
+api/                 توابع سرورلس
+  content.js         GET محتوای عمومی
+  register.js        POST فرم ثبت‌نام
+  admin/             login · content · upload · registrations
+  _lib/              db · auth · mail · util
+admin/index.html     پنل مدیریت (assets/admin.js, admin.css)
+assets/              main.js · i18n.js · style.css · fonts
+content/default.json محتوای اولیه
+scripts/dev-server.mjs  سرور توسعه‌ی محلی
 ```

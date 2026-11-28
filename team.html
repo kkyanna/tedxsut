@@ -12,23 +12,21 @@
 <meta property="og:description" content="تیم برگزارکننده‌ی تدکس دانشگاه صنعتی شریف.">
 <meta property="og:url" content="https://tedxsut.com/team">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="fa_IR">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/Vazirmatn-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;var q=new URLSearchParams(location.search).get("lang"),l=q||localStorage.getItem("lang");if(l==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}}catch(e){}</script>
 </head>
-<body>
+<body data-page="team" data-title-en="Team | TEDxSUT">
+<a class="skip" href="#main">Skip</a>
 <div id="site-header"></div>
 
-<main><section><div class="wrap">
-  <div class="sec-head"><span class="eyebrow">پشت صحنه</span><h1 class="sec-title">تیم TEDxSUT</h1></div>
+<main id="main"><section><div class="wrap">
+  <div class="sec-head"><span class="eyebrow" data-i18n="team.eyebrow">پشت صحنه</span><h1 class="sec-title" data-i18n="team.title">تیم TEDxSUT</h1></div>
   <div id="team"></div>
 </div></section></main>
 <div id="site-footer"></div>
-<script src="/assets/data.js"></script>
+<script src="/assets/i18n.js"></script>
 <script src="/assets/main.js"></script>
 </body>
 </html>

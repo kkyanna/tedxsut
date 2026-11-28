@@ -1,223 +1,318 @@
 (function () {
   "use strict";
-  const S = window.SITE;
   const $ = (q, el = document) => el.querySelector(q);
   const $$ = (q, el = document) => Array.from(el.querySelectorAll(q));
-  const esc = (s = "") => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const fa = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
-  const initials = name => esc((name || "").trim().charAt(0));
-  const R = S.registration;
-  const regOpen = !!(R.open && R.sheetUrl);
-
-  /* ---------- theme (dark by default) ---------- */
+  const esc = (s = "") => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
   const root = document.documentElement;
-  const setTheme = t => { root.dataset.theme = t; try { localStorage.setItem("theme", t); } catch (e) {} };
+  const page = document.body.dataset.page;
 
-  /* ---------- header ---------- */
-  const path = location.pathname.replace(/\/$/, "").replace(/\.html$/, "").replace(/\/index$/, "") || "/";
-  const nav = [
-    ["/", "خانه"],
-    ["/register", "پیش‌ثبت‌نام"],
-    ["/2025", "TEDxSUT 2025"],
-    ["/sponsors", "حامیان"],
-    ...(S.team.length ? [["/team", "تیم"]] : []),
-    ["/links", "ما را دنبال کنید"],
-  ];
-  const header = $("#site-header");
-  if (header) {
-    header.innerHTML = `
-      <nav class="nav" aria-label="منوی اصلی"><div class="wrap">
-        <a href="/" class="logo" aria-label="TEDxSUT">TED<b>x</b>SUT</a>
-        <ul id="menu">${nav.map(([h, t]) => `<li><a href="${h}"${path === h ? ' class="active" aria-current="page"' : ""}>${t}</a></li>`).join("")}</ul>
+  /* ---------------- language ---------------- */
+  const urlLang = new URLSearchParams(location.search).get("lang");
+  let lang = urlLang === "en" || urlLang === "fa" ? urlLang : store.get("lang") === "en" ? "en" : "fa";
+  if (urlLang === "en" || urlLang === "fa") store.set("lang", urlLang);
+  const D = () => window.I18N.dyn[lang];
+  const num = (n) => (lang === "fa" ? String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]) : String(n));
+  /** localized field: obj.keyEn in English (falls back to Persian) */
+  const L = (o, k) => (o ? (lang === "en" && o[k + "En"] ? o[k + "En"] : o[k]) || "" : "");
+
+  function applyStatic() {
+    root.lang = lang;
+    root.dir = lang === "fa" ? "rtl" : "ltr";
+    const en = window.I18N.en;
+    $$("[data-i18n]").forEach((el) => {
+      if (el.dataset.fa === undefined) el.dataset.fa = el.innerHTML;
+      const k = el.dataset.i18n;
+      el.innerHTML = lang === "en" && en[k] ? en[k] : el.dataset.fa;
+    });
+    $$("[data-i18n-ph]").forEach((el) => {
+      if (el.dataset.faPh === undefined) el.dataset.faPh = el.placeholder;
+      const k = el.dataset.i18nPh;
+      el.placeholder = lang === "en" && en[k] ? en[k] : el.dataset.faPh;
+    });
+    if (document.title && !root.dataset.faTitle) root.dataset.faTitle = document.title;
+    const t = document.body.dataset.titleEn;
+    document.title = lang === "en" && t ? t : root.dataset.faTitle;
+  }
+
+  /* ---------------- theme ---------------- */
+  const setTheme = (t) => { root.dataset.theme = t; store.set("theme", t); };
+
+  /* ---------------- data ---------------- */
+  let C = null; // content
+
+  async function load() {
+    try {
+      const r = await fetch("/api/content", { headers: { Accept: "application/json" } });
+      if (!r.ok) throw new Error(r.status);
+      return await r.json();
+    } catch (e) {
+      const r = await fetch("/content/default.json");
+      const d = await r.json();
+      d.events = d.events.filter((x) => x.published);
+      return d;
+    }
+  }
+  const current = () => C.events.find((e) => e.id === C.settings.currentEventId) || C.events[0] || {};
+  const pastEvents = () => C.events.filter((e) => e.id !== C.settings.currentEventId);
+
+  /* ---------------- chrome ---------------- */
+  function header() {
+    const el = $("#site-header");
+    if (!el) return;
+    const path = location.pathname.replace(/\/$/, "").replace(/\.html$/, "") || "/";
+    const en = window.I18N.en;
+    const tx = (k, fa) => (lang === "en" ? en[k] : fa);
+    const items = [
+      ["/", "nav.home", "خانه"],
+      ["/register", "nav.register", "ثبت‌نام"],
+      ["/events", "nav.events", "رویدادهای گذشته"],
+      ["/sponsors", "nav.sponsors", "حامیان"],
+      ...(C && (current().team || []).length ? [["/team", "nav.team", "تیم"]] : []),
+      ["/faq", "nav.faq", "سؤالات متداول"],
+      ["/links", "nav.links", "ما را دنبال کنید"],
+    ];
+    const active = (h) => path === h || (h === "/events" && path.startsWith("/events"));
+    el.innerHTML = `
+      <nav class="nav" aria-label="${lang === "fa" ? "منوی اصلی" : "Main"}"><div class="wrap">
+        <a href="/" class="logo" aria-label="TEDxSUT"><b>TEDx</b>SUT</a>
+        <ul id="menu">${items.map(([h, k, fa]) => `<li><a href="${h}"${active(h) ? ' class="active" aria-current="page"' : ""}>${tx(k, fa)}</a></li>`).join("")}</ul>
         <div class="nav-actions">
-          ${path !== "/register" ? `<a href="/register" class="btn btn-sm">پیش‌ثبت‌نام</a>` : ""}
-          <button class="icon-btn" id="theme-btn" aria-label="تغییر تم روشن/تیره">☾</button>
-          <button class="icon-btn burger" id="burger" aria-label="منو" aria-expanded="false" aria-controls="menu">☰</button>
+          ${path !== "/register" ? `<a href="/register" class="btn btn-sm">${tx("nav.cta", "ثبت‌نام")}</a>` : ""}
+          <button class="icon-btn lang-btn" id="lang-btn" aria-label="${D().langBtn}" title="${D().langBtn}">${lang === "fa" ? "EN" : "فا"}</button>
+          <button class="icon-btn" id="theme-btn" aria-label="${D().themeBtn}" title="${D().themeBtn}">${root.dataset.theme === "dark" ? "☀" : "☾"}</button>
+          <button class="icon-btn burger" id="burger" aria-label="${D().menu}" aria-expanded="false" aria-controls="menu">☰</button>
         </div>
       </div></nav>`;
-    const tb = $("#theme-btn"); const icon = () => (tb.textContent = root.dataset.theme === "dark" ? "☀" : "☾"); icon();
-    tb.onclick = () => { setTheme(root.dataset.theme === "dark" ? "light" : "dark"); icon(); };
+    $("#theme-btn").onclick = (e) => { setTheme(root.dataset.theme === "dark" ? "light" : "dark"); e.currentTarget.textContent = root.dataset.theme === "dark" ? "☀" : "☾"; };
+    $("#lang-btn").onclick = () => { lang = lang === "fa" ? "en" : "fa"; store.set("lang", lang); renderAll(); };
     const burger = $("#burger"), menu = $("#menu");
     burger.onclick = () => { const o = menu.classList.toggle("open"); burger.setAttribute("aria-expanded", o); burger.textContent = o ? "✕" : "☰"; };
   }
 
-  /* ---------- footer ---------- */
-  const footer = $("#site-footer");
-  if (footer) {
-    footer.innerHTML = `
+  function footer() {
+    const el = $("#site-footer");
+    if (!el) return;
+    const s = C ? C.settings.social : [];
+    el.innerHTML = `
       <footer><div class="wrap">
-        <div>${esc(S.nameFa)} · <span class="ltr">${esc(S.name)}</span></div>
-        <div class="soc">${S.social.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join("")}<a href="/links">همه‌ی لینک‌ها</a></div>
-        <p class="license">${esc(S.license)}</p>
+        <div>${lang === "fa" ? "تدکس دانشگاه صنعتی شریف" : "TEDx Sharif University of Technology"} · <span class="ltr">TEDxSUT</span></div>
+        <div class="soc">${s.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(L(x, "label"))}</a>`).join("")}<a href="/links">${lang === "fa" ? "همه‌ی لینک‌ها" : "All links"}</a></div>
+        <p class="license">This independent TEDx event is operated under license from TED.</p>
       </div></footer>`;
   }
 
-  /* ---------- simple bindings ---------- */
-  const E = S.event;
-  const fill = (sel, val) => $$(sel).forEach(el => { if (val) el.textContent = val; });
-  fill("[data-theme-en]", E.themeEn || `${S.name} ${E.year}`);
-  fill("[data-theme-fa]", E.themeFa || "ایده‌هایی که ارزش گسترش دارند");
-  fill("[data-date]", E.date || "تاریخ به‌زودی اعلام می‌شود");
-  fill("[data-venue]", E.venue);
-  fill("[data-capacity]", fa(E.capacity));
-  $$("[data-time]").forEach(el => E.time ? (el.textContent = "🕗 " + E.time) : el.remove());
-  $$("[data-map]").forEach(el => (el.href = E.mapUrl));
-  $$("[data-deadline]").forEach(el => R.deadline ? (el.textContent = "مهلت پیش‌ثبت‌نام: " + R.deadline) : el.remove());
-  $$("[data-reg-status]").forEach(el => {
-    el.textContent = regOpen ? "پیش‌ثبت‌نام باز است" : "پیش‌ثبت‌نام به‌زودی";
-    if (regOpen) el.classList.add("live");
-  });
-  $$("[data-email]").forEach(el => { el.textContent = S.contact.email; el.href = "mailto:" + S.contact.email; });
-
-  /* ---------- people grids ---------- */
-  const personCard = p => `
+  /* ---------------- components ---------------- */
+  const initials = (n) => esc((n || "").trim().charAt(0));
+  const person = (p, { video } = {}) => `
     <article class="person reveal">
-      <div class="ph">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">` : initials(p.name)}</div>
-      <div class="info"><h3>${esc(p.name)}</h3><p>${esc(p.title || p.role || "")}</p>
-      ${p.youtube ? `<a class="yt" href="${esc(p.youtube)}" target="_blank" rel="noopener">▶ تماشای سخنرانی</a>` : ""}</div>
+      <div class="ph">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(L(p, "name"))}" loading="lazy">` : initials(L(p, "name"))}</div>
+      <div class="info"><h3>${esc(L(p, "name"))}</h3><p>${esc(L(p, "title") || L(p, "role"))}</p>
+      ${video && (p.youtube || p.aparat) ? `<div class="vids">${p.youtube ? `<a class="yt" href="${esc(p.youtube)}" target="_blank" rel="noopener">${D().watch}</a>` : ""}${p.aparat ? `<a class="ap" href="${esc(p.aparat)}" target="_blank" rel="noopener">${D().aparat}</a>` : ""}</div>` : ""}
+      </div>
     </article>`;
-  const renderPeople = (el, list, emptyHtml) => {
-    if (!el) return;
-    el.innerHTML = list.length ? `<div class="grid g3">${list.map(personCard).join("")}</div>` : `<div class="empty">${emptyHtml}</div>`;
-  };
-  const igLink = `<a href="https://instagram.com/tedx.sut" target="_blank" rel="noopener">اینستاگرام تدکس شریف</a>`;
-  renderPeople($("#speakers"), S.speakers, `سخنرانان امسال به‌زودی معرفی می‌شوند. ${igLink} را دنبال کنید.`);
-  renderPeople($("#speakers-2025"), S.past2025.speakers, "اطلاعات سخنرانان ۲۰۲۵ به‌زودی اضافه می‌شود.");
-  renderPeople($("#team"), S.team, "معرفی تیم به‌زودی.");
+  const people = (list, empty, opts) => (list && list.length ? `<div class="grid g3">${list.map((p) => person(p, opts)).join("")}</div>` : `<div class="empty">${empty}</div>`);
+  const sponsorsGrid = (list) => `<div class="grid g4">${list.map((s) => `<a class="sponsor reveal" href="${esc(s.url || "#")}" target="_blank" rel="noopener sponsored" title="${esc(L(s, "name"))}">${s.logo ? `<img src="${esc(s.logo)}" alt="${esc(L(s, "name"))}" loading="lazy">` : `<span>${esc(L(s, "name"))}</span>`}</a>`).join("")}</div>`;
+  const tickets = () => C.settings.registration.tickets.map((t) => `<div class="ticket"><span>${D().ticket} ${esc(L(t, "label"))}</span><strong>${esc(L(t, "price") || D().priceSoon)}</strong></div>`).join("");
+  const faqList = (list) => list.map((f) => `<details><summary>${esc(L(f, "q"))}</summary><p>${esc(L(f, "a"))}</p></details>`).join("");
+  const eventCard = (e) => `
+    <a class="ev-card reveal" href="/events/${esc(e.id)}">
+      ${e.cover ? `<img src="${esc(e.cover)}" alt="" loading="lazy">` : `<div class="ev-ph" aria-hidden="true"></div>`}
+      <div class="ev-body">
+        <span class="purple">${esc(lang === "fa" && e.yearFa ? e.yearFa : e.id.match(/^\d{4}$/) ? e.id : "")}</span>
+        <h3 class="ltr-text">${esc(e.title)}</h3>
+        ${e.themeEn || e.themeFa ? `<p>${esc(lang === "fa" ? e.themeFa || e.themeEn : e.themeEn || e.themeFa)}</p>` : ""}
+        <small>${(e.speakers || []).length ? D().spkCount(num(e.speakers.length)) : ""}</small>
+      </div>
+    </a>`;
+  const sec = (title, inner, alt) => `<section${alt ? ' class="alt"' : ""}><div class="wrap"><div class="sec-head reveal"><h2 class="sec-title">${title}</h2></div>${inner}</div></section>`;
 
-  /* ---------- 2025 ---------- */
-  fill("[data-2025-en]", S.past2025.themeEn);
-  fill("[data-2025-fa]", S.past2025.themeFa);
-  fill("[data-2025-intro]", S.past2025.intro);
-  const gallery = $("#gallery-2025");
-  if (gallery) {
-    if (S.past2025.gallery.length) gallery.innerHTML = `<div class="gallery">${S.past2025.gallery.map(src => `<img src="${esc(src)}" alt="TEDxSUT 2025" loading="lazy">`).join("")}</div>`;
-    else gallery.closest("section").remove();
-  }
-
-  /* ---------- tickets ---------- */
-  $$("[data-tickets]").forEach(el => {
-    el.innerHTML = R.tickets.map(t => `<div class="ticket"><span>بلیت ${esc(t.label)}</span><strong>${esc(t.price || "به‌زودی")}</strong></div>`).join("");
-  });
-
-  /* ---------- faq ---------- */
-  const faq = $("#faq");
-  if (faq) faq.innerHTML = S.faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
-
-  /* ---------- sponsors ---------- */
-  const sponsors = $("#sponsors");
-  if (sponsors) sponsors.innerHTML = S.sponsors.length
-    ? `<div class="grid g4">${S.sponsors.map(s => `<a class="sponsor reveal" href="${esc(s.url)}" target="_blank" rel="noopener sponsored" title="${esc(s.name)}"><img src="${esc(s.logo)}" alt="${esc(s.name)}" loading="lazy"></a>`).join("")}</div>`
-    : `<div class="empty">فهرست حامیان این دوره به‌زودی منتشر می‌شود.</div>`;
-
-  /* ---------- links page ---------- */
-  const social = $("#social-list");
-  if (social) {
-    social.innerHTML = S.social.map(s => `<a class="link-btn" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}<span class="ltr">${esc(s.handle)}</span></a>`).join("")
-      + (S.contact.telegram ? `<a class="link-btn" href="https://t.me/${esc(S.contact.telegram.replace("@", ""))}" target="_blank" rel="noopener">پشتیبانی در تلگرام<span class="ltr">${esc(S.contact.telegram)}</span></a>` : "")
-      + (S.contact.email ? `<a class="link-btn" href="mailto:${esc(S.contact.email)}">ایمیل<span class="ltr">${esc(S.contact.email)}</span></a>` : "");
-  }
-
-  /* ---------- registration form ---------- */
-  const form = $("#reg-form");
-  if (form) initForm(form);
-
-  function initForm(form) {
-    const submit = $("button[type=submit]", form);
-    const msg = $("#reg-msg");
-
-    // ticket choices from data
-    $("#ticket-choice").innerHTML = R.tickets.map((t, i) => `
-      <label><input type="radio" name="ticket" value="${esc(t.label)}" data-id="${esc(t.id)}" required${i === 0 ? "" : ""}>
-      <b>${esc(t.label)}</b><span>${esc(t.price || "قیمت به‌زودی")}</span></label>`).join("");
-
-    if (!regOpen) {
-      $("#reg-closed").classList.remove("hidden");
-      submit.disabled = true;
-      submit.textContent = "پیش‌ثبت‌نام به‌زودی باز می‌شود";
+  /* ---------------- pages ---------------- */
+  function heroFill(e) {
+    const h1 = $("[data-hero-title]"), h2 = $("[data-hero-sub]");
+    if (h1) h1.textContent = e.themeEn || e.title || "TEDxSUT";
+    if (h2) h2.textContent = lang === "fa" ? e.themeFa || "ایده‌هایی که ارزش گسترش دارند" : e.themeEn ? e.title : "Ideas worth spreading";
+    const meta = $("[data-hero-meta]");
+    if (meta) {
+      const chips = [`📅 ${esc(L(e, "date") || D().dateSoon)}`];
+      if (L(e, "time")) chips.push(`🕗 ${esc(L(e, "time"))}`);
+      if (L(e, "venue")) chips.push(e.mapUrl ? `<a href="${esc(e.mapUrl)}" target="_blank" rel="noopener">📍 ${esc(L(e, "venue"))}</a>` : `📍 ${esc(L(e, "venue"))}`);
+      meta.innerHTML = chips.map((c) => `<span class="chip">${c}</span>`).join("");
     }
+  }
 
-    // student fields toggle
-    const studentBox = $("#student-fields");
-    const syncStudent = () => {
-      const sel = $("input[name=ticket]:checked", form);
-      const isStudent = sel && sel.dataset.id === "student";
-      studentBox.classList.toggle("hidden", !isStudent);
-      $$("input", studentBox).forEach(i => (i.required = isStudent));
-    };
-    form.addEventListener("change", e => { if (e.target.name === "ticket") syncStudent(); });
+  const pages = {
+    home() {
+      const e = current();
+      heroFill(e);
+      $("[data-capacity]").textContent = num(C.settings.capacity || 100);
+      $("#speakers").innerHTML = people(e.speakers, D().spkSoon);
+      $("#tickets").innerHTML = tickets();
+      const past = pastEvents();
+      $("#past-sec").classList.toggle("hidden", !past.length);
+      $("#past").innerHTML = `<div class="grid g3">${past.slice(0, 3).map(eventCard).join("")}</div>`;
+      $("#faq").innerHTML = faqList(C.faq.slice(0, 5));
+    },
+    register() { renderForm(); },
+    events() {
+      const past = pastEvents();
+      $("#events").innerHTML = past.length ? `<div class="grid g3">${past.map(eventCard).join("")}</div>` : `<div class="empty">${D().noPast}</div>`;
+    },
+    event() {
+      const id = decodeURIComponent(location.pathname.split("/").filter(Boolean)[1] || new URLSearchParams(location.search).get("id") || "");
+      const e = C.events.find((x) => x.id === id);
+      const main = $("#event");
+      if (!e) { main.innerHTML = `<section class="hero" style="min-height:50svh"><div class="wrap hero-inner"><h1>404</h1><h2>${D().notFound}</h2></div></section>`; return; }
+      document.title = `${e.title} | TEDxSUT`;
+      const g = e.gallery || [];
+      main.innerHTML = `
+        <section class="hero hero-sm">
+          <div class="beam" aria-hidden="true"></div><div class="crack" aria-hidden="true"></div>
+          <div class="wrap hero-inner">
+            <p class="kicker">${esc(e.title)}</p>
+            <h1 data-hero-title></h1><h2 data-hero-sub></h2>
+            <div class="meta" data-hero-meta></div>
+            ${L(e, "intro") ? `<p class="lead">${esc(L(e, "intro"))}</p>` : ""}
+          </div>
+        </section>
+        ${sec(D().speakers, people(e.speakers, D().spkSoonPast, { video: true }), true)}
+        ${g.length ? sec(D().gallery, `<div class="gallery">${g.map((src) => `<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(e.title)}" loading="lazy"></a>`).join("")}</div>`) : ""}
+        ${(e.sponsors || []).length ? sec(D().sponsors, sponsorsGrid(e.sponsors), true) : ""}
+        ${(e.team || []).length ? sec(D().team, people(e.team, "")) : ""}`;
+      heroFill(e);
+      if (!L(e, "date")) $$("[data-hero-meta] .chip")[0]?.remove();
+    },
+    sponsors() {
+      const list = current().sponsors || [];
+      $("#sponsors").innerHTML = list.length ? sponsorsGrid(list) : `<div class="empty">${D().sponsorsSoon}</div>`;
+      const em = $("[data-email]");
+      if (em) { em.textContent = C.settings.contact.email; em.href = "mailto:" + C.settings.contact.email; }
+    },
+    team() { $("#team").innerHTML = people(current().team, D().teamSoon); },
+    faq() { $("#faq").innerHTML = faqList(C.faq); },
+    links() {
+      const s = C.settings;
+      $("#social-list").innerHTML =
+        s.social.map((x) => `<a class="link-btn" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(L(x, "label"))}<span class="ltr">${esc(x.handle)}</span></a>`).join("") +
+        (s.contact.telegram ? `<a class="link-btn" href="https://t.me/${esc(s.contact.telegram.replace("@", ""))}" target="_blank" rel="noopener">${D().tgSupport}<span class="ltr">${esc(s.contact.telegram)}</span></a>` : "") +
+        (s.contact.email ? `<a class="link-btn" href="mailto:${esc(s.contact.email)}">${D().email}<span class="ltr">${esc(s.contact.email)}</span></a>` : "");
+    },
+  };
 
-    // char counters
-    $$("textarea[maxlength]", form).forEach(t => {
+  /* ---------------- registration form ---------------- */
+  let formBound = false;
+  function renderForm() {
+    const form = $("#reg-form");
+    if (!form) return;
+    const R = C.settings.registration;
+    $$("[data-tickets]").forEach((el) => (el.innerHTML = tickets()));
+    const checked = $("input[name=ticket]:checked", form)?.value;
+    $("#ticket-choice").innerHTML = R.tickets.map((t) => `
+      <label><input type="radio" name="ticket" value="${esc(t.id)}" required${checked === t.id ? " checked" : ""}>
+      <b>${esc(L(t, "label"))}</b><span>${esc(L(t, "price") || D().priceSoon)}</span></label>`).join("");
+    const ref = $("#referral"), refVal = ref.value;
+    ref.innerHTML = `<option value="">${lang === "fa" ? "انتخاب کنید" : "Choose…"}</option>` + window.I18N.dyn.fa.referral.map((v, i) => `<option value="${esc(v)}">${esc(D().referral[i])}</option>`).join("");
+    ref.value = refVal;
+    const dl = $("[data-deadline]");
+    if (dl) dl.textContent = R.deadline ? D().deadline + L(R, "deadline") : "";
+    const submit = $("button[type=submit]", form);
+    $("#reg-closed").classList.toggle("hidden", R.open);
+    submit.disabled = !R.open;
+    submit.textContent = R.open ? D().submit : D().closedBtn;
+    syncStudent();
+    if (!formBound) bindForm(form);
+  }
+
+  function syncStudent() {
+    const form = $("#reg-form");
+    const isStudent = $("input[name=ticket]:checked", form)?.value === "student";
+    $("#student-fields").classList.toggle("hidden", !isStudent);
+    $$("#student-fields input").forEach((i) => (i.required = isStudent));
+  }
+
+  function bindForm(form) {
+    formBound = true;
+    const msg = $("#reg-msg");
+    const submit = $("button[type=submit]", form);
+    const toEn = (s) => s.replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+    form.addEventListener("change", (e) => { if (e.target.name === "ticket") syncStudent(); });
+
+    $$("textarea[maxlength]", form).forEach((t) => {
       const c = document.createElement("span");
       c.className = "counter";
-      const upd = () => (c.textContent = fa(t.value.length) + " / " + fa(t.maxLength));
-      t.previousElementSibling.appendChild(c); t.addEventListener("input", upd); upd();
+      const upd = () => (c.textContent = num(t.value.length) + " / " + num(t.maxLength));
+      t.parentElement.querySelector("label").appendChild(c);
+      t.addEventListener("input", upd);
+      upd();
     });
 
-    // normalize Persian/Arabic digits
-    const toEn = s => s.replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
     const phone = $("#phone", form);
     phone.addEventListener("input", () => {
       phone.value = toEn(phone.value).replace(/[^\d+]/g, "");
-      phone.setCustomValidity(/^(\+98|0098|0)?9\d{9}$/.test(phone.value) || !phone.value ? "" : "شماره موبایل معتبر وارد کنید (مثلا 09121234567)");
+      phone.setCustomValidity(!phone.value || /^(\+98|0098|0)?9\d{9}$/.test(phone.value) ? "" : D().badPhone);
     });
 
-    // restore draft
+    // keep a local draft so an accidental refresh doesn't lose answers
     const KEY = "tedxsut-draft";
     try {
-      const d = JSON.parse(localStorage.getItem(KEY) || "{}");
+      const d = JSON.parse(store.get(KEY) || "{}");
       Object.entries(d).forEach(([k, v]) => {
-        const el = form.elements[k];
-        if (!el) return;
-        if (el instanceof RadioNodeList) $$(`input[name="${k}"]`, form).forEach(r => (r.checked = r.value === v));
-        else el.value = v;
+        if (k === "ticket") { const r = $(`input[name=ticket][value="${CSS.escape(v)}"]`, form); if (r) r.checked = true; }
+        else if (form.elements[k]) form.elements[k].value = v;
       });
       syncStudent();
     } catch (e) {}
     form.addEventListener("input", () => {
-      try {
-        const o = {};
-        new FormData(form).forEach((v, k) => { if (k !== "website") o[k] = v; });
-        localStorage.setItem(KEY, JSON.stringify(o));
-      } catch (e) {}
+      const o = {};
+      new FormData(form).forEach((v, k) => { if (k !== "website") o[k] = v; });
+      store.set(KEY, JSON.stringify(o));
     });
 
-    form.addEventListener("submit", async e => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       msg.className = ""; msg.textContent = "";
+      if (!C.settings.registration.open) return;
       if (!form.checkValidity()) { form.reportValidity(); return; }
-      if (!regOpen) return;
-      if (form.elements.website.value) return; // honeypot
-
-      submit.disabled = true; submit.textContent = "در حال ارسال…";
-      const fd = new FormData(form);
-      fd.delete("website");
-      fd.set("phone", phone.value);
-      fd.set("birth_year", toEn(fd.get("birth_year") || ""));
+      const body = Object.fromEntries(new FormData(form));
+      body.lang = lang;
+      body.birth_year = toEn(body.birth_year || "");
+      submit.disabled = true; submit.textContent = D().submitting;
       try {
-        await fetch(R.sheetUrl, { method: "POST", body: fd, mode: "no-cors" });
-        try { localStorage.removeItem(KEY); } catch (e) {}
-        const name = esc(fd.get("first_name"));
+        const r = await fetch("/api/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.error || D().netErr);
+        try { localStorage.removeItem(KEY); } catch (er) {}
         form.outerHTML = `
           <div class="success" role="status">
             <div class="big">✓</div>
-            <h2>${name} عزیز، پیش‌ثبت‌نامت ثبت شد</h2>
-            <p>یک ایمیل تأیید به <span class="ltr">${esc(fd.get("email"))}</span> فرستادیم (پوشه‌ی Spam را هم چک کن). اگر انتخاب شوی، لینک ثبت‌نام نهایی و کد اختصاصی‌ات را از طریق همین ایمیل دریافت می‌کنی.</p>
-            <p style="margin-top:20px"><a class="btn ghost" href="/links">ما را دنبال کنید</a></p>
+            <h2>${esc(D().okTitle(body.first_name))}</h2>
+            <p>${D().okBody(esc(body.email))}</p>
+            <p style="margin-top:20px"><a class="btn ghost" href="/links">${D().okFollow}</a></p>
           </div>`;
         window.scrollTo({ top: 0, behavior: "smooth" });
       } catch (err) {
         msg.className = "msg err";
-        msg.textContent = "ارسال با خطا مواجه شد. اتصال اینترنت را بررسی کن و دوباره تلاش کن.";
-        submit.disabled = false; submit.textContent = "ثبت پیش‌ثبت‌نام";
+        msg.textContent = err.message && err.message !== "Failed to fetch" ? err.message : D().netErr;
+        submit.disabled = false; submit.textContent = D().submit;
       }
     });
   }
 
-  /* ---------- reveal on scroll ---------- */
-  const io = "IntersectionObserver" in window
-    ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: 0.1 })
-    : null;
-  $$(".reveal").forEach(el => (io ? io.observe(el) : el.classList.add("in")));
+  /* ---------------- reveal on scroll ---------------- */
+  let io;
+  function reveal() {
+    io = io || ("IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: 0.08 }) : null);
+    $$(".reveal:not(.in)").forEach((el) => (io ? io.observe(el) : el.classList.add("in")));
+  }
+
+  function renderAll() {
+    applyStatic();
+    header();
+    footer();
+    if (C && pages[page]) pages[page]();
+    reveal();
+  }
+
+  renderAll(); // static text + chrome immediately
+  load().then((data) => { C = data; renderAll(); }).catch((e) => console.error(e));
 })();
