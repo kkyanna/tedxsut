@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پیش‌ثبت‌نام | TEDxSUT</title>
+<meta name="description" content="فرم پیش‌ثبت‌نام رویداد تدکس دانشگاه صنعتی شریف (TEDxSUT).">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="canonical" href="https://tedxsut.com/register">
+<meta property="og:site_name" content="TEDxSUT">
+<meta property="og:title" content="پیش‌ثبت‌نام | TEDxSUT">
+<meta property="og:description" content="فرم پیش‌ثبت‌نام رویداد تدکس دانشگاه صنعتی شریف (TEDxSUT).">
+<meta property="og:url" content="https://tedxsut.com/register">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main><section><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">مرحله‌ی اول ثبت‌نام</span>
+    <h1 class="sec-title">پیش‌ثبت‌نام TEDxSUT</h1>
+    <p class="sec-sub">حدود ۳ دقیقه وقت می‌گیرد. فیلدهای «اختیاری» را می‌توانی خالی بگذاری، ولی هرچه بیشتر از خودت بگویی، شناخت بهتری از تو پیدا می‌کنیم.</p>
+  </div>
+  <div class="form-wrap">
+    <form id="reg-form" class="form" novalidate>
+      <div id="reg-closed" class="notice hidden">پیش‌ثبت‌نام هنوز باز نشده است. زمان شروع از طریق <a class="purple" href="/links">صفحات TEDxSUT</a> اعلام می‌شود.</div>
+
+      <fieldset>
+        <legend>اطلاعات تماس</legend>
+        <div class="row2">
+          <div><label for="first_name">نام</label><input id="first_name" name="first_name" required maxlength="60" autocomplete="given-name"></div>
+          <div><label for="last_name">نام خانوادگی</label><input id="last_name" name="last_name" required maxlength="60" autocomplete="family-name"></div>
+        </div>
+        <div class="row2">
+          <div><label for="phone">شماره موبایل</label><input id="phone" name="phone" type="tel" dir="ltr" required inputmode="tel" placeholder="09xxxxxxxxx" autocomplete="tel"></div>
+          <div><label for="email">ایمیل <small>(نتیجه به این ایمیل ارسال می‌شود)</small></label><input id="email" name="email" type="email" dir="ltr" required autocomplete="email"></div>
+        </div>
+        <div><label for="birth_year">سال تولد <small>(اختیاری)</small></label><input id="birth_year" name="birth_year" inputmode="numeric" maxlength="4" placeholder="مثلا ۱۳۸۰"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>نوع بلیت</legend>
+        <div class="choice" id="ticket-choice" role="radiogroup" aria-label="نوع بلیت"></div>
+        <div id="student-fields" class="row2 hidden">
+          <div><label for="major">رشته</label><input id="major" name="major" maxlength="100"></div>
+          <div><label for="university">محل تحصیل</label><input id="university" name="university" maxlength="100" placeholder="مثلا دانشگاه صنعتی شریف"></div>
+        </div>
+        <p class="hint">بلیت دانشجویی هنگام ورود با کارت دانشجویی معتبر بررسی می‌شود.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>درباره‌ی تو</legend>
+        <div><label for="motivation">چرا می‌خواهی در TEDxSUT حضور داشته باشی؟</label><textarea id="motivation" name="motivation" required minlength="20" maxlength="1000"></textarea></div>
+        <div><label for="about">مختصری درباره‌ی خودت <small>(اختیاری · شغل، علاقه‌مندی‌ها، نگاهت به مسائل…)</small></label><textarea id="about" name="about" maxlength="1000"></textarea></div>
+        <div class="row2">
+          <div><label for="linkedin">لینکدین <small>(اختیاری)</small></label><input id="linkedin" name="linkedin" dir="ltr" maxlength="200" placeholder="linkedin.com/in/…"></div>
+          <div><label for="instagram">اینستاگرام <small>(اختیاری)</small></label><input id="instagram" name="instagram" dir="ltr" maxlength="100" placeholder="@username"></div>
+        </div>
+        <div><label for="resume">لینک رزومه یا نمونه‌کار <small>(اختیاری · گوگل‌درایو، سایت شخصی و…)</small></label><input id="resume" name="resume" type="url" dir="ltr" maxlength="300" placeholder="https://"></div>
+        <div><label for="referral">از کجا با TEDxSUT آشنا شدی؟ <small>(اختیاری)</small></label>
+          <select id="referral" name="referral">
+            <option value="">انتخاب کنید</option>
+            <option>اینستاگرام</option><option>تلگرام</option><option>لینکدین</option>
+            <option>دوستان و آشنایان</option><option>ایمیل یا اطلاع‌رسانی دانشگاه</option>
+            <option>حامیان رویداد</option><option>شرکت در دوره‌های قبل</option><option>سایر</option>
+          </select></div>
+      </fieldset>
+
+      <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <div id="reg-msg" role="alert"></div>
+      <div><button type="submit" class="btn">ثبت پیش‌ثبت‌نام</button></div>
+    </form>
+
+    <aside class="aside">
+      <div class="card">
+        <h3>هزینه‌ی بلیت‌ها</h3>
+        <p style="margin-bottom:14px">پرداخت فقط پس از انتخاب و در مرحله‌ی ثبت‌نام نهایی.</p>
+        <div class="tickets" data-tickets></div>
+      </div>
+      <div class="card">
+        <h3>بعد از ارسال فرم</h3>
+        <p>۱. ایمیل تأیید دریافت می‌کنی.<br>۲. تیم ما درخواست‌ها را بررسی می‌کند.<br>۳. اگر انتخاب شوی، لینک ثبت‌نام نهایی و کد اختصاصی یک‌بارمصرف برایت ایمیل می‌شود.</p>
+        <p class="purple" style="margin-top:10px" data-deadline></p>
+      </div>
+    </aside>
+  </div>
+</div></section></main>
+<div id="site-footer"></div>
+<script src="/assets/data.js"></script>
+<script src="/assets/main.js"></script>
+</body>
+</html>
