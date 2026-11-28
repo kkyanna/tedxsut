@@ -213,6 +213,3 @@ footer .soc a:hover{color:var(--text)}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.beam::before,.beam::after,.scroll-hint{animation:none}}
-
-/* admin-entered text may be in the other language than the page: let each line pick its own direction */
-.lead,.person h3,.person p,.ev-body p,details summary,details p,.ticket span,.ticket strong,.choice b,.choice span,.chip,footer .soc a,.link-btn span{unicode-bidi:plaintext}

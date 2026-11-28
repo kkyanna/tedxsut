@@ -305,11 +305,20 @@
     $$(".reveal:not(.in)").forEach((el) => (io ? io.observe(el) : el.classList.add("in")));
   }
 
+  /* Admin-entered text can be in either language regardless of the page language.
+     Direction comes from the text itself: any Persian letter → rtl (so "TEDx چیست…" stays rtl). */
+  const BIDI = ".lead,.person h3,.person p,.ev-body p,details summary,details p,.ticket span,.ticket strong,.choice b,.choice span,.chip,footer .soc a,.link-btn span,[data-hero-sub]";
+  const fixDir = () => $$(BIDI).forEach((el) => {
+    const t = el.textContent.trim();
+    if (t) el.dir = /[؀-ۿ]/.test(t) ? "rtl" : "ltr";
+  });
+
   function renderAll() {
     applyStatic();
     header();
     footer();
     if (C && pages[page]) pages[page]();
+    fixDir();
     reveal();
   }
 
