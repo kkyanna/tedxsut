@@ -3,7 +3,7 @@
     "currentEventId": "2026",
     "capacity": 100,
     "registration": {
-      "open": false,
+      "open": true,
       "deadline": "",
       "finalLink": "",
       "tickets": [
@@ -49,63 +49,63 @@
   "faq": [
     {
       "q": "TEDx چیست و چه نسبتی با TED دارد؟",
-      "a": "TED سازمانی غیرانتفاعی است که با سخنرانی‌های کوتاه و اثرگذار شناخته می‌شود. TEDx برنامه‌ای است که به گروه‌های محلی اجازه می‌دهد با لایسنس TED رویدادی مستقل در همان قالب برگزار کنند. TEDxSUT را تیمی داوطلب از دانشجویان و فارغ‌التحصیلان شریف برگزار می‌کند و رویدادی رسمی از طرف خود TED نیست.",
+      "a": "TED سازمانی غیرانتفاعی است که با سخنرانی‌های کوتاه و اثرگذار شناخته می‌شود. TEDx برنامه‌ای است که امکان برگزاری رویدادهای مستقل و محلی را در همین قالب و با لایسنس TED فراهم می‌کند. TEDxSUT توسط تیمی از دانشجویان و فارغ‌التحصیلان دانشگاه صنعتی شریف برگزار می‌شود.",
       "qEn": "What is TEDx, and how is it related to TED?",
-      "aEn": "TED is a nonprofit known for short, powerful talks. TEDx is a program that lets local groups organize independent events in the same format under a free license from TED. TEDxSUT is run by a volunteer team of Sharif students and alumni; it is not an event organized by TED itself."
+      "aEn": "TED is a nonprofit known for short, powerful talks. TEDx is a program that enables independently organized local events in the same spirit, under license from TED. TEDxSUT is organized by a team of Sharif University of Technology students and alumni."
     },
     {
-      "q": "چرا ثبت‌نام دو مرحله‌ای است؟",
-      "a": "ظرفیت رویدادهای دانشگاهی TEDx طبق قوانین TED محدود است، اما تعداد متقاضیان هر سال چند برابر این ظرفیت بوده است. به جای «هر که زودتر رسید»، ترجیح می‌دهیم سالن را با جمعی متنوع و درگیر با ایده‌ها پر کنیم؛ پس اول فرم را پر می‌کنید و بعد از بررسی، از منتخبان دعوت می‌کنیم.",
-      "qEn": "Why is registration in two stages?",
-      "aEn": "Under TED's rules, university TEDx events have a capped audience, yet we receive several times more applications than seats every year. Instead of first-come-first-served, we'd rather fill the room with a diverse, engaged group — so you apply first, and after review we invite the selected applicants."
+      "q": "ثبت‌نام چگونه انجام می‌شود؟",
+      "a": "ظرفیت رویداد محدود است؛ به همین دلیل ثبت‌نام در دو مرحله انجام می‌شود. ابتدا فرم ثبت‌نام را در سایت تکمیل می‌کنید و پس از بررسی درخواست‌ها، دعوت‌نامه‌ی ثبت‌نام نهایی برای افراد منتخب ارسال می‌شود.",
+      "qEn": "How does registration work?",
+      "aEn": "Seating is limited, so registration takes place in two stages. First, you complete the registration form on this website; after reviewing applications, we send final registration invitations to selected applicants."
     },
     {
-      "q": "پر کردن فرم هزینه دارد؟",
-      "a": "نه. فرم ثبت‌نام رایگان است. پرداخت فقط برای افرادی است که انتخاب می‌شوند و در مرحله‌ی ثبت‌نام نهایی بلیت تهیه می‌کنند.",
-      "qEn": "Does applying cost anything?",
-      "aEn": "No. The application is free. Only selected applicants pay, when they buy a ticket during final registration."
+      "q": "تکمیل فرم ثبت‌نام هزینه دارد؟",
+      "a": "خیر. تکمیل فرم رایگان است و پرداخت تنها در مرحله‌ی ثبت‌نام نهایی و برای افراد منتخب انجام می‌شود.",
+      "qEn": "Is there a fee to apply?",
+      "aEn": "No. Applying is free; payment is made only by selected applicants during final registration."
     },
     {
-      "q": "بر چه اساسی انتخاب می‌کنید؟",
-      "a": "دنبال رزومه‌ی خاص یا رشته‌ی مشخصی نیستیم. پاسخ سؤال «چرا می‌خواهید حاضر باشید؟» برای ما مهم‌ترین بخش فرم است. تلاش می‌کنیم ترکیبی از دانشجوها، متخصص‌ها و آدم‌هایی با زمینه‌ها و نگاه‌های متفاوت کنار هم باشند.",
-      "qEn": "How do you select attendees?",
-      "aEn": "We aren't looking for a particular résumé or field. Your answer to \"Why do you want to attend?\" matters most to us. We aim for a mix of students, professionals and people with different backgrounds and perspectives."
+      "q": "انتخاب شرکت‌کنندگان بر چه اساسی است؟",
+      "a": "هدف ما گرد هم آوردن جمعی متنوع از افراد با زمینه‌ها و دیدگاه‌های گوناگون است. پاسخ شما به پرسش «انگیزه‌ی حضور» مهم‌ترین بخش فرم در فرایند بررسی است.",
+      "qEn": "How are attendees selected?",
+      "aEn": "We aim to bring together a diverse audience with a range of backgrounds and perspectives. Your answer to the motivation question is the most important part of your application."
     },
     {
-      "q": "کی از نتیجه باخبر می‌شوم؟",
-      "a": "بعد از بسته شدن فرم، درخواست‌ها بررسی می‌شوند و به منتخبان ایمیل دعوت ارسال می‌شود. پوشه‌ی Spam ایمیلتان را هم چک کنید. زمان دقیق در اینستاگرام و تلگرام TEDxSUT اعلام می‌شود.",
+      "q": "نتیجه چه زمانی اعلام می‌شود؟",
+      "a": "پس از پایان مهلت ثبت‌نام، نتیجه از طریق ایمیل به افراد منتخب اطلاع داده می‌شود. لطفاً پوشه‌ی Spam ایمیل خود را نیز بررسی کنید.",
       "qEn": "When will I hear back?",
-      "aEn": "Once applications close, we review them and email invitations to those selected. Please check your spam folder too. Exact dates are announced on TEDxSUT's Instagram and Telegram."
+      "aEn": "After the registration period closes, selected applicants are notified by email. Please also check your spam folder."
     },
     {
-      "q": "می‌توانم دعوت‌نامه یا کدم را به کس دیگری بدهم؟",
-      "a": "خیر. هر کد به نام یک نفر صادر می‌شود و فقط یک بار قابل استفاده است. اگر خودتان نمی‌توانید بیایید، به ما خبر بدهید تا جای شما به نفر بعدی برسد.",
-      "qEn": "Can I give my invitation or code to someone else?",
-      "aEn": "No. Each code is issued to one person and can be used only once. If you can't make it, let us know so your seat can go to someone else."
+      "q": "آیا دعوت‌نامه قابل انتقال به فرد دیگری است؟",
+      "a": "خیر. دعوت‌نامه و کد ثبت‌نام به نام شخص صادر می‌شود و قابل انتقال نیست. در صورت عدم امکان حضور، لطفاً به ما اطلاع دهید.",
+      "qEn": "Can I transfer my invitation to someone else?",
+      "aEn": "No. Invitations and registration codes are personal and non-transferable. If you are unable to attend, please let us know."
     },
     {
-      "q": "بلیت دانشجویی برای چه کسانی است؟",
-      "a": "برای دانشجویان در حال تحصیل هر دانشگاهی، نه فقط شریف. ممکن است هنگام ورود کارت دانشجویی معتبر از شما خواسته شود.",
-      "qEn": "Who can buy a student ticket?",
-      "aEn": "Current students of any university — not only Sharif. You may be asked to show a valid student ID at the entrance."
+      "q": "بلیت دانشجویی شامل چه کسانی می‌شود؟",
+      "a": "دانشجویان در حال تحصیل تمامی دانشگاه‌ها. ممکن است ارائه‌ی کارت دانشجویی معتبر هنگام ورود درخواست شود.",
+      "qEn": "Who is eligible for a student ticket?",
+      "aEn": "Current students of any university. A valid student ID may be requested at the entrance."
     },
     {
-      "q": "سخنرانی‌ها منتشر می‌شوند؟",
-      "a": "بله. ویدئوی سخنرانی‌ها پس از ویرایش، طبق سیاست انتشار TEDx، در کانال یوتیوب رسمی TEDx منتشر می‌شود و لینکش را در صفحه‌ی همان دوره در این سایت می‌گذاریم.",
+      "q": "ویدئوی سخنرانی‌ها منتشر می‌شود؟",
+      "a": "بله. ویدئوی سخنرانی‌ها پس از تدوین، مطابق سیاست انتشار TEDx در کانال رسمی TEDx در یوتیوب منتشر و در صفحه‌ی همان دوره در این سایت قرار داده می‌شود.",
       "qEn": "Will the talks be published?",
-      "aEn": "Yes. After editing, talks are published on the official TEDx YouTube channel in line with TEDx publishing policy, and we link them on that edition's page on this site."
+      "aEn": "Yes. After editing, talks are published on the official TEDx YouTube channel in line with TEDx publishing policy and linked on that edition's page on this website."
     },
     {
-      "q": "می‌خواهم سخنرانی را پیشنهاد کنم یا داوطلب همکاری باشم.",
-      "a": "خوشحال می‌شویم. ایده‌تان را با معرفی کوتاه فرد یا سوابق خودتان به ایمیل TEDxSUT بفرستید یا در تلگرام پیام بدهید.",
-      "qEn": "I'd like to suggest a speaker or volunteer.",
-      "aEn": "We'd love to hear from you. Send a short introduction of the person or your background to TEDxSUT's email, or message us on Telegram."
+      "q": "چگونه می‌توانم سخنرانی را معرفی کنم یا در برگزاری همکاری داشته باشم؟",
+      "a": "معرفی کوتاه سخنران پیشنهادی یا سوابق خود را از طریق ایمیل یا تلگرام TEDxSUT برای ما ارسال کنید.",
+      "qEn": "How can I nominate a speaker or volunteer?",
+      "aEn": "Send a short introduction of the nominee, or of your own background, to TEDxSUT by email or Telegram."
     },
     {
-      "q": "برای حمایت مالی از رویداد با چه کسی صحبت کنم؟",
-      "a": "از طریق ایمیل یا تلگرام پشتیبانی با ما در تماس باشید تا بسته‌های حمایت را برایتان بفرستیم.",
-      "qEn": "Who do I talk to about sponsoring the event?",
-      "aEn": "Reach out via email or Telegram support and we'll send you our partnership packages."
+      "q": "برای همکاری به‌عنوان حامی با چه کسی در ارتباط باشم؟",
+      "a": "از طریق ایمیل یا تلگرام پشتیبانی با ما در ارتباط باشید تا اطلاعات بسته‌های حمایت برای شما ارسال شود.",
+      "qEn": "Who should I contact about partnership opportunities?",
+      "aEn": "Contact us by email or Telegram and we will send you information about our partnership packages."
     }
   ],
   "events": [

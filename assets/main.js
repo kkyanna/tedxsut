@@ -113,7 +113,7 @@
     </article>`;
   const people = (list, empty, opts) => (list && list.length ? `<div class="grid g3">${list.map((p) => person(p, opts)).join("")}</div>` : `<div class="empty">${empty}</div>`);
   const sponsorsGrid = (list) => `<div class="grid g4">${list.map((s) => `<a class="sponsor reveal" href="${esc(s.url || "#")}" target="_blank" rel="noopener sponsored" title="${esc(L(s, "name"))}">${s.logo ? `<img src="${esc(s.logo)}" alt="${esc(L(s, "name"))}" loading="lazy">` : `<span>${esc(L(s, "name"))}</span>`}</a>`).join("")}</div>`;
-  const tickets = () => C.settings.registration.tickets.map((t) => `<div class="ticket"><span>${D().ticket} ${esc(L(t, "label"))}</span><strong>${esc(L(t, "price") || D().priceSoon)}</strong></div>`).join("");
+  const tickets = () => C.settings.registration.tickets.map((t) => `<div class="ticket"><span>${lang === "en" ? esc(L(t, "label")) + " ticket" : D().ticket + " " + esc(L(t, "label"))}</span><strong>${esc(L(t, "price") || D().priceSoon)}</strong></div>`).join("");
   const faqList = (list) => list.map((f) => `<details><summary>${esc(L(f, "q"))}</summary><p>${esc(L(f, "a"))}</p></details>`).join("");
   const eventCard = (e) => `
     <a class="ev-card reveal" href="/events/${esc(e.id)}">
@@ -130,7 +130,12 @@
   /* ---------------- pages ---------------- */
   function heroFill(e) {
     const h1 = $("[data-hero-title]"), h2 = $("[data-hero-sub]");
-    if (h1) h1.textContent = e.themeEn || e.title || "TEDxSUT";
+    if (h1) {
+      const words = (e.themeEn || e.title || "TEDxSUT").split(/\s+/);
+      h1.classList.add("split");
+      h1.setAttribute("aria-label", words.join(" "));
+      h1.innerHTML = words.map((w, i) => `<span class="w" style="--i:${i}" aria-hidden="true">${esc(w)}</span>`).join(" ");
+    }
     if (h2) h2.textContent = lang === "fa" ? e.themeFa || "ایده‌هایی که ارزش گسترش دارند" : e.themeEn ? e.title : "Ideas worth spreading";
     const meta = $("[data-hero-meta]");
     if (meta) {
@@ -145,7 +150,6 @@
     home() {
       const e = current();
       heroFill(e);
-      $("[data-capacity]").textContent = num(C.settings.capacity || 100);
       $("#speakers").innerHTML = people(e.speakers, D().spkSoon);
       $("#tickets").innerHTML = tickets();
       const past = pastEvents();
@@ -167,7 +171,7 @@
       const g = e.gallery || [];
       main.innerHTML = `
         <section class="hero hero-sm">
-          <div class="beam" aria-hidden="true"></div><div class="crack" aria-hidden="true"></div>
+          <div class="beam" aria-hidden="true"></div><div class="crack" aria-hidden="true"></div><div class="spot" aria-hidden="true"></div>
           <div class="wrap hero-inner">
             <p class="kicker">${esc(e.title)}</p>
             <h1 data-hero-title></h1><h2 data-hero-sub></h2>
@@ -302,7 +306,54 @@
   let io;
   function reveal() {
     io = io || ("IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: 0.08 }) : null);
-    $$(".reveal:not(.in)").forEach((el) => (io ? io.observe(el) : el.classList.add("in")));
+    $$(".reveal:not(.in)").forEach((el) => {
+      // siblings appear one after another
+      const sibs = Array.from(el.parentElement.children).filter((c) => c.classList.contains("reveal"));
+      el.style.setProperty("--d", (Math.max(0, sibs.indexOf(el)) % 6) * 0.08 + "s");
+      io ? io.observe(el) : el.classList.add("in");
+    });
+  }
+
+  /* ---------------- ambient motion ---------------- */
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!calm) {
+    const bar = $("#progress");
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+        const beam = $(".hero .beam");
+        if (beam && scrollY < innerHeight * 1.2) beam.style.setProperty("--py", scrollY * 0.3 + "px");
+        ticking = false;
+      });
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    if (matchMedia("(pointer: fine)").matches) {
+      const GLOW = ".card,.step,.person,.ev-card,.ticket,.link-btn:not(.primary),.choice label";
+      let last = null;
+      document.addEventListener("pointermove", (e) => {
+        const hero = e.target.closest(".hero");
+        if (hero) {
+          const r = hero.getBoundingClientRect();
+          hero.style.setProperty("--mx", e.clientX - r.left + "px");
+          hero.style.setProperty("--my", e.clientY - r.top + "px");
+        }
+        const card = e.target.closest(GLOW);
+        if (last && last !== card) last.classList.remove("glow-on");
+        if (card) {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--x", e.clientX - r.left + "px");
+          card.style.setProperty("--y", e.clientY - r.top + "px");
+          card.classList.add("glow-on");
+        }
+        last = card;
+      }, { passive: true });
+    }
   }
 
   /* Admin-entered text can be in either language regardless of the page language.

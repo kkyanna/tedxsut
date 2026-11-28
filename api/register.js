@@ -1,6 +1,6 @@
 // POST /api/register — stage-one registration (application) form.
 import { route, send, readJson, clientIp, HttpError, str, toEnDigits } from "./_lib/util.js";
-import { db, getContent, rateLimit } from "./_lib/db.js";
+import { db, dbConfigured, getContent, rateLimit } from "./_lib/db.js";
 import { mailConfigured, sendMail, confirmEmail } from "./_lib/mail.js";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -16,6 +16,10 @@ export default route({
     const eventId = data.settings.currentEventId;
     const fa = b.lang !== "en";
     if (!reg.open) throw new HttpError(403, fa ? "ثبت‌نام در حال حاضر بسته است." : "Registration is currently closed.");
+    if (!dbConfigured()) {
+      console.error("Registration received but DATABASE_URL is not configured");
+      throw new HttpError(503, fa ? "ثبت‌نام موقتاً در دسترس نیست. لطفاً کمی بعد دوباره تلاش کنید." : "Registration is temporarily unavailable. Please try again shortly.");
+    }
 
     const r = {
       first_name: str(b.first_name, 60),

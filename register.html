@@ -19,17 +19,18 @@
 </head>
 <body data-page="register" data-title-en="Register | TEDxSUT">
 <a class="skip" href="#main">Skip</a>
+<div id="progress" aria-hidden="true"></div>
 <div id="site-header"></div>
 
 <main id="main"><section><div class="wrap">
   <div class="sec-head">
-    <span class="eyebrow" data-i18n="reg.eyebrow">مرحله‌ی اول</span>
-    <h1 class="sec-title" data-i18n="reg.title">ثبت‌نام TEDxSUT</h1>
-    <p class="sec-sub" data-i18n="reg.sub">حدود ۳ دقیقه وقت می‌گیرد. فیلدهای «اختیاری» را می‌توانی خالی بگذاری، ولی هرچه بیشتر از خودت بگویی، شناخت بهتری از تو پیدا می‌کنیم.</p>
+    <span class="eyebrow" data-i18n="reg.eyebrow">TEDxSUT</span>
+    <h1 class="sec-title" data-i18n="reg.title">فرم ثبت‌نام</h1>
+    <p class="sec-sub" data-i18n="reg.sub">تکمیل فرم حدود سه دقیقه زمان می‌برد. پاسخ به موارد اختیاری الزامی نیست، اما به شناخت بهتر شما کمک می‌کند.</p>
   </div>
   <div class="form-wrap">
     <form id="reg-form" class="form" novalidate>
-      <div id="reg-closed" class="notice hidden"><span data-i18n="reg.closed">ثبت‌نام هنوز باز نشده است؛ زمان شروع را در</span> <a class="purple" href="/links" data-i18n="reg.closed.link">صفحات TEDxSUT</a> <span data-i18n="reg.closed2">اعلام می‌کنیم.</span></div>
+      <div id="reg-closed" class="notice hidden"><span data-i18n="reg.closed">ثبت‌نام هنوز آغاز نشده است. زمان شروع از طریق</span> <a class="purple" href="/links" data-i18n="reg.closed.link">صفحات رسمی TEDxSUT</a> <span data-i18n="reg.closed2">اطلاع‌رسانی می‌شود.</span></div>
       <fieldset>
         <legend data-i18n="reg.contact">اطلاعات تماس</legend>
         <div class="row2">
@@ -38,7 +39,7 @@
         </div>
         <div class="row2">
           <div><label for="phone" data-i18n="reg.phone">شماره موبایل</label><input id="phone" name="phone" type="tel" dir="ltr" required inputmode="tel" placeholder="09xxxxxxxxx" autocomplete="tel"></div>
-          <div><label for="email"><span data-i18n="reg.email">ایمیل</span> <small data-i18n="reg.email.hint">(نتیجه به این ایمیل ارسال می‌شود)</small></label><input id="email" name="email" type="email" dir="ltr" required maxlength="120" autocomplete="email"></div>
+          <div><label for="email"><span data-i18n="reg.email">ایمیل</span> <small data-i18n="reg.email.hint">(نتیجه به این نشانی اطلاع داده می‌شود)</small></label><input id="email" name="email" type="email" dir="ltr" required maxlength="120" autocomplete="email"></div>
         </div>
         <div><label for="birth_year"><span data-i18n="reg.birth">سال تولد</span> <small data-i18n="reg.opt">(اختیاری)</small></label><input id="birth_year" name="birth_year" inputmode="numeric" maxlength="4" placeholder="مثلا ۱۳۸۰" data-i18n-ph="ph.birth"></div>
       </fieldset>
@@ -49,18 +50,18 @@
           <div><label for="major" data-i18n="reg.major">رشته</label><input id="major" name="major" maxlength="100"></div>
           <div><label for="university" data-i18n="reg.uni">محل تحصیل</label><input id="university" name="university" maxlength="100" placeholder="مثلا دانشگاه صنعتی شریف" data-i18n-ph="ph.uni"></div>
         </div>
-        <p class="hint" data-i18n="reg.student.hint">بلیت دانشجویی ممکن است هنگام ورود با کارت دانشجویی معتبر بررسی شود.</p>
+        <p class="hint" data-i18n="reg.student.hint">ممکن است ارائه‌ی کارت دانشجویی معتبر هنگام ورود درخواست شود.</p>
       </fieldset>
       <fieldset>
-        <legend data-i18n="reg.you">درباره‌ی تو</legend>
-        <div><label for="motivation" data-i18n="reg.why">چرا می‌خواهی در TEDxSUT حضور داشته باشی؟</label><textarea id="motivation" name="motivation" required minlength="20" maxlength="1500"></textarea></div>
-        <div><label for="about"><span data-i18n="reg.aboutYou">مختصری درباره‌ی خودت</span> <small data-i18n="reg.aboutYou.hint">(اختیاری · شغل، علاقه‌مندی‌ها، نگاهت به مسائل…)</small></label><textarea id="about" name="about" maxlength="1500"></textarea></div>
+        <legend data-i18n="reg.you">درباره‌ی شما</legend>
+        <div><label for="motivation" data-i18n="reg.why">انگیزه‌ی شما برای حضور در TEDxSUT چیست؟</label><textarea id="motivation" name="motivation" required minlength="20" maxlength="1500"></textarea></div>
+        <div><label for="about"><span data-i18n="reg.aboutYou">معرفی کوتاه</span> <small data-i18n="reg.aboutYou.hint">(اختیاری · حوزه‌ی فعالیت، علاقه‌مندی‌ها و…)</small></label><textarea id="about" name="about" maxlength="1500"></textarea></div>
         <div class="row2">
           <div><label for="linkedin"><span data-i18n="reg.linkedin">لینکدین</span> <small data-i18n="reg.opt">(اختیاری)</small></label><input id="linkedin" name="linkedin" dir="ltr" maxlength="200" placeholder="linkedin.com/in/…"></div>
           <div><label for="instagram"><span data-i18n="reg.instagram">اینستاگرام</span> <small data-i18n="reg.opt">(اختیاری)</small></label><input id="instagram" name="instagram" dir="ltr" maxlength="100" placeholder="@username"></div>
         </div>
         <div><label for="resume"><span data-i18n="reg.resume">لینک رزومه یا نمونه‌کار</span> <small data-i18n="reg.resume.hint">(اختیاری · گوگل‌درایو، سایت شخصی و…)</small></label><input id="resume" name="resume" dir="ltr" maxlength="300" placeholder="https://"></div>
-        <div><label for="referral"><span data-i18n="reg.ref">از کجا با TEDxSUT آشنا شدی؟</span> <small data-i18n="reg.opt">(اختیاری)</small></label><select id="referral" name="referral"></select></div>
+        <div><label for="referral"><span data-i18n="reg.ref">نحوه‌ی آشنایی با TEDxSUT</span> <small data-i18n="reg.opt">(اختیاری)</small></label><select id="referral" name="referral"></select></div>
       </fieldset>
       <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
       <div id="reg-msg" role="alert"></div>
@@ -69,12 +70,12 @@
     <aside class="aside">
       <div class="card">
         <h3 data-i18n="reg.aside.prices">هزینه‌ی بلیت‌ها</h3>
-        <p style="margin-bottom:14px" data-i18n="reg.aside.prices.sub">پرداخت فقط پس از انتخاب و در مرحله‌ی ثبت‌نام نهایی.</p>
+        <p style="margin-bottom:14px" data-i18n="reg.aside.prices.sub">پرداخت در مرحله‌ی ثبت‌نام نهایی انجام می‌شود.</p>
         <div class="tickets" data-tickets></div>
       </div>
       <div class="card">
-        <h3 data-i18n="reg.aside.next">بعد از ارسال فرم</h3>
-        <p data-i18n="reg.aside.next.body">۱. ایمیل تأیید دریافت می‌کنی.<br>۲. تیم ما درخواست‌ها را بررسی می‌کند.<br>۳. اگر انتخاب شوی، لینک ثبت‌نام نهایی و کد اختصاصی یک‌بارمصرف برایت ایمیل می‌شود.</p>
+        <h3 data-i18n="reg.aside.next">مراحل بعدی</h3>
+        <p data-i18n="reg.aside.next.body">۱. دریافت درخواست شما از طریق ایمیل تأیید می‌شود.<br>۲. درخواست‌ها توسط تیم برگزاری بررسی می‌شوند.<br>۳. در صورت انتخاب، دعوت‌نامه‌ی ثبت‌نام نهایی برای شما ارسال خواهد شد.</p>
         <p class="purple" style="margin-top:10px" data-deadline></p>
       </div>
     </aside>
