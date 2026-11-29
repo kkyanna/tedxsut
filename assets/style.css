@@ -11,7 +11,8 @@
   --bg:#08060c; --bg2:#0f0a16; --card:#140d1d; --line:rgba(206,204,207,.14);
   --text:#ffffff; --muted:#b9b6bd;
   --radius:20px; --max:1140px;
-  --grad:linear-gradient(120deg,var(--p1),var(--p2));
+  --grad:linear-gradient(120deg,var(--red),var(--p1) 55%,var(--p2));
+  --red-soft:#ef4a5e;                    /* readable red for small text on dark */
   --btn:linear-gradient(135deg,#9a1ff0,var(--p1) 45%,#5c0aa0);
   /* liquid glass */
   --glass:rgba(255,255,255,.055);
@@ -80,7 +81,7 @@ img{max-width:100%;display:block}
 .hero-sm{min-height:58svh}
 .beam{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .beam::before,.beam::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.5}
-.beam::before{width:600px;height:600px;background:var(--p1);top:-280px;right:-140px;animation:drift 12s ease-in-out infinite alternate}
+.beam::before{width:600px;height:600px;background:var(--red);top:-280px;right:-140px;animation:drift 12s ease-in-out infinite alternate}
 .beam::after{width:560px;height:560px;background:#5a12a8;bottom:-280px;left:-160px;animation:drift 14s ease-in-out infinite alternate-reverse}
 [data-theme="light"] .beam::before,[data-theme="light"] .beam::after{opacity:.2}
 @keyframes drift{to{transform:translate(-60px,50px) scale(1.12)}}
@@ -102,7 +103,7 @@ img{max-width:100%;display:block}
 section{padding:96px 0}
 .sec-head{margin-bottom:44px}
 .row-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
-.eyebrow{color:var(--purple-soft);font-weight:700;font-size:.85rem;letter-spacing:.06em;margin-bottom:6px;display:block}
+.eyebrow{color:var(--red-soft);font-weight:700;font-size:.85rem;letter-spacing:.06em;margin-bottom:6px;display:block}
 .sec-title{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800;line-height:1.35}
 .sec-sub{color:var(--muted);max-width:680px;margin-top:10px}
 .alt{background:var(--bg2)}
@@ -141,7 +142,7 @@ section{padding:96px 0}
 .ev-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .2s,border-color .2s}
 .ev-card:hover{transform:translateY(-4px);border-color:var(--purple-soft)}
 .ev-card img,.ev-ph{aspect-ratio:16/9;width:100%;object-fit:cover}
-.ev-ph{background:radial-gradient(circle at 80% 0%,color-mix(in srgb,var(--p1) 70%,transparent),transparent 60%),radial-gradient(circle at 10% 100%,color-mix(in srgb,var(--p2) 90%,transparent),transparent 65%),var(--bg2)}
+.ev-ph{background:radial-gradient(circle at 85% 0%,color-mix(in srgb,var(--red) 65%,transparent),transparent 55%),radial-gradient(circle at 45% 30%,color-mix(in srgb,var(--p1) 55%,transparent),transparent 60%),radial-gradient(circle at 10% 100%,color-mix(in srgb,var(--p2) 90%,transparent),transparent 65%),var(--bg2)}
 .ev-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:2px}
 .ev-body h3{font-size:1.25rem;direction:ltr;text-align:start;unicode-bidi:plaintext}
 .ev-body p{color:var(--muted)}
@@ -271,7 +272,7 @@ body{animation:pageIn .5s ease both}
 .marquee span{font-size:clamp(1.05rem,2.4vw,1.5rem);font-weight:800;white-space:nowrap;letter-spacing:-.01em}
 .marquee span:nth-of-type(odd){color:transparent;-webkit-text-stroke:1px var(--muted)}
 .marquee span b{color:var(--red);-webkit-text-stroke:0}
-.marquee i{font-style:normal;color:var(--purple-soft)}
+.marquee i{font-style:normal;color:var(--red)}
 .marquee:hover .track{animation-play-state:paused}
 @keyframes marq{to{transform:translateX(-50%)}}
 
@@ -289,7 +290,7 @@ body{animation:pageIn .5s ease both}
 
 /* nav underline */
 .nav ul a{position:relative}
-.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--p1);transform:scaleX(0);transition:transform .25s ease}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--red);transform:scaleX(0);transition:transform .25s ease}
 .nav ul a:hover::after,.nav ul a.active::after{transform:scaleX(1)}
 @media (max-width:1020px){.nav ul a::after{display:none}.nav ul.open{animation:menuIn .25s ease}}
 @keyframes menuIn{from{opacity:0;transform:translateY(-8px)}}
@@ -330,11 +331,13 @@ details[open] p{animation:fadeDown .35s ease}
    ===================================================================== */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
-    radial-gradient(42vmax 42vmax at 88% 8%,color-mix(in srgb,var(--p1) 20%,transparent),transparent 62%),
+    radial-gradient(38vmax 38vmax at 92% 4%,color-mix(in srgb,var(--red) 16%,transparent),transparent 62%),
+    radial-gradient(42vmax 42vmax at 70% 20%,color-mix(in srgb,var(--p1) 14%,transparent),transparent 62%),
     radial-gradient(48vmax 48vmax at 6% 92%,color-mix(in srgb,var(--p2) 55%,transparent),transparent 62%),
     radial-gradient(30vmax 30vmax at 50% 50%,color-mix(in srgb,var(--p1) 6%,transparent),transparent 70%)}
 [data-theme="light"] body::before{background:
-    radial-gradient(42vmax 42vmax at 88% 8%,color-mix(in srgb,var(--p1) 14%,transparent),transparent 62%),
+    radial-gradient(38vmax 38vmax at 92% 4%,color-mix(in srgb,var(--red) 10%,transparent),transparent 62%),
+    radial-gradient(42vmax 42vmax at 70% 20%,color-mix(in srgb,var(--p1) 12%,transparent),transparent 62%),
     radial-gradient(48vmax 48vmax at 6% 92%,color-mix(in srgb,var(--p2) 12%,transparent),transparent 62%)}
 .alt{background:color-mix(in srgb,var(--bg2) 45%,transparent)}
 
@@ -375,3 +378,15 @@ input,textarea,select{background:color-mix(in srgb,var(--bg) 70%,transparent);bo
 #guide,#form-step,section[id]{scroll-margin-top:88px}
 .toolbar-line{color:var(--muted);font-size:.85rem}
 .toolbar-line .step-tag{margin:0}
+
+/* red accents (TEDx red, used sparingly) */
+[data-theme="light"]{--red-soft:#c21f33}
+.nav ul a.active{color:var(--text)}
+.person:hover,.ev-card:hover{border-color:color-mix(in srgb,var(--red) 45%,var(--glass-line))}
+summary::after{color:var(--red-soft)}
+details[open] summary{color:var(--text)}
+.chip a:hover{color:var(--red-soft)}
+.btn.ghost:hover{border-color:var(--red)}
+.vids .yt{color:var(--red-soft)}
+.ticket::after{background:linear-gradient(180deg,var(--red),var(--p1))}
+legend,.step-tag{color:var(--red-soft)}
