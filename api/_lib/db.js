@@ -63,7 +63,15 @@ export async function getContent() {
   const q = await db();
   const rows = await q(`select data, updated_at from site_content where id = 1`);
   if (!rows.length) return { data: defaultContent(), updatedAt: null };
-  return { data: rows[0].data, updatedAt: new Date(rows[0].updated_at).toISOString() };
+  return { data: withNewDefaults(rows[0].data), updatedAt: new Date(rows[0].updated_at).toISOString() };
+}
+
+/** Content saved before a field existed gets that field's default (e.g. registration guidelines). */
+function withNewDefaults(data) {
+  const def = DEFAULT_CONTENT.settings.registration;
+  const reg = data.settings?.registration;
+  if (reg) for (const k of ["guidelines", "guidelinesEn"]) if (!Array.isArray(reg[k])) reg[k] = [...def[k]];
+  return data;
 }
 
 /** Optimistic save: fails with 409 if someone else saved since `expectedUpdatedAt`. */
