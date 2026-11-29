@@ -83,6 +83,12 @@
     return h("div", { class: "f" + (opt.wide || type === "textarea" ? " wide" : "") }, h("label", {}, label), input, opt.help ? h("div", { class: "help" }, opt.help) : null);
   }
 
+  /** textarea ⇄ array of lines */
+  function linesField(obj, key, label) {
+    const ta = h("textarea", { class: /En$/.test(key) ? "en" : "", style: "min-height:180px", oninput: (e) => { obj[key] = e.target.value.split("\n").map((s) => s.trim()).filter(Boolean); markDirty(); } }, (obj[key] || []).join("\n"));
+    return h("div", { class: "f wide" }, h("label", {}, label), ta);
+  }
+
   function imageInput(obj, key) {
     const img = h("img", { src: obj[key] || "", alt: "" });
     const url = h("input", { type: "text", value: obj[key] || "", placeholder: "https://… یا آپلود کنید", oninput: (e) => { obj[key] = e.target.value; img.src = e.target.value; markDirty(); } });
@@ -191,6 +197,9 @@
           field(R, "deadline", "مهلت (فارسی)", "text", { ph: "مثلا تا ۲۰ آذر" }),
           field(R, "deadlineEn", "Deadline (English)"),
           field(R, "finalLink", "لینک ثبت‌نام نهایی (سینماتیکت) — فقط در ایمیل دعوت استفاده می‌شود", "url", { wide: true })),
+        h("h3", { style: "margin-top:18px" }, "دستورالعمل ثبت‌نام"),
+        h("p", { class: "help", style: "margin:-8px 0 12px" }, "پیش از فرم نمایش داده می‌شود و متقاضی باید تأیید کند که آن را خوانده است. هر خط یک بند."),
+        h("div", { class: "fields" }, linesField(R, "guidelines", "فارسی"), linesField(R, "guidelinesEn", "English")),
         h("h3", { style: "margin-top:18px" }, "بلیت‌ها"),
         listEditor(R.tickets, {
           title: (t) => `${t.label || ""} — ${t.price || "بدون قیمت"}`, addLabel: "بلیت جدید", blank: { id: "", label: "", labelEn: "", price: "", priceEn: "" },
@@ -198,7 +207,7 @@
             field(t, "label", "عنوان"), field(t, "labelEn", "Label (English)"), field(t, "price", "قیمت (فارسی)", "text", { ph: "۴۵۰ هزار تومان" }), field(t, "priceEn", "Price (English)", "text", { ph: "450,000 Toman" })],
         })),
       h("div", { class: "box" }, h("h3", {}, "راه‌های ارتباطی"),
-        h("div", { class: "fields" }, field(st.contact, "email", "ایمیل", "url", { ph: "" }), field(st.contact, "telegram", "آیدی تلگرام پشتیبانی", "text", { en: true })),
+        h("div", { class: "fields" }, field(st.contact, "email", "ایمیل", "url", { ph: "" }), field(st.contact, "telegram", "آیدی تلگرام پشتیبانی (اختیاری — خالی بماند تا نمایش داده نشود)", "text", { en: true })),
         h("h3", { style: "margin-top:18px" }, "شبکه‌های اجتماعی"),
         listEditor(st.social, {
           title: (s) => s.label, addLabel: "شبکه‌ی جدید", blank: { label: "", labelEn: "", handle: "", url: "" },
@@ -324,7 +333,7 @@
       catch (x) { toast(x.message, "err"); }
     };
     const fmt = (d) => (d ? new Date(d).toLocaleString("fa-IR", { dateStyle: "short", timeStyle: "short" }) : "");
-    const LABELS = { birth_year: "سال تولد", major: "رشته", university: "محل تحصیل", motivation: "انگیزه", about: "درباره", linkedin: "لینکدین", instagram: "اینستاگرام", resume: "رزومه", referral: "نحوه‌ی آشنایی", lang: "زبان فرم" };
+    const LABELS = { birth_year: "سال تولد", major: "رشته", university: "محل تحصیل", motivation: "انگیزه", about: "درباره", linkedin: "لینکدین", instagram: "اینستاگرام", resume: "رزومه", referral: "نحوه‌ی آشنایی", lang: "زبان فرم", accepted_guidelines: "تأیید دستورالعمل" };
 
     const tbody = h("tbody", {}, shown.flatMap((r) => {
       const tr = h("tr", { class: "row" + (r.selected ? " sel" : ""), onclick: (e) => { if (e.target.tagName === "INPUT") return; openRow = openRow === r.id ? null : r.id; drawRegs(p); } },
@@ -333,7 +342,7 @@
         h("td", { class: "ltr" }, r.phone), h("td", { class: "ltr" }, r.email), h("td", {}, r.ticket),
         h("td", {}, fmt(r.created_at)), h("td", { class: "code" }, r.code || ""), h("td", {}, r.invited_at ? "✓ " + fmt(r.invited_at) : ""));
       if (openRow !== r.id) return [tr];
-      const dl = h("dl", { class: "kv" }, Object.entries(LABELS).filter(([k]) => r[k]).flatMap(([k, l]) => [h("dt", {}, l), h("dd", {}, /^https?:/.test(r[k]) ? h("a", { href: r[k], target: "_blank", rel: "noopener", class: "purple ltr" }, r[k]) : r[k])]));
+      const dl = h("dl", { class: "kv" }, Object.entries(LABELS).filter(([k]) => r[k]).flatMap(([k, l]) => [h("dt", {}, l), h("dd", {}, r[k] === true ? "✓ بله" : /^https?:/.test(r[k]) ? h("a", { href: r[k], target: "_blank", rel: "noopener", class: "purple ltr" }, r[k]) : r[k])]));
       return [tr, h("tr", { class: "detail" }, h("td", { colspan: 8 }, dl,
         h("div", { style: "margin-top:12px" }, h("button", { class: "btn danger xs", onclick: async () => {
           if (!confirm("این ثبت‌نام برای همیشه حذف شود؟")) return;

@@ -28,8 +28,18 @@
     <h1 class="sec-title" data-i18n="reg.title">فرم ثبت‌نام</h1>
     <p class="sec-sub" data-i18n="reg.sub">تکمیل فرم حدود سه دقیقه زمان می‌برد. پاسخ به موارد اختیاری الزامی نیست، اما به شناخت بهتر شما کمک می‌کند.</p>
   </div>
-  <div class="form-wrap">
+  <div id="guide" class="guide">
+    <span class="step-tag" data-i18n="guide.step">مرحله‌ی ۱ از ۲</span>
+    <h2 data-i18n="guide.title">دستورالعمل ثبت‌نام</h2>
+    <p data-i18n="guide.sub">لطفاً پیش از تکمیل فرم، نکات زیر را با دقت مطالعه کنید.</p>
+    <ol id="guide-list"></ol>
+    <label class="agree"><input type="checkbox" id="agree"> <span data-i18n="guide.agree">دستورالعمل ثبت‌نام را مطالعه کرده‌ام و با فرایند ثبت‌نام آشنا هستم.</span></label>
+    <button type="button" class="btn" id="guide-next" disabled data-i18n="guide.next">ادامه و تکمیل فرم</button>
+  </div>
+  <div class="form-wrap hidden" id="form-step">
     <form id="reg-form" class="form" novalidate>
+      <div class="toolbar-line"><span class="step-tag" data-i18n="guide.step2">مرحله‌ی ۲ از ۲</span> · <button type="button" class="edit-guide" id="show-guide" data-i18n="guide.again">مشاهده‌ی دوباره‌ی دستورالعمل</button></div>
+      <input type="hidden" name="accepted_guidelines" id="accepted_guidelines" value="">
       <div id="reg-closed" class="notice hidden"><span data-i18n="reg.closed">ثبت‌نام هنوز آغاز نشده است. زمان شروع از طریق</span> <a class="purple" href="/links" data-i18n="reg.closed.link">صفحات رسمی TEDxSUT</a> <span data-i18n="reg.closed2">اطلاع‌رسانی می‌شود.</span></div>
       <fieldset>
         <legend data-i18n="reg.contact">اطلاعات تماس</legend>
@@ -73,11 +83,7 @@
         <p style="margin-bottom:14px" data-i18n="reg.aside.prices.sub">پرداخت در مرحله‌ی ثبت‌نام نهایی انجام می‌شود.</p>
         <div class="tickets" data-tickets></div>
       </div>
-      <div class="card">
-        <h3 data-i18n="reg.aside.next">مراحل بعدی</h3>
-        <p data-i18n="reg.aside.next.body">۱. دریافت درخواست شما از طریق ایمیل تأیید می‌شود.<br>۲. درخواست‌ها توسط تیم برگزاری بررسی می‌شوند.<br>۳. در صورت انتخاب، دعوت‌نامه‌ی ثبت‌نام نهایی برای شما ارسال خواهد شد.</p>
-        <p class="purple" style="margin-top:10px" data-deadline></p>
-      </div>
+      <p class="purple" data-deadline></p>
     </aside>
   </div>
 </div></section></main>

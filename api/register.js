@@ -37,7 +37,9 @@ export default route({
       resume: str(b.resume, 300),
       referral: str(b.referral, 60),
       lang: fa ? "fa" : "en",
+      accepted_guidelines: b.accepted_guidelines === "yes",
     };
+    if (!r.accepted_guidelines) throw new HttpError(400, fa ? "لطفاً ابتدا دستورالعمل ثبت‌نام را مطالعه و تأیید کنید." : "Please read and accept the registration guidelines first.");
 
     const ticket = reg.tickets.find((t) => t.id === r.ticket);
     const errors = [];

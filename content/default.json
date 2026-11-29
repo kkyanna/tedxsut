@@ -19,11 +19,27 @@
           "price": "",
           "labelEn": "Regular"
         }
+      ],
+      "guidelines": [
+        "ثبت‌نام TEDxSUT در دو مرحله انجام می‌شود: تکمیل همین فرم و، در صورت انتخاب، ثبت‌نام نهایی.",
+        "تکمیل فرم به معنای قطعی شدن حضور نیست. با توجه به ظرفیت محدود رویداد، شرکت‌کنندگان از میان درخواست‌ها انتخاب می‌شوند.",
+        "نتیجه‌ی بررسی تنها از طریق ایمیل اعلام می‌شود؛ لطفاً نشانی ایمیل را با دقت وارد کنید و پوشه‌ی Spam را نیز بررسی کنید.",
+        "برای افراد منتخب دعوت‌نامه‌ای شامل لینک ثبت‌نام نهایی و کد اختصاصی ارسال می‌شود. این کد شخصی، یک‌بارمصرف و غیرقابل انتقال است.",
+        "تهیه‌ی بلیت فقط از طریق لینک دعوت‌نامه امکان‌پذیر است و پرداخت تنها در همان مرحله انجام می‌شود.",
+        "لطفاً فرم را فقط یک بار تکمیل کنید؛ ارسال چندباره تأثیری در نتیجه ندارد."
+      ],
+      "guidelinesEn": [
+        "TEDxSUT registration has two stages: completing this form and, if selected, final registration.",
+        "Submitting the form does not guarantee attendance. As seating is limited, attendees are selected from among the applications.",
+        "Results are announced by email only. Please enter your email address carefully and check your spam folder.",
+        "Selected applicants receive an invitation containing the final registration link and a personal code. The code is personal, single-use and non-transferable.",
+        "Tickets can only be purchased through the invitation link; payment is made only at that stage.",
+        "Please submit the form only once; multiple submissions do not affect the outcome."
       ]
     },
     "contact": {
       "email": "tedxsut@gmail.com",
-      "telegram": "@Tedxsutinfo"
+      "telegram": ""
     },
     "social": [
       {
@@ -97,15 +113,21 @@
     },
     {
       "q": "چگونه می‌توانم سخنرانی را معرفی کنم یا در برگزاری همکاری داشته باشم؟",
-      "a": "معرفی کوتاه سخنران پیشنهادی یا سوابق خود را از طریق ایمیل یا تلگرام TEDxSUT برای ما ارسال کنید.",
+      "a": "معرفی کوتاه سخنران پیشنهادی یا سوابق خود را به ایمیل TEDxSUT بفرستید یا در دایرکت اینستاگرام یا کانال تلگرام TEDxSUT پیام دهید.",
       "qEn": "How can I nominate a speaker or volunteer?",
-      "aEn": "Send a short introduction of the nominee, or of your own background, to TEDxSUT by email or Telegram."
+      "aEn": "Send a short introduction of the nominee, or of your own background, to TEDxSUT's email, or message us via Instagram or Telegram direct messages."
     },
     {
       "q": "برای همکاری به‌عنوان حامی با چه کسی در ارتباط باشم؟",
-      "a": "از طریق ایمیل یا تلگرام پشتیبانی با ما در ارتباط باشید تا اطلاعات بسته‌های حمایت برای شما ارسال شود.",
+      "a": "از طریق ایمیل TEDxSUT یا دایرکت اینستاگرام و تلگرام با ما در ارتباط باشید تا اطلاعات بسته‌های حمایت برای شما ارسال شود.",
       "qEn": "Who should I contact about partnership opportunities?",
-      "aEn": "Contact us by email or Telegram and we will send you information about our partnership packages."
+      "aEn": "Contact us by email or via Instagram or Telegram direct messages, and we will send you information about our partnership packages."
+    },
+    {
+      "q": "چگونه با تیم TEDxSUT در ارتباط باشم؟",
+      "a": "از طریق ایمیل tedxsut@gmail.com یا ارسال پیام در دایرکت اینستاگرام و کانال تلگرام TEDxSUT.",
+      "qEn": "How can I contact the TEDxSUT team?",
+      "aEn": "By email at tedxsut@gmail.com, or by sending a direct message to TEDxSUT on Instagram or Telegram."
     }
   ],
   "events": [

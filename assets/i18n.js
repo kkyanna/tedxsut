@@ -45,6 +45,11 @@ window.I18N = {
     "reg.submit": "Submit application",
     "reg.aside.prices": "Ticket prices", "reg.aside.prices.sub": "Payment is made at the final registration stage.",
     "reg.aside.next": "Next steps", "reg.aside.next.body": "1. You will receive an email confirming your application.<br>2. Applications are reviewed by the organizing team.<br>3. If selected, you will receive an invitation to complete your registration.",
+    "guide.step": "Step 1 of 2", "guide.step2": "Step 2 of 2", "guide.title": "Registration guidelines",
+    "guide.sub": "Please read the following carefully before completing the form.",
+    "guide.agree": "I have read the registration guidelines and understand the registration process.",
+    "guide.next": "Continue to the form", "guide.again": "View the guidelines again",
+    "links.dm": "To reach us, send a direct message on Instagram or Telegram, or email us.",
     "ph.birth": "e.g. 2001", "ph.uni": "e.g. Sharif University of Technology",
     // events
     "ev.eyebrow": "Archive", "ev.title": "Past events", "ev.sub": "Talks, speakers and moments from previous editions of TEDxSUT.",

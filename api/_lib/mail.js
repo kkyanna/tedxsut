@@ -29,11 +29,11 @@ const SITE = process.env.SITE_URL || "https://tedxsut.com";
 function wrap(inner, lang) {
   return `<div dir="${lang === "en" ? "ltr" : "rtl"}" style="font-family:Tahoma,Arial,sans-serif;background:#f4f4f5;padding:24px">
   <div style="max-width:560px;margin:auto;background:#fff;border-radius:16px;overflow:hidden">
-    <div style="background:#0a0a0b;padding:20px 24px;direction:ltr;font:900 22px Arial,sans-serif;color:#fff"><span style="color:#e62b1e">TEDx</span>SUT</div>
-    <div style="height:4px;background:#e62b1e;background:linear-gradient(90deg,#e62b1e,#7b3fe4)"></div>
+    <div style="background:#0a0a0b;padding:20px 24px;direction:ltr;font:900 22px Arial,sans-serif;color:#fff"><span style="color:#d3263a">TEDx</span>SUT</div>
+    <div style="height:4px;background:#8707d8;background:linear-gradient(90deg,#8707d8,#3b0865)"></div>
     <div style="padding:24px;line-height:1.9;color:#111;font-size:15px">${inner}</div>
     <div style="padding:16px 24px;background:#fafafa;color:#888;font-size:12px;text-align:center">
-      <a href="${SITE}" style="color:#7b3fe4">${SITE.replace(/^https?:\/\//, "")}</a><br>
+      <a href="${SITE}" style="color:#8707d8">${SITE.replace(/^https?:\/\//, "")}</a><br>
       <span dir="ltr">This independent TEDx event is operated under license from TED.</span>
     </div>
   </div></div>`;
@@ -94,7 +94,7 @@ export function inviteEmail({ first_name, code, link, lang }) {
       <div style="text-align:center;margin:24px 0">
         <div style="font-size:13px;color:#777">${L.yourCode}</div>
         <div style="font-family:monospace;font-size:28px;font-weight:bold;letter-spacing:4px;direction:ltr;margin:6px 0 20px">${esc(code)}</div>
-        <a href="${esc(link)}" style="background:#e62b1e;color:#fff;text-decoration:none;padding:12px 28px;border-radius:999px;font-weight:bold;display:inline-block">${L.cta}</a>
+        <a href="${esc(link)}" style="background:#8707d8;color:#fff;text-decoration:none;padding:12px 28px;border-radius:999px;font-weight:bold;display:inline-block">${L.cta}</a>
       </div>
       <p style="color:#777;font-size:13px">${L.i2}</p>`, lang),
   };

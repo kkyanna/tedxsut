@@ -15,7 +15,7 @@ const COLS = [
   ["phone", "موبایل"], ["email", "ایمیل"], ["birth_year", "سال تولد"], ["ticket", "نوع بلیت"],
   ["major", "رشته"], ["university", "محل تحصیل"], ["motivation", "انگیزه"], ["about", "درباره"],
   ["linkedin", "لینکدین"], ["instagram", "اینستاگرام"], ["resume", "رزومه"], ["referral", "نحوه‌ی آشنایی"],
-  ["lang", "زبان"], ["duplicate", "تکراری"], ["selected", "منتخب"], ["code", "کد دعوت"], ["invited_at", "زمان دعوت"],
+  ["lang", "زبان"], ["accepted_guidelines", "تأیید دستورالعمل"], ["duplicate", "تکراری"], ["selected", "منتخب"], ["code", "کد دعوت"], ["invited_at", "زمان دعوت"],
 ];
 
 const ids = (v) => (Array.isArray(v) ? v.map(Number).filter(Number.isInteger) : []);

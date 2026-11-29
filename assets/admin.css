@@ -10,10 +10,10 @@ body{line-height:1.7}
 .status{display:flex;gap:6px;flex-wrap:wrap}
 .pill{font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted)}
 .pill.ok{border-color:#22c55e55;color:#22c55e}
-.pill.no{border-color:#e62b1e66;color:var(--red)}
+.pill.no{border-color:#d3263a66;color:var(--red)}
 .tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:24px 0}
 .tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
-.tabs button.on{color:var(--text);border-color:var(--red)}
+.tabs button.on{color:var(--text);border-color:var(--p1)}
 .panel{padding-bottom:120px}
 .box{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:18px}
 .box > h3{margin-bottom:14px;font-size:1.05rem}
@@ -47,7 +47,7 @@ body{line-height:1.7}
 .ev-list button{display:flex;justify-content:space-between;gap:8px;text-align:start;background:var(--bg2);border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:12px;cursor:pointer;font:inherit}
 .ev-list button.on{border-color:var(--purple)}
 .tag{font-size:.7rem;border-radius:999px;padding:1px 8px;background:var(--card);color:var(--muted);white-space:nowrap}
-.tag.cur{background:var(--red);color:#fff}
+.tag.cur{background:var(--p1);color:#fff}
 .tag.draft{border:1px dashed var(--line)}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
 .gal div{position:relative}

@@ -224,7 +224,29 @@
     submit.disabled = !R.open;
     submit.textContent = R.open ? D().submit : D().closedBtn;
     syncStudent();
-    if (!formBound) bindForm(form);
+    // step 1: guidelines (shown before the form; must be acknowledged)
+    const lines = (lang === "en" && (R.guidelinesEn || []).length ? R.guidelinesEn : R.guidelines) || [];
+    $("#guide-list").innerHTML = lines.map((t) => `<li>${esc(t)}</li>`).join("");
+    if (!formBound) { bindGuide(); bindForm(form); }
+  }
+
+  function bindGuide() {
+    const agree = $("#agree"), next = $("#guide-next"), guide = $("#guide"), step = $("#form-step");
+    agree.addEventListener("change", () => (next.disabled = !agree.checked));
+    next.addEventListener("click", () => {
+      if (!agree.checked) return;
+      $("#accepted_guidelines").value = "yes";
+      guide.classList.add("hidden");
+      step.classList.remove("hidden");
+      step.querySelectorAll(".reveal:not(.in)").forEach((el) => el.classList.add("in"));
+      step.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+      setTimeout(() => $("#first_name").focus({ preventScroll: true }), 400);
+    });
+    $("#show-guide").addEventListener("click", () => {
+      step.classList.add("hidden");
+      guide.classList.remove("hidden");
+      guide.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    });
   }
 
   function syncStudent() {
@@ -278,6 +300,7 @@
       if (!C.settings.registration.open) return;
       if (!form.checkValidity()) { form.reportValidity(); return; }
       const body = Object.fromEntries(new FormData(form));
+      if (body.accepted_guidelines !== "yes") { $("#show-guide").click(); return; }
       body.lang = lang;
       body.birth_year = toEn(body.birth_year || "");
       submit.disabled = true; submit.textContent = D().submitting;
