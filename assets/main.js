@@ -112,7 +112,47 @@
       </div>
     </article>`;
   const people = (list, empty, opts) => (list && list.length ? `<div class="grid g3">${list.map((p) => person(p, opts)).join("")}</div>` : `<div class="empty">${empty}</div>`);
-  const sponsorsGrid = (list) => `<div class="grid g4">${list.map((s) => `<a class="sponsor reveal" href="${esc(s.url || "#")}" target="_blank" rel="noopener sponsored" title="${esc(L(s, "name"))}">${s.logo ? `<img src="${esc(s.logo)}" alt="${esc(L(s, "name"))}" loading="lazy">` : `<span>${esc(L(s, "name"))}</span>`}</a>`).join("")}</div>`;
+  // a sponsor is a link only when it has a URL
+  const sponsorTag = (s, cls, inner) => s.url
+    ? `<a class="${cls}" href="${esc(s.url)}" target="_blank" rel="noopener sponsored" title="${esc(L(s, "name"))}">${inner}</a>`
+    : `<div class="${cls}" title="${esc(L(s, "name"))}">${inner}</div>`;
+  const logoGrid = (list) => `<div class="grid g4">${list.map((s) => sponsorTag(s, "sponsor reveal",
+    s.logo ? `<img src="${esc(s.logo)}" alt="${esc(L(s, "name"))}" loading="lazy">` : `<span>${esc(L(s, "name"))}</span>`)).join("")}</div>`;
+  // Instagram-style slider of sponsor posts (used when sponsors have a `slide` image)
+  const slider = (list) => `
+    <div class="slider" data-slider>
+      <div class="slides" tabindex="0" aria-label="${D().sponsors}">${list.map((s) => sponsorTag(s, "slide",
+        `<img src="${esc(s.slide)}" alt="${esc(L(s, "name"))}" loading="lazy"><span class="cap">${esc(L(s, "name"))}${s.url ? ' <i aria-hidden="true">↗</i>' : ""}</span>`)).join("")}</div>
+      <button class="icon-btn sl-prev" type="button" aria-label="prev">‹</button>
+      <button class="icon-btn sl-next" type="button" aria-label="next">›</button>
+    </div>`;
+  const sponsorsGrid = (list) => {
+    const withSlides = list.filter((s) => s.slide), rest = list.filter((s) => !s.slide);
+    return (withSlides.length ? slider(withSlides) : "") + (rest.length ? logoGrid(rest) : "");
+  };
+  function bindSliders() {
+    $$("[data-slider]").forEach((sl) => {
+      if (sl.dataset.bound) return;
+      sl.dataset.bound = 1;
+      const track = $(".slides", sl);
+      const step = () => (track.firstElementChild?.getBoundingClientRect().width || 300) + 16;
+      const dir = () => (getComputedStyle(track).direction === "rtl" ? -1 : 1);
+      const go = (n) => {
+        const max = track.scrollWidth - track.clientWidth;
+        const atEnd = Math.abs(track.scrollLeft) >= max - 4;
+        if (n > 0 && atEnd) track.scrollTo({ left: 0, behavior: "smooth" });
+        else track.scrollBy({ left: n * step() * dir(), behavior: "smooth" });
+      };
+      $(".sl-prev", sl).onclick = () => go(-1);
+      $(".sl-next", sl).onclick = () => go(1);
+      if (!calm) {
+        let t = setInterval(() => go(1), 3500);
+        const stop = () => { clearInterval(t); t = null; };
+        ["pointerenter", "focusin", "touchstart"].forEach((ev) => sl.addEventListener(ev, stop, { passive: true }));
+        sl.addEventListener("pointerleave", () => { if (!t) t = setInterval(() => go(1), 3500); });
+      }
+    });
+  }
   const tickets = () => C.settings.registration.tickets.map((t) => `<div class="ticket"><span>${lang === "en" ? esc(L(t, "label")) + " ticket" : D().ticket + " " + esc(L(t, "label"))}</span><strong>${esc(L(t, "price") || D().priceSoon)}</strong></div>`).join("");
   const faqList = (list) => list.map((f) => `<details><summary>${esc(L(f, "q"))}</summary><p>${esc(L(f, "a"))}</p></details>`).join("");
   const eventCard = (e) => `
@@ -187,8 +227,13 @@
       if (!L(e, "date")) $$("[data-hero-meta] .chip")[0]?.remove();
     },
     sponsors() {
-      const list = current().sponsors || [];
-      $("#sponsors").innerHTML = list.length ? sponsorsGrid(list) : `<div class="empty">${D().sponsorsSoon}</div>`;
+      const cur = current();
+      const list = cur.sponsors || [];
+      const past = pastEvents().filter((e) => (e.sponsors || []).length);
+      $("#sponsors").innerHTML =
+        `<h2 class="sec-title sm">${esc(cur.title || "")}</h2>` +
+        (list.length ? sponsorsGrid(list) : `<div class="empty">${D().sponsorsSoon}</div>`) +
+        past.map((e) => `<h2 class="sec-title sm" style="margin-top:56px"><a href="/events/${esc(e.id)}">${esc(e.title)}</a></h2>${sponsorsGrid(e.sponsors)}`).join("");
       const em = $("[data-email]");
       if (em) { em.textContent = C.settings.contact.email; em.href = "mailto:" + C.settings.contact.email; }
     },
@@ -393,6 +438,7 @@
     footer();
     if (C && pages[page]) pages[page]();
     fixDir();
+    bindSliders();
     reveal();
   }
 

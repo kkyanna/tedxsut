@@ -71,6 +71,19 @@ function withNewDefaults(data) {
   const def = DEFAULT_CONTENT.settings.registration;
   const reg = data.settings?.registration;
   if (reg) for (const k of ["guidelines", "guidelinesEn"]) if (!Array.isArray(reg[k])) reg[k] = [...def[k]];
+
+  // Archive content shipped with the site fills in events the admin hasn't filled yet:
+  // empty lists/fields get the default; anything the admin entered is kept as is.
+  if (Array.isArray(data.events)) {
+    for (const de of DEFAULT_CONTENT.events) {
+      const e = data.events.find((x) => x.id === de.id);
+      if (!e) continue;
+      for (const [k, v] of Object.entries(de)) {
+        if (Array.isArray(v)) { if (v.length && !(e[k] || []).length) e[k] = structuredClone(v); }
+        else if (typeof v === "string" && v && !e[k]) e[k] = v;
+      }
+    }
+  }
   return data;
 }
 

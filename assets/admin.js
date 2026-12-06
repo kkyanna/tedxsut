@@ -287,8 +287,12 @@
       h("div", { class: "box" }, h("h3", {}, "حامیان"),
         h("p", { class: "help", style: "margin:-8px 0 12px" }, "طبق قوانین TED، لوگوی حامیان فقط در صفحه‌ی «حامیان» و صفحه‌ی همین رویداد نمایش داده می‌شود، نه صفحه‌ی اصلی."),
         listEditor(e.sponsors, {
-          title: (s) => s.name, thumb: "logo", addLabel: "حامی جدید", blank: { name: "", nameEn: "", logo: "", url: "" },
-          fields: (s) => [field(s, "name", "نام"), field(s, "nameEn", "Name (English)"), field(s, "logo", "لوگو (PNG/SVG با پس‌زمینه‌ی شفاف)", "image", { wide: true }), field(s, "url", "لینک سایت", "url", { wide: true })],
+          title: (s) => s.name, thumb: "logo", addLabel: "حامی جدید", blank: { name: "", nameEn: "", logo: "", slide: "", url: "", tier: "" },
+          fields: (s) => [field(s, "name", "نام"), field(s, "nameEn", "Name (English)"),
+            field(s, "tier", "سطح حمایت", "select", { options: [["", "—"], ["special", "حامی ویژه"], ["partner", "حامی همراه"]] }),
+            field(s, "url", "لینک سایت", "url"),
+            field(s, "logo", "لوگو (PNG/SVG با پس‌زمینه‌ی شفاف)", "image", { wide: true }),
+            field(s, "slide", "پست اسلایدر (اختیاری، ۴:۵ — اگر پر باشد به‌جای لوگو در اسلایدر نمایش داده می‌شود)", "image", { wide: true })],
         })),
       h("div", { class: "box" }, h("h3", {}, "تیم برگزاری"),
         listEditor(e.team, {

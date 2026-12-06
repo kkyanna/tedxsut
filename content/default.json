@@ -156,78 +156,622 @@
       "title": "TEDxSUT 2025",
       "yearFa": "۱۴۰۴",
       "themeEn": "Where the light gets in",
-      "themeFa": "جایی که نور وارد می‌شود",
-      "date": "",
+      "themeFa": "آنجا که نور راه می‌یابد",
+      "date": "پنجشنبه ۲۹ آبان ۱۴۰۴",
       "time": "",
-      "venue": "دانشگاه صنعتی شریف",
+      "venue": "دانشگاه صنعتی شریف، سالن جابربن‌حیان",
       "mapUrl": "",
-      "intro": "TEDxSUT 2025 با تم «جایی که نور وارد می‌شود» برگزار شد؛ درباره‌ی ترک‌ها، شکست‌ها و لحظه‌هایی که از دلشان نور راه پیدا می‌کند.",
-      "cover": "",
-      "speakers": [],
-      "gallery": [],
-      "sponsors": [],
+      "intro": "TEDxSUT 2025 با تم «آنجا که نور راه می‌یابد» در سالن جابربن‌حیان دانشگاه صنعتی شریف برگزار شد؛ روایت‌هایی از ترک‌ها، شکست‌ها و لحظه‌هایی که نور از دل آن‌ها راه پیدا می‌کند.",
+      "cover": "/assets/img/gallery/2025/05.jpg",
+      "speakers": [
+        {
+          "name": "میلاد منشی‌پور",
+          "nameEn": "Milad Monshipour",
+          "title": "",
+          "titleEn": "",
+          "photo": "/assets/img/speakers/2025/milad-monshipour.jpg",
+          "youtube": "",
+          "aparat": ""
+        },
+        {
+          "name": "بیاتریس سالاس",
+          "nameEn": "Beatriz Salas",
+          "title": "",
+          "titleEn": "",
+          "photo": "/assets/img/speakers/2025/beatriz-salas.jpg",
+          "youtube": "",
+          "aparat": ""
+        },
+        {
+          "name": "دکتر فرهاد نیلی",
+          "nameEn": "Dr. Farhad Nili",
+          "title": "",
+          "titleEn": "",
+          "photo": "/assets/img/speakers/2025/farhad-nili.jpg",
+          "youtube": "",
+          "aparat": ""
+        },
+        {
+          "name": "مجید حسینی‌نژاد",
+          "nameEn": "Majid Hosseini Nejad",
+          "title": "",
+          "titleEn": "",
+          "photo": "/assets/img/speakers/2025/majid-hosseini-nejad.jpg",
+          "youtube": "",
+          "aparat": ""
+        },
+        {
+          "name": "محسن شریفیان",
+          "nameEn": "Mohsen Sharifian",
+          "title": "",
+          "titleEn": "",
+          "photo": "/assets/img/speakers/2025/mohsen-sharifian.jpg",
+          "youtube": "",
+          "aparat": ""
+        },
+        {
+          "name": "بزرگمهر حسین‌پور",
+          "nameEn": "Bozorgmehr Hosseinpour",
+          "title": "",
+          "titleEn": "",
+          "photo": "/assets/img/speakers/2025/bozorgmehr-hosseinpour.jpg",
+          "youtube": "",
+          "aparat": ""
+        },
+        {
+          "name": "محمود کلاری",
+          "nameEn": "Mahmoud Kalari",
+          "title": "",
+          "titleEn": "",
+          "photo": "/assets/img/speakers/2025/mahmoud-kalari.jpg",
+          "youtube": "",
+          "aparat": ""
+        },
+        {
+          "name": "پوران درخشنده",
+          "nameEn": "Pouran Derakhshandeh",
+          "title": "",
+          "titleEn": "",
+          "photo": "/assets/img/speakers/2025/pouran-derakhshandeh.jpg",
+          "youtube": "",
+          "aparat": ""
+        },
+        {
+          "name": "مجید عزیزی",
+          "nameEn": "Majid Azizi",
+          "title": "",
+          "titleEn": "",
+          "photo": "/assets/img/speakers/2025/majid-azizi.jpg",
+          "youtube": "",
+          "aparat": ""
+        },
+        {
+          "name": "پویا پاک‌نژاد",
+          "nameEn": "Pouya Paknejad",
+          "title": "میزبان رویداد",
+          "titleEn": "Host",
+          "photo": "/assets/img/speakers/2025/pouya-paknejad.jpg",
+          "youtube": "",
+          "aparat": ""
+        }
+      ],
+      "gallery": [
+        "/assets/img/posters/2025.jpg",
+        "/assets/img/gallery/2025/01.jpg",
+        "/assets/img/gallery/2025/02.jpg",
+        "/assets/img/gallery/2025/03.jpg",
+        "/assets/img/gallery/2025/04.jpg",
+        "/assets/img/gallery/2025/05.jpg",
+        "/assets/img/gallery/2025/06.jpg",
+        "/assets/img/gallery/2025/07.jpg",
+        "/assets/img/gallery/2025/08.jpg"
+      ],
+      "sponsors": [
+        {
+          "name": "اسنپ‌تریپ",
+          "nameEn": "SnappTrip",
+          "logo": "",
+          "slide": "/assets/img/slides/2025/02.jpg",
+          "url": "https://www.snapptrip.com",
+          "tier": "special"
+        },
+        {
+          "name": "ملی‌گلد",
+          "nameEn": "MelliGold",
+          "logo": "",
+          "slide": "/assets/img/slides/2025/03.jpg",
+          "url": "https://melligold.com",
+          "tier": "special"
+        },
+        {
+          "name": "بانکینو",
+          "nameEn": "Bankino",
+          "logo": "",
+          "slide": "/assets/img/slides/2025/04.jpg",
+          "url": "https://bankino.digital",
+          "tier": "special"
+        },
+        {
+          "name": "زرین آیند",
+          "nameEn": "Zarrin Ayand",
+          "logo": "",
+          "slide": "/assets/img/slides/2025/05.jpg",
+          "url": "https://zarrinone.com",
+          "tier": "special"
+        },
+        {
+          "name": "کروز",
+          "nameEn": "Crouse",
+          "logo": "",
+          "slide": "/assets/img/slides/2025/06.jpg",
+          "url": "https://crouse.ir",
+          "tier": "special"
+        },
+        {
+          "name": "حامی علوم انسانی",
+          "nameEn": "Haamee",
+          "logo": "",
+          "slide": "/assets/img/slides/2025/07.jpg",
+          "url": "https://haamee.org",
+          "tier": "partner"
+        },
+        {
+          "name": "راسا گستر خاورمیانه",
+          "nameEn": "Rasa Gostar Middle East",
+          "logo": "",
+          "slide": "/assets/img/slides/2025/08.jpg",
+          "url": "",
+          "tier": "partner"
+        },
+        {
+          "name": "لافارر",
+          "nameEn": "Lá farrerr",
+          "logo": "",
+          "slide": "/assets/img/slides/2025/09.jpg",
+          "url": "",
+          "tier": "partner"
+        },
+        {
+          "name": "نشر مون",
+          "nameEn": "Moon Publishing",
+          "logo": "",
+          "slide": "/assets/img/slides/2025/10.jpg",
+          "url": "https://moonpub.ir",
+          "tier": "partner"
+        },
+        {
+          "name": "گروه زر",
+          "nameEn": "Zar Group",
+          "logo": "",
+          "slide": "/assets/img/slides/2025/11.jpg",
+          "url": "https://zargroup.ir",
+          "tier": "partner"
+        },
+        {
+          "name": "کادنس",
+          "nameEn": "Cadens",
+          "logo": "",
+          "slide": "/assets/img/slides/2025/12.jpg",
+          "url": "",
+          "tier": "partner"
+        },
+        {
+          "name": "مهتین",
+          "nameEn": "Mehtin",
+          "logo": "",
+          "slide": "/assets/img/slides/2025/13.jpg",
+          "url": "https://mehtin.com",
+          "tier": "partner"
+        },
+        {
+          "name": "سینماتیکت",
+          "nameEn": "CinemaTicket",
+          "logo": "",
+          "slide": "/assets/img/slides/2025/14.jpg",
+          "url": "https://cinematicket.org",
+          "tier": "partner"
+        },
+        {
+          "name": "پاورباکس",
+          "nameEn": "Powerbox",
+          "logo": "",
+          "slide": "/assets/img/slides/2025/15.jpg",
+          "url": "https://www.powerbox.ir",
+          "tier": "partner"
+        },
+        {
+          "name": "الیپون",
+          "nameEn": "Elipon",
+          "logo": "",
+          "slide": "/assets/img/slides/2025/16.jpg",
+          "url": "https://elipon.ir",
+          "tier": "partner"
+        },
+        {
+          "name": "گروه سولیکو",
+          "nameEn": "Solico Group",
+          "logo": "",
+          "slide": "/assets/img/slides/2025/17.jpg",
+          "url": "https://solico-group.com",
+          "tier": "partner"
+        }
+      ],
       "team": [],
-      "venueEn": "Sharif University of Technology",
-      "introEn": "TEDxSUT 2025 explored the theme \"Where the light gets in\" — about cracks, failures, and the moments when light finds its way through them."
+      "venueEn": "Sharif University of Technology, Jaber ibn Hayyan Hall",
+      "introEn": "TEDxSUT 2025, themed \"Where the light gets in\", took place at Jaber ibn Hayyan Hall, Sharif University of Technology — stories of cracks, failures and the moments when light finds its way through them.",
+      "dateEn": "Thursday, November 20, 2025"
     },
     {
       "id": "2024",
       "published": true,
-      "title": "TEDxSUT 2024",
+      "title": "TEDxSUTWomen 2024",
       "yearFa": "۱۴۰۳",
       "themeEn": "",
       "themeFa": "",
-      "date": "",
+      "date": "پنجشنبه ۱۴ تیر ۱۴۰۳",
       "time": "",
       "venue": "دانشگاه صنعتی شریف",
       "mapUrl": "",
-      "intro": "",
-      "cover": "",
-      "speakers": [],
-      "gallery": [],
-      "sponsors": [],
+      "intro": "TEDxSUTWomen 2024 با محوریت روایت‌ها و تجربه‌های زنان در دانشگاه صنعتی شریف برگزار شد.",
+      "cover": "/assets/img/gallery/2024/01.jpg",
+      "speakers": [
+        {
+          "name": "بهاره صفرنیا",
+          "nameEn": "Bahareh Safarnia",
+          "title": "",
+          "titleEn": "",
+          "photo": "/assets/img/speakers/2024/bahareh-safarnia.jpg",
+          "youtube": "",
+          "aparat": ""
+        },
+        {
+          "name": "مینو طاهری",
+          "nameEn": "Minoo Taheri",
+          "title": "",
+          "titleEn": "",
+          "photo": "/assets/img/speakers/2024/minoo-taheri.jpg",
+          "youtube": "",
+          "aparat": ""
+        },
+        {
+          "name": "فاطمه مهجوریان",
+          "nameEn": "Fatemeh Mahjourian",
+          "title": "",
+          "titleEn": "",
+          "photo": "/assets/img/speakers/2024/fatemeh-mahjourian.jpg",
+          "youtube": "",
+          "aparat": ""
+        },
+        {
+          "name": "یلدا صمدی",
+          "nameEn": "Yalda Samadi",
+          "title": "",
+          "titleEn": "",
+          "photo": "/assets/img/speakers/2024/yalda-samadi.jpg",
+          "youtube": "",
+          "aparat": ""
+        },
+        {
+          "name": "نیوشا امیری",
+          "nameEn": "Niusha Amiri",
+          "title": "",
+          "titleEn": "",
+          "photo": "/assets/img/speakers/2024/niusha-amiri.jpg",
+          "youtube": "",
+          "aparat": ""
+        },
+        {
+          "name": "سپیده توکلی‌نیک",
+          "nameEn": "Sepideh Tavakkoli Nik",
+          "title": "",
+          "titleEn": "",
+          "photo": "/assets/img/speakers/2024/sepideh-tavakkoli-nik.jpg",
+          "youtube": "",
+          "aparat": ""
+        },
+        {
+          "name": "مهدیه معین",
+          "nameEn": "Mahdieh Moien",
+          "title": "",
+          "titleEn": "",
+          "photo": "/assets/img/speakers/2024/mahdieh-moien.jpg",
+          "youtube": "",
+          "aparat": ""
+        },
+        {
+          "name": "مژده لواسانی",
+          "nameEn": "Mojdeh Lavasani",
+          "title": "مجری",
+          "titleEn": "Host",
+          "photo": "/assets/img/speakers/2024/mojdeh-lavasani.jpg",
+          "youtube": "",
+          "aparat": ""
+        }
+      ],
+      "gallery": [
+        "/assets/img/gallery/2024/01.jpg",
+        "/assets/img/gallery/2024/02.jpg",
+        "/assets/img/gallery/2024/03.jpg",
+        "/assets/img/gallery/2024/04.jpg"
+      ],
+      "sponsors": [
+        {
+          "name": "رمزینکس",
+          "nameEn": "Ramzinex",
+          "logo": "/assets/img/sponsors/2024/ramzinex.svg",
+          "url": "https://ramzinex.com",
+          "tier": "",
+          "slide": ""
+        },
+        {
+          "name": "بانی‌مد",
+          "nameEn": "Banimode",
+          "logo": "/assets/img/sponsors/2024/banimode.svg",
+          "url": "https://www.banimode.com",
+          "tier": "",
+          "slide": ""
+        },
+        {
+          "name": "هلو",
+          "nameEn": "Holoo",
+          "logo": "/assets/img/sponsors/2024/holoo.jpg",
+          "url": "https://holoo.co.ir",
+          "tier": "",
+          "slide": ""
+        },
+        {
+          "name": "موری",
+          "nameEn": "Mori",
+          "logo": "/assets/img/sponsors/2024/mori.png",
+          "url": "",
+          "tier": "",
+          "slide": ""
+        },
+        {
+          "name": "فرمند",
+          "nameEn": "Farmand",
+          "logo": "/assets/img/sponsors/2024/farmand.jpg",
+          "url": "",
+          "tier": "",
+          "slide": ""
+        },
+        {
+          "name": "پرپروک",
+          "nameEn": "PerPerook",
+          "logo": "/assets/img/sponsors/2024/perperook.png",
+          "url": "",
+          "tier": "",
+          "slide": ""
+        },
+        {
+          "name": "پنتر",
+          "nameEn": "Panter",
+          "logo": "/assets/img/sponsors/2024/panter.svg",
+          "url": "",
+          "tier": "",
+          "slide": ""
+        },
+        {
+          "name": "گروه باران",
+          "nameEn": "Baran Group",
+          "logo": "/assets/img/sponsors/2024/baran-group.svg",
+          "url": "",
+          "tier": "",
+          "slide": ""
+        },
+        {
+          "name": "نشر میلکان",
+          "nameEn": "Milkan Publishing",
+          "logo": "/assets/img/sponsors/2024/milkan.png",
+          "url": "",
+          "tier": "",
+          "slide": ""
+        },
+        {
+          "name": "گروه درسا",
+          "nameEn": "Dorsa Group",
+          "logo": "/assets/img/sponsors/2023/dorsa-group.svg",
+          "url": "",
+          "tier": "",
+          "slide": ""
+        },
+        {
+          "name": "اکوایران",
+          "nameEn": "EcoIran",
+          "logo": "/assets/img/sponsors/2023/ecoiran.jpg",
+          "url": "https://ecoiran.com",
+          "tier": "",
+          "slide": ""
+        },
+        {
+          "name": "دیسترو کافی",
+          "nameEn": "Diestro Coffee",
+          "logo": "/assets/img/sponsors/2023/diestro-coffee.png",
+          "url": "",
+          "tier": "",
+          "slide": ""
+        }
+      ],
       "team": [],
-      "venueEn": "Sharif University of Technology"
+      "venueEn": "Sharif University of Technology",
+      "dateEn": "Thursday, July 4, 2024",
+      "introEn": "TEDxSUTWomen 2024, held at Sharif University of Technology, centred on the stories and experiences of women."
     },
     {
       "id": "2023",
       "published": true,
       "title": "TEDxSUT 2023",
       "yearFa": "۱۴۰۲",
-      "themeEn": "",
-      "themeFa": "",
+      "themeEn": "In Pursuit of Comprehension",
+      "themeFa": "در جست‌وجوی شناخت",
       "date": "پنجشنبه ۷ دی ۱۴۰۲",
       "time": "۸ تا ۱۶",
       "venue": "دانشگاه صنعتی شریف، سالن استاد ربیعی",
       "mapUrl": "",
-      "intro": "",
-      "cover": "",
-      "speakers": [],
-      "gallery": [],
-      "sponsors": [],
+      "intro": "نخستین دوره‌ی TEDxSUT در دی‌ماه ۱۴۰۲ با تم «در جست‌وجوی شناخت» در دانشگاه صنعتی شریف برگزار شد.",
+      "cover": "/assets/img/gallery/2023/03.jpg",
+      "speakers": [
+        {
+          "name": "حسن تفتیان",
+          "nameEn": "Hassan Taftian",
+          "title": "",
+          "titleEn": "",
+          "photo": "/assets/img/speakers/2023/hassan-taftian.jpg",
+          "youtube": "",
+          "aparat": ""
+        },
+        {
+          "name": "مسعود شادنام",
+          "nameEn": "Masoud Shadnam",
+          "title": "",
+          "titleEn": "",
+          "photo": "/assets/img/speakers/2023/masoud-shadnam.jpg",
+          "youtube": "",
+          "aparat": ""
+        },
+        {
+          "name": "عبدالمحمود رضوانی",
+          "nameEn": "Abdolmahmoud Rezvani",
+          "title": "",
+          "titleEn": "",
+          "photo": "/assets/img/speakers/2023/abdolmahmoud-rezvani.jpg",
+          "youtube": "",
+          "aparat": ""
+        },
+        {
+          "name": "مرتضی پورمیرزایی",
+          "nameEn": "Morteza Poormirzay",
+          "title": "",
+          "titleEn": "",
+          "photo": "/assets/img/speakers/2023/morteza-poormirzay.jpg",
+          "youtube": "",
+          "aparat": ""
+        },
+        {
+          "name": "امیرحسین فرزانه",
+          "nameEn": "Amirhossein Farzaneh",
+          "title": "",
+          "titleEn": "",
+          "photo": "/assets/img/speakers/2023/amirhossein-farzaneh.jpg",
+          "youtube": "",
+          "aparat": ""
+        },
+        {
+          "name": "کامیاب فرهادی",
+          "nameEn": "Kamyab Farhadi",
+          "title": "",
+          "titleEn": "",
+          "photo": "/assets/img/speakers/2023/kamyab-farhadi.jpg",
+          "youtube": "",
+          "aparat": ""
+        },
+        {
+          "name": "میرطاووسی",
+          "nameEn": "Mirtavoosi",
+          "title": "",
+          "titleEn": "",
+          "photo": "/assets/img/speakers/2023/mirtavoosi.jpg",
+          "youtube": "",
+          "aparat": ""
+        },
+        {
+          "name": "داوودی",
+          "nameEn": "Davoodi",
+          "title": "",
+          "titleEn": "",
+          "photo": "/assets/img/speakers/2023/davoodi.jpg",
+          "youtube": "",
+          "aparat": ""
+        },
+        {
+          "name": "درویش",
+          "nameEn": "Darvish",
+          "title": "",
+          "titleEn": "",
+          "photo": "/assets/img/speakers/2023/darvish.jpg",
+          "youtube": "",
+          "aparat": ""
+        }
+      ],
+      "gallery": [
+        "/assets/img/gallery/2023/01.jpg",
+        "/assets/img/gallery/2023/02.jpg",
+        "/assets/img/gallery/2023/03.jpg",
+        "/assets/img/gallery/2023/04.jpg",
+        "/assets/img/gallery/2023/05.jpg",
+        "/assets/img/gallery/2023/06.jpg"
+      ],
+      "sponsors": [
+        {
+          "name": "اسنپ",
+          "nameEn": "Snapp",
+          "logo": "/assets/img/sponsors/2023/snapp.svg",
+          "url": "https://snapp.ir",
+          "tier": "",
+          "slide": ""
+        },
+        {
+          "name": "نماوا",
+          "nameEn": "Namava",
+          "logo": "/assets/img/sponsors/2023/namava.png",
+          "url": "https://www.namava.ir",
+          "tier": "",
+          "slide": ""
+        },
+        {
+          "name": "اکوایران",
+          "nameEn": "EcoIran",
+          "logo": "/assets/img/sponsors/2023/ecoiran.jpg",
+          "url": "https://ecoiran.com",
+          "tier": "",
+          "slide": ""
+        },
+        {
+          "name": "گروه درسا",
+          "nameEn": "Dorsa Group",
+          "logo": "/assets/img/sponsors/2023/dorsa-group.svg",
+          "url": "",
+          "tier": "",
+          "slide": ""
+        },
+        {
+          "name": "دیسترو کافی",
+          "nameEn": "Diestro Coffee",
+          "logo": "/assets/img/sponsors/2023/diestro-coffee.png",
+          "url": "",
+          "tier": "",
+          "slide": ""
+        },
+        {
+          "name": "نشر کرگدن",
+          "nameEn": "Kargadan Publishing",
+          "logo": "/assets/img/sponsors/2023/kargadan.jpg",
+          "url": "",
+          "tier": "",
+          "slide": ""
+        },
+        {
+          "name": "ایشتوویگو",
+          "nameEn": "Ishtovigo",
+          "logo": "/assets/img/sponsors/2023/ishtovigo.jpg",
+          "url": "",
+          "tier": "",
+          "slide": ""
+        },
+        {
+          "name": "پادکست امی‌فر",
+          "nameEn": "AmiFar Podcast",
+          "logo": "/assets/img/sponsors/2023/amifar.jpg",
+          "url": "",
+          "tier": "",
+          "slide": ""
+        }
+      ],
       "team": [],
       "venueEn": "Sharif University of Technology, Rabiei Hall",
       "dateEn": "Thursday, December 28, 2023",
-      "timeEn": "8:00–16:00"
-    },
-    {
-      "id": "women",
-      "published": false,
-      "title": "TEDxSUTWomen",
-      "yearFa": "",
-      "themeEn": "",
-      "themeFa": "",
-      "date": "",
-      "time": "",
-      "venue": "دانشگاه صنعتی شریف",
-      "mapUrl": "",
-      "intro": "",
-      "cover": "",
-      "speakers": [],
-      "gallery": [],
-      "sponsors": [],
-      "team": [],
-      "venueEn": "Sharif University of Technology"
+      "timeEn": "8:00–16:00",
+      "introEn": "The first edition of TEDxSUT, themed \"In Pursuit of Comprehension\", was held at Sharif University of Technology in December 2023."
     },
     {
       "id": "2019",

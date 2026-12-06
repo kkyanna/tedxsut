@@ -390,3 +390,25 @@ details[open] summary{color:var(--text)}
 .vids .yt{color:var(--red-soft)}
 .ticket::after{background:linear-gradient(180deg,var(--red),var(--p1))}
 legend,.step-tag{color:var(--red-soft)}
+
+/* ---------- sponsor slider (Instagram posts) ---------- */
+.sec-title.sm{font-size:clamp(1.2rem,2.6vw,1.6rem);margin-bottom:20px}
+.sec-title.sm a:hover{color:var(--red-soft)}
+.slider{position:relative}
+.slides{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--p1) transparent;overscroll-behavior-x:contain}
+.slides::-webkit-scrollbar{height:6px}
+.slides::-webkit-scrollbar-thumb{background:var(--p1);border-radius:6px}
+.slide{flex:0 0 clamp(220px,28vw,300px);scroll-snap-align:start;position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--glass-line);box-shadow:var(--glass-shadow);background:#000;transition:transform .3s,border-color .3s}
+.slide img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.slide .cap{position:absolute;inset:auto 0 0 0;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff;font-weight:700;font-size:.92rem;opacity:0;transform:translateY(8px);transition:.3s}
+a.slide:hover,a.slide:focus-visible{transform:translateY(-4px);border-color:var(--red)}
+a.slide:hover img{transform:scale(1.04)}
+.slide:hover .cap,.slide:focus-visible .cap{opacity:1;transform:none}
+@media (hover:none){.slide .cap{opacity:1;transform:none}}
+.sl-prev,.sl-next{position:absolute;top:calc(50% - 30px);z-index:2;background-color:var(--glass-strong);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);font-size:1.5rem;line-height:1}
+.sl-prev{inset-inline-start:-10px} .sl-next{inset-inline-end:-10px}
+[dir="rtl"] .sl-prev,[dir="rtl"] .sl-next{transform:scaleX(-1)}
+@media (max-width:600px){.sl-prev,.sl-next{display:none}.slide{flex-basis:72vw}}
+div.sponsor{cursor:default}
+.person .ph img{object-position:50% 25%}
+@media (max-width:600px){.g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sponsor{padding:14px}.sponsor img{max-height:64px}}
