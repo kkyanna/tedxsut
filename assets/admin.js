@@ -278,9 +278,9 @@
       h("div", { class: "box" }, h("h3", {}, "سخنرانان"),
         listEditor(e.speakers, {
           title: (s) => [s.name, s.title].filter(Boolean).join(" — "), thumb: "photo", addLabel: "سخنران جدید",
-          blank: { name: "", nameEn: "", title: "", titleEn: "", photo: "", youtube: "", aparat: "" },
+          blank: { name: "", nameEn: "", title: "", titleEn: "", photo: "", bio: "", bioEn: "", youtube: "", aparat: "" },
           fields: (s) => [field(s, "name", "نام"), field(s, "nameEn", "Name (English)"), field(s, "title", "عنوان سخنرانی / حوزه"), field(s, "titleEn", "Talk title (English)"),
-            field(s, "photo", "عکس (عمودی ۴:۵)", "image", { wide: true }), field(s, "youtube", "لینک یوتیوب", "url"), field(s, "aparat", "لینک آپارات (اختیاری)", "url")],
+            field(s, "photo", "عکس (عمودی ۴:۵)", "image", { wide: true }), field(s, "bio", "معرفی کوتاه (با بردن موس روی عکس نمایش داده می‌شود)", "textarea"), field(s, "bioEn", "Short bio (English)", "textarea"), field(s, "youtube", "لینک یوتیوب", "url"), field(s, "aparat", "لینک آپارات (اختیاری)", "url")],
         })),
       h("div", { class: "box" }, h("h3", {}, "گالری"), gal,
         h("div", { style: "margin-top:12px" }, h("button", { type: "button", class: "btn sec xs", onclick: () => multi.click() }, "+ افزودن عکس‌ها"), multi)),

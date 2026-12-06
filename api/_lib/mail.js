@@ -27,9 +27,9 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const SITE = process.env.SITE_URL || "https://tedxsut.com";
 
 function wrap(inner, lang) {
-  return `<div dir="${lang === "en" ? "ltr" : "rtl"}" style="font-family:Tahoma,Arial,sans-serif;background:#f4f4f5;padding:24px">
+  return `<div dir="${lang === "en" ? "ltr" : "rtl"}" style="font-family:Vazirmatn,Vazir,Tahoma,Arial,sans-serif;background:#f4f4f5;padding:24px">
   <div style="max-width:560px;margin:auto;background:#fff;border-radius:16px;overflow:hidden">
-    <div style="background:#0a0a0b;padding:20px 24px;direction:ltr;font:900 22px Arial,sans-serif;color:#fff"><span style="color:#d3263a">TEDx</span>SUT</div>
+    <div style="background:#0a0a0b;padding:20px 24px;direction:ltr;font:900 22px Vazirmatn,Vazir,Arial,sans-serif;color:#fff"><span style="color:#d3263a">TEDx</span>SUT</div>
     <div style="height:4px;background:#8707d8;background:linear-gradient(90deg,#8707d8,#3b0865)"></div>
     <div style="padding:24px;line-height:1.9;color:#111;font-size:15px">${inner}</div>
     <div style="padding:16px 24px;background:#fafafa;color:#888;font-size:12px;text-align:center">

@@ -50,7 +50,7 @@ img{max-width:100%;display:block}
 #site-header{position:sticky;top:0;z-index:50;min-height:65px}
 .nav{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.logo{font-weight:800;font-size:1.35rem;direction:ltr;letter-spacing:-.02em;white-space:nowrap;font-family:Helvetica,Arial,"Vazirmatn",sans-serif}
+.logo{font-weight:800;font-size:1.35rem;direction:ltr;letter-spacing:-.02em;white-space:nowrap;font-family:inherit}
 .logo b{color:var(--red);font-weight:900}
 .nav ul{display:flex;gap:20px;list-style:none;align-items:center}
 .nav ul a{color:var(--muted);font-size:.93rem;transition:color .2s;white-space:nowrap}
@@ -412,3 +412,49 @@ a.slide:hover img{transform:scale(1.04)}
 div.sponsor{cursor:default}
 .person .ph img{object-position:50% 25%}
 @media (max-width:600px){.g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sponsor{padding:14px}.sponsor img{max-height:64px}}
+
+/* =====================================================================
+   Speaker cards: one visual language for photos shot in very different
+   light — monochrome + brand duotone tint, bio revealed on hover/focus.
+   ===================================================================== */
+.person{position:relative;outline:none}
+.person .ph{position:relative;aspect-ratio:4/5;isolation:isolate;background:#0d0912}
+.person .ph img{filter:grayscale(1) contrast(1.12) brightness(.92);transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s}
+.person .ph::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(155deg,var(--red) 0%,var(--p1) 55%,var(--p2) 100%);mix-blend-mode:color;opacity:.55;transition:opacity .5s}
+.person .ph::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,transparent 55%,rgba(8,6,12,.55) 100%)}
+.person:hover .ph img,.person:focus-visible .ph img,.person:focus-within .ph img{filter:grayscale(.15) contrast(1.05) brightness(.6);transform:scale(1.05)}
+.person:hover .ph::before,.person:focus-within .ph::before{opacity:.25}
+.ini{font-size:2.4rem;font-weight:800;color:var(--muted);position:relative;z-index:2}
+.bio{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:20px 18px;
+  background:linear-gradient(180deg,rgba(20,8,32,.15) 0%,rgba(20,8,32,.82) 45%,rgba(10,6,16,.96) 100%);color:#fff;
+  opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.bio-name{font-weight:800;font-size:1rem;color:#fff}
+.bio-name::after{content:"";display:block;width:32px;height:2px;margin-top:6px;background:linear-gradient(90deg,var(--red),var(--p1))}
+.bio p{font-size:.88rem;line-height:1.8;color:#e9e4ee}
+.person:hover .bio,.person:focus-visible .bio,.person:focus-within .bio{opacity:1;transform:none}
+.bio-hint{position:absolute;top:12px;inset-inline-end:12px;z-index:3;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  font-weight:800;font-size:.8rem;line-height:1;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:opacity .3s}
+.person:hover .bio-hint,.person:focus-within .bio-hint{opacity:0}
+.person.has-bio{cursor:pointer}
+.person .info{position:relative;z-index:2}
+.person .info::before{content:"";position:absolute;top:0;inset-inline:18px;height:1px;background:linear-gradient(90deg,transparent,var(--glass-line),transparent)}
+@media (prefers-reduced-motion:reduce){.bio,.person .ph img{transition:none}}
+/* duotone v2: monochrome multiplied by a red→purple gradient — bright studio backdrops and dark stage shots end up in the same palette */
+.person .ph img{filter:grayscale(1) contrast(1.18) brightness(.95)}
+.person .ph::before{background:linear-gradient(160deg,#e0475a 0%,#9b2fe0 50%,#3b0865 100%);mix-blend-mode:multiply;opacity:.9}
+[data-theme="light"] .person .ph::before{opacity:.75}
+.person:hover .ph::before,.person:focus-within .ph::before{opacity:.55}
+.bio-name{display:none}
+.bio p::before{content:"";display:block;width:32px;height:2px;margin-bottom:10px;background:linear-gradient(90deg,var(--red),var(--p1))}
+@media (max-width:600px){
+  .grid.g3:has(> .person){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .person .info{padding:10px 12px 12px}
+  .person h3{font-size:.92rem}
+  .person p{font-size:.8rem}
+  .bio{padding:12px}
+  .bio p{font-size:.76rem;line-height:1.7}
+  .bio-hint{top:8px;inset-inline-end:8px;width:22px;height:22px}
+}

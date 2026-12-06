@@ -104,14 +104,20 @@
 
   /* ---------------- components ---------------- */
   const initials = (n) => esc((n || "").trim().charAt(0));
-  const person = (p, { video } = {}) => `
-    <article class="person reveal">
-      <div class="ph">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(L(p, "name"))}" loading="lazy">` : initials(L(p, "name"))}</div>
+  // Photos are shown in a unified duotone; a short bio slides in on hover (tap/focus on touch devices).
+  const person = (p, { video } = {}) => {
+    const bio = L(p, "bio");
+    return `
+    <article class="person reveal${bio ? " has-bio" : ""}"${bio ? ' tabindex="0"' : ""}>
+      <div class="ph">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(L(p, "name"))}" loading="lazy">` : `<span class="ini">${initials(L(p, "name"))}</span>`}
+        ${bio ? `<div class="bio"><span class="bio-name">${esc(L(p, "name"))}</span><p>${esc(bio)}</p></div><span class="bio-hint" aria-hidden="true">i</span>` : ""}
+      </div>
       <div class="info"><h3>${esc(L(p, "name"))}</h3><p>${esc(L(p, "title") || L(p, "role"))}</p>
       ${video && (p.youtube || p.aparat) ? `<div class="vids">${p.youtube ? `<a class="yt" href="${esc(p.youtube)}" target="_blank" rel="noopener">${D().watch}</a>` : ""}${p.aparat ? `<a class="ap" href="${esc(p.aparat)}" target="_blank" rel="noopener">${D().aparat}</a>` : ""}</div>` : ""}
       </div>
     </article>`;
-  const people = (list, empty, opts) => (list && list.length ? `<div class="grid g3">${list.map((p) => person(p, opts)).join("")}</div>` : `<div class="empty">${empty}</div>`);
+  };
+  const people =(list, empty, opts) => (list && list.length ? `<div class="grid g3">${list.map((p) => person(p, opts)).join("")}</div>` : `<div class="empty">${empty}</div>`);
   // a sponsor is a link only when it has a URL
   const sponsorTag = (s, cls, inner) => s.url
     ? `<a class="${cls}" href="${esc(s.url)}" target="_blank" rel="noopener sponsored" title="${esc(L(s, "name"))}">${inner}</a>`
@@ -426,7 +432,7 @@
 
   /* Admin-entered text can be in either language regardless of the page language.
      Direction comes from the text itself: any Persian letter → rtl (so "TEDx چیست…" stays rtl). */
-  const BIDI = ".lead,.person h3,.person p,.ev-body p,details summary,details p,.ticket span,.ticket strong,.choice b,.choice span,.chip,footer .soc a,.link-btn span,[data-hero-sub]";
+  const BIDI = ".lead,.person h3,.person p,.bio p,.ev-body p,details summary,details p,.ticket span,.ticket strong,.choice b,.choice span,.chip,footer .soc a,.link-btn span,[data-hero-sub]";
   const fixDir = () => $$(BIDI).forEach((el) => {
     const t = el.textContent.trim();
     if (t) el.dir = /[؀-ۿ]/.test(t) ? "rtl" : "ltr";
