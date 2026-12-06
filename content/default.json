@@ -173,7 +173,8 @@
           "youtube": "",
           "aparat": "",
           "bio": "کارآفرین؛ هم‌بنیان‌گذار و مدیرعامل پیشین تپسی و بنیان‌گذار AIR، کارگزاری املاک مبتنی بر هوش مصنوعی در دبی.",
-          "bioEn": "Entrepreneur; co-founder and former CEO of Tapsi, and founder of AIR, an AI-powered real-estate brokerage in Dubai."
+          "bioEn": "Entrepreneur; co-founder and former CEO of Tapsi, and founder of AIR, an AI-powered real-estate brokerage in Dubai.",
+          "cutout": "/assets/img/speakers/2025/milad-monshipour.webp"
         },
         {
           "name": "بیاتریس سالاس",
@@ -184,7 +185,8 @@
           "youtube": "",
           "aparat": "",
           "bio": "پژوهشگر و مترجم اسپانیایی ساکن تهران که شاهنامه‌ی فردوسی را به زبان اسپانیایی ترجمه کرده است.",
-          "bioEn": "Spanish scholar and translator based in Tehran, who translated Ferdowsi's Shahnameh into Spanish."
+          "bioEn": "Spanish scholar and translator based in Tehran, who translated Ferdowsi's Shahnameh into Spanish.",
+          "cutout": "/assets/img/speakers/2025/beatriz-salas.webp"
         },
         {
           "name": "دکتر فرهاد نیلی",
@@ -195,7 +197,8 @@
           "youtube": "",
           "aparat": "",
           "bio": "اقتصاددان و استاد دانشکده‌ی مدیریت و اقتصاد دانشگاه صنعتی شریف؛ مدیرکل پیشین اقتصادی بانک مرکزی و رئیس پیشین پژوهشکده‌ی پولی و بانکی.",
-          "bioEn": "Economist and professor at Sharif University's Graduate School of Management and Economics; former head of economics at the Central Bank of Iran and of the Monetary and Banking Research Institute."
+          "bioEn": "Economist and professor at Sharif University's Graduate School of Management and Economics; former head of economics at the Central Bank of Iran and of the Monetary and Banking Research Institute.",
+          "cutout": "/assets/img/speakers/2025/farhad-nili.webp"
         },
         {
           "name": "مجید حسینی‌نژاد",
@@ -206,7 +209,8 @@
           "youtube": "",
           "aparat": "",
           "bio": "کارآفرین و بنیان‌گذار علی‌بابا، از بزرگ‌ترین پلتفرم‌های آنلاین سفر در ایران.",
-          "bioEn": "Entrepreneur and founder of Alibaba, one of Iran's largest online travel platforms."
+          "bioEn": "Entrepreneur and founder of Alibaba, one of Iran's largest online travel platforms.",
+          "cutout": "/assets/img/speakers/2025/majid-hosseini-nejad.webp"
         },
         {
           "name": "محسن شریفیان",
@@ -217,7 +221,8 @@
           "youtube": "",
           "aparat": "",
           "bio": "نوازنده‌ی نی‌انبان و پژوهشگر موسیقی بوشهر؛ بنیان‌گذار و سرپرست گروه موسیقی لیان.",
-          "bioEn": "Neyanban player and researcher of the music of Bushehr; founder and leader of the Lian ensemble."
+          "bioEn": "Neyanban player and researcher of the music of Bushehr; founder and leader of the Lian ensemble.",
+          "cutout": "/assets/img/speakers/2025/mohsen-sharifian.webp"
         },
         {
           "name": "بزرگمهر حسین‌پور",
@@ -228,7 +233,8 @@
           "youtube": "",
           "aparat": "",
           "bio": "کارتونیست، نقاش و طراح که از سال ۱۳۶۹ با نشریاتی چون گل‌آقا همکاری کرده است.",
-          "bioEn": "Cartoonist, painter and designer who has worked with publications such as Gol-Agha since 1990."
+          "bioEn": "Cartoonist, painter and designer who has worked with publications such as Gol-Agha since 1990.",
+          "cutout": "/assets/img/speakers/2025/bozorgmehr-hosseinpour.webp"
         },
         {
           "name": "محمود کلاری",
@@ -239,7 +245,8 @@
           "youtube": "",
           "aparat": "",
           "bio": "مدیر فیلمبرداری و عکاس؛ فیلمبردار آثاری چون «جدایی نادر از سیمین» و «بچه‌های آسمان».",
-          "bioEn": "Cinematographer and photographer; director of photography on films including \"A Separation\" and \"Children of Heaven\"."
+          "bioEn": "Cinematographer and photographer; director of photography on films including \"A Separation\" and \"Children of Heaven\".",
+          "cutout": "/assets/img/speakers/2025/mahmoud-kalari.webp"
         },
         {
           "name": "پوران درخشنده",
@@ -250,7 +257,8 @@
           "youtube": "",
           "aparat": "",
           "bio": "کارگردان، تهیه‌کننده و فیلمنامه‌نویس سینمای اجتماعی؛ سازنده‌ی «هیس! دخترها فریاد نمی‌زنند».",
-          "bioEn": "Director, producer and screenwriter of social cinema; maker of \"Hush! Girls Don't Scream\"."
+          "bioEn": "Director, producer and screenwriter of social cinema; maker of \"Hush! Girls Don't Scream\".",
+          "cutout": "/assets/img/speakers/2025/pouran-derakhshandeh.webp"
         }
       ],
       "gallery": [
@@ -422,7 +430,8 @@
           "youtube": "",
           "aparat": "",
           "bio": "",
-          "bioEn": ""
+          "bioEn": "",
+          "cutout": "/assets/img/speakers/2024/bahareh-safarnia.webp"
         },
         {
           "name": "مینو طاهری",
@@ -433,7 +442,8 @@
           "youtube": "",
           "aparat": "",
           "bio": "",
-          "bioEn": ""
+          "bioEn": "",
+          "cutout": "/assets/img/speakers/2024/minoo-taheri.webp"
         },
         {
           "name": "فاطمه مهجوریان",
@@ -444,7 +454,8 @@
           "youtube": "",
           "aparat": "",
           "bio": "",
-          "bioEn": ""
+          "bioEn": "",
+          "cutout": "/assets/img/speakers/2024/fatemeh-mahjourian.webp"
         },
         {
           "name": "یلدا صمدی",
@@ -455,7 +466,8 @@
           "youtube": "",
           "aparat": "",
           "bio": "نوازنده‌ی پیانو و آهنگ‌ساز؛ هم‌بنیان‌گذار آکادمی موسیقی یار.",
-          "bioEn": "Pianist and composer; co-founder of the Yar Academy of Music."
+          "bioEn": "Pianist and composer; co-founder of the Yar Academy of Music.",
+          "cutout": "/assets/img/speakers/2024/yalda-samadi.webp"
         },
         {
           "name": "نیوشا امیری",
@@ -466,7 +478,8 @@
           "youtube": "",
           "aparat": "",
           "bio": "",
-          "bioEn": ""
+          "bioEn": "",
+          "cutout": "/assets/img/speakers/2024/niusha-amiri.webp"
         },
         {
           "name": "سپیده توکلی‌نیک",
@@ -477,7 +490,8 @@
           "youtube": "",
           "aparat": "",
           "bio": "",
-          "bioEn": ""
+          "bioEn": "",
+          "cutout": "/assets/img/speakers/2024/sepideh-tavakkoli-nik.webp"
         },
         {
           "name": "مهدیه معین",
@@ -488,7 +502,8 @@
           "youtube": "",
           "aparat": "",
           "bio": "",
-          "bioEn": ""
+          "bioEn": "",
+          "cutout": "/assets/img/speakers/2024/mahdieh-moien.webp"
         },
         {
           "name": "مژده لواسانی",
@@ -499,7 +514,8 @@
           "youtube": "",
           "aparat": "",
           "bio": "مجری، گوینده و نویسنده‌ی رادیو و تلویزیون.",
-          "bioEn": "Radio and television presenter, announcer and writer."
+          "bioEn": "Radio and television presenter, announcer and writer.",
+          "cutout": "/assets/img/speakers/2024/mojdeh-lavasani.webp"
         }
       ],
       "gallery": [
@@ -634,7 +650,8 @@
           "youtube": "",
           "aparat": "",
           "bio": "دونده‌ی سرعت و نماینده‌ی ایران در المپیک ریو ۲۰۱۶ و توکیو ۲۰۲۰.",
-          "bioEn": "Sprinter who represented Iran at the Rio 2016 and Tokyo 2020 Olympics."
+          "bioEn": "Sprinter who represented Iran at the Rio 2016 and Tokyo 2020 Olympics.",
+          "cutout": "/assets/img/speakers/2023/hassan-taftian.webp"
         },
         {
           "name": "مسعود شادنام",
@@ -645,7 +662,8 @@
           "youtube": "",
           "aparat": "",
           "bio": "",
-          "bioEn": ""
+          "bioEn": "",
+          "cutout": "/assets/img/speakers/2023/masoud-shadnam.webp"
         },
         {
           "name": "عبدالمحمود رضوانی",
@@ -656,7 +674,8 @@
           "youtube": "",
           "aparat": "",
           "bio": "",
-          "bioEn": ""
+          "bioEn": "",
+          "cutout": "/assets/img/speakers/2023/abdolmahmoud-rezvani.webp"
         },
         {
           "name": "مرتضی پورمیرزایی",
@@ -667,7 +686,8 @@
           "youtube": "",
           "aparat": "",
           "bio": "",
-          "bioEn": ""
+          "bioEn": "",
+          "cutout": "/assets/img/speakers/2023/morteza-poormirzay.webp"
         },
         {
           "name": "امیرحسین فرزانه",
@@ -678,7 +698,8 @@
           "youtube": "",
           "aparat": "",
           "bio": "میزبان پادکست «امی‌فر» با محوریت توسعه‌ی فردی و کسب‌وکار.",
-          "bioEn": "Host of the AmiFar podcast on personal development and business."
+          "bioEn": "Host of the AmiFar podcast on personal development and business.",
+          "cutout": "/assets/img/speakers/2023/amirhossein-farzaneh.webp"
         },
         {
           "name": "کامیاب فرهادی",
@@ -689,7 +710,8 @@
           "youtube": "",
           "aparat": "",
           "bio": "",
-          "bioEn": ""
+          "bioEn": "",
+          "cutout": "/assets/img/speakers/2023/kamyab-farhadi.webp"
         },
         {
           "name": "میرطاووسی",
@@ -700,7 +722,8 @@
           "youtube": "",
           "aparat": "",
           "bio": "",
-          "bioEn": ""
+          "bioEn": "",
+          "cutout": "/assets/img/speakers/2023/mirtavoosi.webp"
         },
         {
           "name": "داوودی",
@@ -711,7 +734,8 @@
           "youtube": "",
           "aparat": "",
           "bio": "",
-          "bioEn": ""
+          "bioEn": "",
+          "cutout": "/assets/img/speakers/2023/davoodi.webp"
         },
         {
           "name": "درویش",
@@ -722,7 +746,8 @@
           "youtube": "",
           "aparat": "",
           "bio": "",
-          "bioEn": ""
+          "bioEn": "",
+          "cutout": "/assets/img/speakers/2023/darvish.webp"
         }
       ],
       "gallery": [

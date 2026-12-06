@@ -79,7 +79,16 @@ function withNewDefaults(data) {
       const e = data.events.find((x) => x.id === de.id);
       if (!e) continue;
       for (const [k, v] of Object.entries(de)) {
-        if (Array.isArray(v)) { if (v.length && !(e[k] || []).length) e[k] = structuredClone(v); }
+        if (Array.isArray(v)) {
+          if (v.length && !(e[k] || []).length) e[k] = structuredClone(v);
+          else if (Array.isArray(e[k])) {
+            // same person/sponsor already saved: fill fields added later (e.g. cut-out photo)
+            for (const item of e[k]) {
+              const di = v.find((x) => x && item && typeof x === "object" && x.name && x.name === item.name);
+              if (di) for (const [ik, iv] of Object.entries(di)) if (typeof iv === "string" && iv && !item[ik]) item[ik] = iv;
+            }
+          }
+        }
         else if (typeof v === "string" && v && !e[k]) e[k] = v;
       }
     }

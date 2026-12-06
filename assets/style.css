@@ -463,3 +463,24 @@ div.sponsor{cursor:default}
 .person .ph::before{display:none}
 .person .ph::after{background:linear-gradient(180deg,transparent 60%,rgba(8,6,12,.45) 100%)}
 .person:hover .ph img,.person:focus-visible .ph img,.person:focus-within .ph img{filter:saturate(.92) brightness(.55);transform:scale(1.05)}
+
+/* ---------- poster-style speaker cards (cut-out, B/W portrait over a light chevron, like the 2025 poster) ---------- */
+.person .ph.cut{background:radial-gradient(120% 80% at 50% 100%,#1a1020 0%,#0b080e 70%)}
+.person .ph.cut::after{display:none}
+.chev{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(115deg,rgba(211,38,58,0) 0%,rgba(211,38,58,.35) 30%,#d3263a 62%,#ff5a6e 100%);
+  clip-path:polygon(18% 0,58% 0,100% 50%,58% 100%,18% 100%,60% 50%);
+  transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s}
+[dir="rtl"] .chev{transform:scaleX(-1)}
+.person .ph.cut img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;object-position:50% 100%;
+  filter:grayscale(1) contrast(1.12) brightness(1.02) drop-shadow(0 10px 24px rgba(0,0,0,.55))}
+.person:hover .ph.cut img,.person:focus-within .ph.cut img{filter:grayscale(1) contrast(1.1) brightness(.5);transform:scale(1.03)}
+.person:hover .chev,.person:focus-within .chev{filter:saturate(1.2) brightness(1.1)}
+[dir="ltr"] .person:hover .chev{transform:translateX(6%)}
+[dir="rtl"] .person:hover .chev{transform:scaleX(-1) translateX(6%)}
+.person .ph.cut .bio{z-index:2}
+.person .ph.cut .bio-hint{z-index:3}
+[data-theme="light"] .person .ph.cut{background:radial-gradient(120% 80% at 50% 100%,#2a1830 0%,#120c16 70%)}
+/* chevron points right in both languages, as on the poster */
+[dir="rtl"] .chev{transform:none}
+[dir="rtl"] .person:hover .chev,[dir="rtl"] .person:focus-within .chev,[dir="ltr"] .person:hover .chev{transform:translateX(6%)}

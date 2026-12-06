@@ -109,7 +109,7 @@
     const bio = L(p, "bio");
     return `
     <article class="person reveal${bio ? " has-bio" : ""}"${bio ? ' tabindex="0"' : ""}>
-      <div class="ph">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(L(p, "name"))}" loading="lazy">` : `<span class="ini">${initials(L(p, "name"))}</span>`}
+      <div class="ph${p.cutout ? " cut" : ""}">${p.cutout ? `<span class="chev" aria-hidden="true"></span><img src="${esc(p.cutout)}" alt="${esc(L(p, "name"))}" loading="lazy">` : p.photo ? `<img src="${esc(p.photo)}" alt="${esc(L(p, "name"))}" loading="lazy">` : `<span class="ini">${initials(L(p, "name"))}</span>`}
         ${bio ? `<div class="bio"><span class="bio-name">${esc(L(p, "name"))}</span><p>${esc(bio)}</p></div><span class="bio-hint" aria-hidden="true">i</span>` : ""}
       </div>
       <div class="info"><h3>${esc(L(p, "name"))}</h3><p>${esc(L(p, "title") || L(p, "role"))}</p>
