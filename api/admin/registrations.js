@@ -14,7 +14,7 @@ const COLS = [
   ["id", "شناسه"], ["created_at", "زمان ثبت"], ["first_name", "نام"], ["last_name", "نام خانوادگی"],
   ["phone", "موبایل"], ["email", "ایمیل"], ["birth_year", "سال تولد"], ["ticket", "نوع بلیت"],
   ["major", "رشته"], ["university", "محل تحصیل"], ["motivation", "انگیزه"], ["about", "درباره"],
-  ["linkedin", "لینکدین"], ["instagram", "اینستاگرام"], ["resume", "رزومه"], ["referral", "نحوه‌ی آشنایی"],
+  ["linkedin", "لینکدین"], ["instagram", "اینستاگرام"], ["referral", "نحوه‌ی آشنایی"],
   ["lang", "زبان"], ["accepted_guidelines", "تأیید دستورالعمل"], ["duplicate", "تکراری"], ["selected", "منتخب"], ["code", "کد دعوت"], ["invited_at", "زمان دعوت"],
 ];
 

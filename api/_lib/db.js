@@ -71,6 +71,12 @@ function withNewDefaults(data) {
   const def = DEFAULT_CONTENT.settings.registration;
   const reg = data.settings?.registration;
   if (reg) for (const k of ["guidelines", "guidelinesEn"]) if (!Array.isArray(reg[k])) reg[k] = [...def[k]];
+  // ticket prices added later: fill empty fields of the same ticket id
+  if (reg && Array.isArray(reg.tickets)) for (const t of reg.tickets) {
+    const dt = def.tickets.find((x) => x.id === t.id);
+    if (dt) for (const [k, v] of Object.entries(dt)) if (typeof v === "string" && v && !t[k]) t[k] = v;
+  }
+  if (data.settings && !data.settings.filimo) data.settings.filimo = structuredClone(DEFAULT_CONTENT.settings.filimo);
 
   // Archive content shipped with the site fills in events the admin hasn't filled yet:
   // empty lists/fields get the default; anything the admin entered is kept as is.
@@ -84,8 +90,13 @@ function withNewDefaults(data) {
           else if (Array.isArray(e[k])) {
             // same person/sponsor already saved: fill fields added later (e.g. cut-out photo)
             for (const item of e[k]) {
-              const di = v.find((x) => x && item && typeof x === "object" && x.name && x.name === item.name);
-              if (di) for (const [ik, iv] of Object.entries(di)) if (typeof iv === "string" && iv && !item[ik]) item[ik] = iv;
+              const di = v.find((x) => x && item && typeof x === "object" && ((x.name && x.name === item.name) || (x.photo && x.photo === item.photo)));
+              if (!di) continue;
+              for (const [ik, iv] of Object.entries(di)) if (typeof iv === "string" && iv && !item[ik]) item[ik] = iv;
+              // a short name completed later (e.g. "درویش" → "محمد درویش"); a name the admin changed otherwise is kept
+              if (di.photo && di.photo === item.photo && di.name !== item.name && item.name && di.name.includes(item.name) && (di.nameEn || "").includes(item.nameEn || "")) {
+                item.name = di.name; if (di.nameEn) item.nameEn = di.nameEn;
+              }
             }
           }
         }

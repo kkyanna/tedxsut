@@ -10,14 +10,16 @@
         {
           "id": "student",
           "label": "دانشجویی",
-          "price": "",
-          "labelEn": "Student"
+          "price": "۲ میلیون و ۱۰۰ هزار تومان",
+          "labelEn": "Student",
+          "priceEn": "2,100,000 Toman"
         },
         {
           "id": "regular",
           "label": "آزاد",
-          "price": "",
-          "labelEn": "Regular"
+          "price": "۳ میلیون و ۴۰۰ هزار تومان",
+          "labelEn": "Regular",
+          "priceEn": "3,400,000 Toman"
         }
       ],
       "guidelines": [
@@ -60,7 +62,11 @@
         "url": "https://linkedin.com/company/tedxsut",
         "labelEn": "LinkedIn"
       }
-    ]
+    ],
+    "filimo": {
+      "url": "",
+      "registration": false
+    }
   },
   "faq": [
     {
@@ -170,11 +176,13 @@
           "title": "",
           "titleEn": "",
           "photo": "/assets/img/speakers/2025/milad-monshipour.jpg",
-          "youtube": "",
+          "youtube": "https://www.youtube.com/watch?v=AiE9yds4rIg",
           "aparat": "",
           "bio": "کارآفرین؛ هم‌بنیان‌گذار و مدیرعامل پیشین تپسی و بنیان‌گذار AIR، کارگزاری املاک مبتنی بر هوش مصنوعی در دبی.",
           "bioEn": "Entrepreneur; co-founder and former CEO of Tapsi, and founder of AIR, an AI-powered real-estate brokerage in Dubai.",
-          "cutout": "/assets/img/speakers/2025/milad-monshipour.webp"
+          "cutout": "/assets/img/speakers/2025/milad-monshipour.webp",
+          "instagram": "https://www.instagram.com/miladmonshipour",
+          "linkedin": "https://www.linkedin.com/in/milad-monshipour-768a2b3"
         },
         {
           "name": "بیاتریس سالاس",
@@ -182,11 +190,13 @@
           "title": "",
           "titleEn": "",
           "photo": "/assets/img/speakers/2025/beatriz-salas.jpg",
-          "youtube": "",
+          "youtube": "https://www.youtube.com/watch?v=KSofINX5hc4",
           "aparat": "",
           "bio": "پژوهشگر و مترجم اسپانیایی ساکن تهران که شاهنامه‌ی فردوسی را به زبان اسپانیایی ترجمه کرده است.",
           "bioEn": "Spanish scholar and translator based in Tehran, who translated Ferdowsi's Shahnameh into Spanish.",
-          "cutout": "/assets/img/speakers/2025/beatriz-salas.webp"
+          "cutout": "/assets/img/speakers/2025/beatriz-salas.webp",
+          "instagram": "",
+          "linkedin": ""
         },
         {
           "name": "دکتر فرهاد نیلی",
@@ -194,11 +204,13 @@
           "title": "",
           "titleEn": "",
           "photo": "/assets/img/speakers/2025/farhad-nili.jpg",
-          "youtube": "",
+          "youtube": "https://www.youtube.com/watch?v=JRgW0rnZ7q4",
           "aparat": "",
           "bio": "اقتصاددان و استاد دانشکده‌ی مدیریت و اقتصاد دانشگاه صنعتی شریف؛ مدیرکل پیشین اقتصادی بانک مرکزی و رئیس پیشین پژوهشکده‌ی پولی و بانکی.",
           "bioEn": "Economist and professor at Sharif University's Graduate School of Management and Economics; former head of economics at the Central Bank of Iran and of the Monetary and Banking Research Institute.",
-          "cutout": "/assets/img/speakers/2025/farhad-nili.webp"
+          "cutout": "/assets/img/speakers/2025/farhad-nili.webp",
+          "instagram": "",
+          "linkedin": "https://www.linkedin.com/in/farhad-nili"
         },
         {
           "name": "مجید حسینی‌نژاد",
@@ -206,11 +218,13 @@
           "title": "",
           "titleEn": "",
           "photo": "/assets/img/speakers/2025/majid-hosseini-nejad.jpg",
-          "youtube": "",
+          "youtube": "https://www.youtube.com/watch?v=Eb_zU0XC8IM",
           "aparat": "",
           "bio": "کارآفرین و بنیان‌گذار علی‌بابا، از بزرگ‌ترین پلتفرم‌های آنلاین سفر در ایران.",
           "bioEn": "Entrepreneur and founder of Alibaba, one of Iran's largest online travel platforms.",
-          "cutout": "/assets/img/speakers/2025/majid-hosseini-nejad.webp"
+          "cutout": "/assets/img/speakers/2025/majid-hosseini-nejad.webp",
+          "instagram": "",
+          "linkedin": "https://www.linkedin.com/in/majid-hosseini-nejad-41251844"
         },
         {
           "name": "محسن شریفیان",
@@ -218,11 +232,13 @@
           "title": "",
           "titleEn": "",
           "photo": "/assets/img/speakers/2025/mohsen-sharifian.jpg",
-          "youtube": "",
+          "youtube": "https://www.youtube.com/watch?v=SLWfmkVgqaM",
           "aparat": "",
           "bio": "نوازنده‌ی نی‌انبان و پژوهشگر موسیقی بوشهر؛ بنیان‌گذار و سرپرست گروه موسیقی لیان.",
           "bioEn": "Neyanban player and researcher of the music of Bushehr; founder and leader of the Lian ensemble.",
-          "cutout": "/assets/img/speakers/2025/mohsen-sharifian.webp"
+          "cutout": "/assets/img/speakers/2025/mohsen-sharifian.webp",
+          "instagram": "https://www.instagram.com/mohsen_sharifian",
+          "linkedin": ""
         },
         {
           "name": "بزرگمهر حسین‌پور",
@@ -230,11 +246,13 @@
           "title": "",
           "titleEn": "",
           "photo": "/assets/img/speakers/2025/bozorgmehr-hosseinpour.jpg",
-          "youtube": "",
+          "youtube": "https://www.youtube.com/watch?v=Aam_A2zmvIA",
           "aparat": "",
           "bio": "کارتونیست، نقاش و طراح که از سال ۱۳۶۹ با نشریاتی چون گل‌آقا همکاری کرده است.",
           "bioEn": "Cartoonist, painter and designer who has worked with publications such as Gol-Agha since 1990.",
-          "cutout": "/assets/img/speakers/2025/bozorgmehr-hosseinpour.webp"
+          "cutout": "/assets/img/speakers/2025/bozorgmehr-hosseinpour.webp",
+          "instagram": "https://www.instagram.com/bozorgmehrhosseinpour",
+          "linkedin": "https://www.linkedin.com/in/bozorgmehr-hosseinpour-61760a247"
         },
         {
           "name": "محمود کلاری",
@@ -242,11 +260,13 @@
           "title": "",
           "titleEn": "",
           "photo": "/assets/img/speakers/2025/mahmoud-kalari.jpg",
-          "youtube": "",
+          "youtube": "https://www.youtube.com/watch?v=LdQnB727koc",
           "aparat": "",
           "bio": "مدیر فیلمبرداری و عکاس؛ فیلمبردار آثاری چون «جدایی نادر از سیمین» و «بچه‌های آسمان».",
           "bioEn": "Cinematographer and photographer; director of photography on films including \"A Separation\" and \"Children of Heaven\".",
-          "cutout": "/assets/img/speakers/2025/mahmoud-kalari.webp"
+          "cutout": "/assets/img/speakers/2025/mahmoud-kalari.webp",
+          "instagram": "",
+          "linkedin": ""
         },
         {
           "name": "پوران درخشنده",
@@ -254,11 +274,13 @@
           "title": "",
           "titleEn": "",
           "photo": "/assets/img/speakers/2025/pouran-derakhshandeh.jpg",
-          "youtube": "",
+          "youtube": "https://www.youtube.com/watch?v=25ktXnp3r9c",
           "aparat": "",
           "bio": "کارگردان، تهیه‌کننده و فیلمنامه‌نویس سینمای اجتماعی؛ سازنده‌ی «هیس! دخترها فریاد نمی‌زنند».",
           "bioEn": "Director, producer and screenwriter of social cinema; maker of \"Hush! Girls Don't Scream\".",
-          "cutout": "/assets/img/speakers/2025/pouran-derakhshandeh.webp"
+          "cutout": "/assets/img/speakers/2025/pouran-derakhshandeh.webp",
+          "instagram": "https://www.instagram.com/pouranderakhshandeh",
+          "linkedin": "https://www.linkedin.com/in/pouran-derakhshandeh-13565628"
         }
       ],
       "gallery": [
@@ -278,7 +300,7 @@
           "nameEn": "SnappTrip",
           "logo": "",
           "slide": "/assets/img/slides/2025/02.jpg",
-          "url": "https://www.snapptrip.com",
+          "url": "https://snapptrip.com",
           "tier": "special"
         },
         {
@@ -326,7 +348,7 @@
           "nameEn": "Rasa Gostar Middle East",
           "logo": "",
           "slide": "/assets/img/slides/2025/08.jpg",
-          "url": "",
+          "url": "https://rasamotor.co/",
           "tier": "partner"
         },
         {
@@ -334,7 +356,7 @@
           "nameEn": "Lá farrerr",
           "logo": "",
           "slide": "/assets/img/slides/2025/09.jpg",
-          "url": "",
+          "url": "https://lafarrerr.com/",
           "tier": "partner"
         },
         {
@@ -358,7 +380,7 @@
           "nameEn": "Cadens",
           "logo": "",
           "slide": "/assets/img/slides/2025/12.jpg",
-          "url": "",
+          "url": "https://cadence.gallery/",
           "tier": "partner"
         },
         {
@@ -382,7 +404,7 @@
           "nameEn": "Powerbox",
           "logo": "",
           "slide": "/assets/img/slides/2025/15.jpg",
-          "url": "https://www.powerbox.ir",
+          "url": "https://powerbox.ir",
           "tier": "partner"
         },
         {
@@ -427,35 +449,41 @@
           "title": "",
           "titleEn": "",
           "photo": "/assets/img/speakers/2024/bahareh-safarnia.jpg",
-          "youtube": "",
+          "youtube": "https://www.youtube.com/watch?v=RaLlrw_S09E",
           "aparat": "",
           "bio": "",
           "bioEn": "",
-          "cutout": "/assets/img/speakers/2024/bahareh-safarnia.webp"
+          "cutout": "/assets/img/speakers/2024/bahareh-safarnia.webp",
+          "instagram": "https://www.instagram.com/bahareh_safarnia",
+          "linkedin": "https://www.linkedin.com/in/bahareh-safarnia"
         },
         {
           "name": "مینو طاهری",
           "nameEn": "Minoo Taheri",
-          "title": "",
-          "titleEn": "",
+          "title": "پژوهشگر آموزش",
+          "titleEn": "Education researcher",
           "photo": "/assets/img/speakers/2024/minoo-taheri.jpg",
-          "youtube": "",
+          "youtube": "https://www.youtube.com/watch?v=dkQqJF8RKpI",
           "aparat": "",
           "bio": "",
           "bioEn": "",
-          "cutout": "/assets/img/speakers/2024/minoo-taheri.webp"
+          "cutout": "/assets/img/speakers/2024/minoo-taheri.webp",
+          "instagram": "",
+          "linkedin": ""
         },
         {
           "name": "فاطمه مهجوریان",
           "nameEn": "Fatemeh Mahjourian",
-          "title": "",
-          "titleEn": "",
+          "title": "کارشناس بانکداری",
+          "titleEn": "Banking specialist",
           "photo": "/assets/img/speakers/2024/fatemeh-mahjourian.jpg",
-          "youtube": "",
+          "youtube": "https://www.youtube.com/watch?v=EPUaj6QfrSM",
           "aparat": "",
           "bio": "",
           "bioEn": "",
-          "cutout": "/assets/img/speakers/2024/fatemeh-mahjourian.webp"
+          "cutout": "/assets/img/speakers/2024/fatemeh-mahjourian.webp",
+          "instagram": "",
+          "linkedin": ""
         },
         {
           "name": "یلدا صمدی",
@@ -463,11 +491,13 @@
           "title": "",
           "titleEn": "",
           "photo": "/assets/img/speakers/2024/yalda-samadi.jpg",
-          "youtube": "",
+          "youtube": "https://www.youtube.com/watch?v=aXIUkSuGlOY",
           "aparat": "",
           "bio": "نوازنده‌ی پیانو و آهنگ‌ساز؛ هم‌بنیان‌گذار آکادمی موسیقی یار.",
           "bioEn": "Pianist and composer; co-founder of the Yar Academy of Music.",
-          "cutout": "/assets/img/speakers/2024/yalda-samadi.webp"
+          "cutout": "/assets/img/speakers/2024/yalda-samadi.webp",
+          "instagram": "https://www.instagram.com/yalda_samadii",
+          "linkedin": ""
         },
         {
           "name": "نیوشا امیری",
@@ -475,11 +505,13 @@
           "title": "",
           "titleEn": "",
           "photo": "/assets/img/speakers/2024/niusha-amiri.jpg",
-          "youtube": "",
+          "youtube": "https://www.youtube.com/watch?v=Dj2H8YyVU3Y",
           "aparat": "",
           "bio": "",
           "bioEn": "",
-          "cutout": "/assets/img/speakers/2024/niusha-amiri.webp"
+          "cutout": "/assets/img/speakers/2024/niusha-amiri.webp",
+          "instagram": "https://www.instagram.com/niushaamirii",
+          "linkedin": ""
         },
         {
           "name": "سپیده توکلی‌نیک",
@@ -487,23 +519,27 @@
           "title": "",
           "titleEn": "",
           "photo": "/assets/img/speakers/2024/sepideh-tavakkoli-nik.jpg",
-          "youtube": "",
+          "youtube": "https://www.youtube.com/watch?v=iW8PKVArv3w",
           "aparat": "",
           "bio": "",
           "bioEn": "",
-          "cutout": "/assets/img/speakers/2024/sepideh-tavakkoli-nik.webp"
+          "cutout": "/assets/img/speakers/2024/sepideh-tavakkoli-nik.webp",
+          "instagram": "https://www.instagram.com/sepideh__tavakoli",
+          "linkedin": ""
         },
         {
-          "name": "مهدیه معین",
-          "nameEn": "Mahdieh Moien",
+          "name": "مهدیه معین‌الغربائی",
+          "nameEn": "Mahdieh Moien-Alghorabaei",
           "title": "",
           "titleEn": "",
           "photo": "/assets/img/speakers/2024/mahdieh-moien.jpg",
-          "youtube": "",
+          "youtube": "https://www.youtube.com/watch?v=h4lWtwxn4U8",
           "aparat": "",
           "bio": "",
           "bioEn": "",
-          "cutout": "/assets/img/speakers/2024/mahdieh-moien.webp"
+          "cutout": "/assets/img/speakers/2024/mahdieh-moien.webp",
+          "instagram": "",
+          "linkedin": ""
         },
         {
           "name": "مژده لواسانی",
@@ -515,7 +551,9 @@
           "aparat": "",
           "bio": "مجری، گوینده و نویسنده‌ی رادیو و تلویزیون.",
           "bioEn": "Radio and television presenter, announcer and writer.",
-          "cutout": "/assets/img/speakers/2024/mojdeh-lavasani.webp"
+          "cutout": "/assets/img/speakers/2024/mojdeh-lavasani.webp",
+          "instagram": "https://www.instagram.com/mozhdeh_lavasani",
+          "linkedin": ""
         }
       ],
       "gallery": [
@@ -537,7 +575,7 @@
           "name": "بانی‌مد",
           "nameEn": "Banimode",
           "logo": "/assets/img/sponsors/2024/banimode.svg",
-          "url": "https://www.banimode.com",
+          "url": "https://banimode.com",
           "tier": "",
           "slide": ""
         },
@@ -561,7 +599,7 @@
           "name": "فرمند",
           "nameEn": "Farmand",
           "logo": "/assets/img/sponsors/2024/farmand.jpg",
-          "url": "",
+          "url": "https://farmand.ir",
           "tier": "",
           "slide": ""
         },
@@ -569,7 +607,7 @@
           "name": "پرپروک",
           "nameEn": "PerPerook",
           "logo": "/assets/img/sponsors/2024/perperook.png",
-          "url": "",
+          "url": "https://perperook.ir",
           "tier": "",
           "slide": ""
         },
@@ -577,7 +615,7 @@
           "name": "پنتر",
           "nameEn": "Panter",
           "logo": "/assets/img/sponsors/2024/panter.svg",
-          "url": "",
+          "url": "https://panterpro.com",
           "tier": "",
           "slide": ""
         },
@@ -585,7 +623,7 @@
           "name": "گروه باران",
           "nameEn": "Baran Group",
           "logo": "/assets/img/sponsors/2024/baran-group.svg",
-          "url": "",
+          "url": "https://baran.ir",
           "tier": "",
           "slide": ""
         },
@@ -593,7 +631,7 @@
           "name": "نشر میلکان",
           "nameEn": "Milkan Publishing",
           "logo": "/assets/img/sponsors/2024/milkan.png",
-          "url": "",
+          "url": "https://milkan.ir",
           "tier": "",
           "slide": ""
         },
@@ -601,7 +639,7 @@
           "name": "گروه درسا",
           "nameEn": "Dorsa Group",
           "logo": "/assets/img/sponsors/2023/dorsa-group.svg",
-          "url": "",
+          "url": "https://dorsa.net",
           "tier": "",
           "slide": ""
         },
@@ -617,7 +655,7 @@
           "name": "دیسترو کافی",
           "nameEn": "Diestro Coffee",
           "logo": "/assets/img/sponsors/2023/diestro-coffee.png",
-          "url": "",
+          "url": "https://diestrocoffee.com",
           "tier": "",
           "slide": ""
         }
@@ -647,11 +685,13 @@
           "title": "",
           "titleEn": "",
           "photo": "/assets/img/speakers/2023/hassan-taftian.jpg",
-          "youtube": "",
+          "youtube": "https://www.youtube.com/watch?v=OVyhS4l0M1c",
           "aparat": "",
           "bio": "دونده‌ی سرعت و نماینده‌ی ایران در المپیک ریو ۲۰۱۶ و توکیو ۲۰۲۰.",
           "bioEn": "Sprinter who represented Iran at the Rio 2016 and Tokyo 2020 Olympics.",
-          "cutout": "/assets/img/speakers/2023/hassan-taftian.webp"
+          "cutout": "/assets/img/speakers/2023/hassan-taftian.webp",
+          "instagram": "https://www.instagram.com/hassantaftian",
+          "linkedin": "https://www.linkedin.com/in/hassan-taftian-oly-60256a25b"
         },
         {
           "name": "مسعود شادنام",
@@ -659,11 +699,13 @@
           "title": "",
           "titleEn": "",
           "photo": "/assets/img/speakers/2023/masoud-shadnam.jpg",
-          "youtube": "",
+          "youtube": "https://www.youtube.com/watch?v=6z3C78Icl7Y",
           "aparat": "",
           "bio": "",
           "bioEn": "",
-          "cutout": "/assets/img/speakers/2023/masoud-shadnam.webp"
+          "cutout": "/assets/img/speakers/2023/masoud-shadnam.webp",
+          "instagram": "",
+          "linkedin": "https://www.linkedin.com/in/masoud-shadnam"
         },
         {
           "name": "عبدالمحمود رضوانی",
@@ -671,11 +713,13 @@
           "title": "",
           "titleEn": "",
           "photo": "/assets/img/speakers/2023/abdolmahmoud-rezvani.jpg",
-          "youtube": "",
+          "youtube": "https://www.youtube.com/watch?v=3pYxrqwrbj0",
           "aparat": "",
           "bio": "",
           "bioEn": "",
-          "cutout": "/assets/img/speakers/2023/abdolmahmoud-rezvani.webp"
+          "cutout": "/assets/img/speakers/2023/abdolmahmoud-rezvani.webp",
+          "instagram": "https://www.instagram.com/abdolmahmoudrezvani",
+          "linkedin": ""
         },
         {
           "name": "مرتضی پورمیرزایی",
@@ -683,11 +727,13 @@
           "title": "",
           "titleEn": "",
           "photo": "/assets/img/speakers/2023/morteza-poormirzay.jpg",
-          "youtube": "",
+          "youtube": "https://www.youtube.com/watch?v=hujt7mFA_Ak",
           "aparat": "",
           "bio": "",
           "bioEn": "",
-          "cutout": "/assets/img/speakers/2023/morteza-poormirzay.webp"
+          "cutout": "/assets/img/speakers/2023/morteza-poormirzay.webp",
+          "instagram": "",
+          "linkedin": ""
         },
         {
           "name": "امیرحسین فرزانه",
@@ -695,11 +741,13 @@
           "title": "",
           "titleEn": "",
           "photo": "/assets/img/speakers/2023/amirhossein-farzaneh.jpg",
-          "youtube": "",
+          "youtube": "https://www.youtube.com/watch?v=5qm9OQ2AvpE",
           "aparat": "",
           "bio": "میزبان پادکست «امی‌فر» با محوریت توسعه‌ی فردی و کسب‌وکار.",
           "bioEn": "Host of the AmiFar podcast on personal development and business.",
-          "cutout": "/assets/img/speakers/2023/amirhossein-farzaneh.webp"
+          "cutout": "/assets/img/speakers/2023/amirhossein-farzaneh.webp",
+          "instagram": "https://www.instagram.com/amirhossein_farzaneh",
+          "linkedin": "https://www.linkedin.com/in/amirhossein-farzaneh-6a183a41"
         },
         {
           "name": "کامیاب فرهادی",
@@ -707,47 +755,55 @@
           "title": "",
           "titleEn": "",
           "photo": "/assets/img/speakers/2023/kamyab-farhadi.jpg",
-          "youtube": "",
+          "youtube": "https://www.youtube.com/watch?v=azO5vH9Wi8g",
           "aparat": "",
           "bio": "",
           "bioEn": "",
-          "cutout": "/assets/img/speakers/2023/kamyab-farhadi.webp"
+          "cutout": "/assets/img/speakers/2023/kamyab-farhadi.webp",
+          "instagram": "",
+          "linkedin": "https://www.linkedin.com/in/isthekamyab"
         },
         {
-          "name": "میرطاووسی",
-          "nameEn": "Mirtavoosi",
+          "name": "حنیفه میرطاووسی",
+          "nameEn": "Hanifeh Mirtavoosi",
           "title": "",
           "titleEn": "",
           "photo": "/assets/img/speakers/2023/mirtavoosi.jpg",
-          "youtube": "",
+          "youtube": "https://www.youtube.com/watch?v=GE7wuKEu838",
           "aparat": "",
           "bio": "",
           "bioEn": "",
-          "cutout": "/assets/img/speakers/2023/mirtavoosi.webp"
+          "cutout": "/assets/img/speakers/2023/mirtavoosi.webp",
+          "instagram": "https://www.instagram.com/hanifagenetics",
+          "linkedin": "https://www.linkedin.com/in/hanifeh-mirtavoos-mahyari-ab362ab1"
         },
         {
-          "name": "داوودی",
-          "nameEn": "Davoodi",
+          "name": "محمدحسن داوودی",
+          "nameEn": "Mohammad Hassan Davoodi",
           "title": "",
           "titleEn": "",
           "photo": "/assets/img/speakers/2023/davoodi.jpg",
-          "youtube": "",
+          "youtube": "https://www.youtube.com/watch?v=vPHILsqJSkg",
           "aparat": "",
           "bio": "",
           "bioEn": "",
-          "cutout": "/assets/img/speakers/2023/davoodi.webp"
+          "cutout": "/assets/img/speakers/2023/davoodi.webp",
+          "instagram": "",
+          "linkedin": ""
         },
         {
-          "name": "درویش",
-          "nameEn": "Darvish",
+          "name": "محمد درویش",
+          "nameEn": "Mohammad Darvish",
           "title": "",
           "titleEn": "",
           "photo": "/assets/img/speakers/2023/darvish.jpg",
-          "youtube": "",
+          "youtube": "https://www.youtube.com/watch?v=nuP6Cg2B3e4",
           "aparat": "",
           "bio": "",
           "bioEn": "",
-          "cutout": "/assets/img/speakers/2023/darvish.webp"
+          "cutout": "/assets/img/speakers/2023/darvish.webp",
+          "instagram": "https://www.instagram.com/darvish.mohammad",
+          "linkedin": "https://www.linkedin.com/in/darvish"
         }
       ],
       "gallery": [
@@ -771,7 +827,7 @@
           "name": "نماوا",
           "nameEn": "Namava",
           "logo": "/assets/img/sponsors/2023/namava.png",
-          "url": "https://www.namava.ir",
+          "url": "https://namava.ir",
           "tier": "",
           "slide": ""
         },
@@ -787,7 +843,7 @@
           "name": "گروه درسا",
           "nameEn": "Dorsa Group",
           "logo": "/assets/img/sponsors/2023/dorsa-group.svg",
-          "url": "",
+          "url": "https://dorsa.net",
           "tier": "",
           "slide": ""
         },
@@ -795,7 +851,7 @@
           "name": "دیسترو کافی",
           "nameEn": "Diestro Coffee",
           "logo": "/assets/img/sponsors/2023/diestro-coffee.png",
-          "url": "",
+          "url": "https://diestrocoffee.com",
           "tier": "",
           "slide": ""
         },
@@ -803,7 +859,7 @@
           "name": "نشر کرگدن",
           "nameEn": "Kargadan Publishing",
           "logo": "/assets/img/sponsors/2023/kargadan.jpg",
-          "url": "",
+          "url": "https://kargadanpub.com",
           "tier": "",
           "slide": ""
         },
@@ -811,7 +867,7 @@
           "name": "ایشتوویگو",
           "nameEn": "Ishtovigo",
           "logo": "/assets/img/sponsors/2023/ishtovigo.jpg",
-          "url": "",
+          "url": "https://ishtovigo.com",
           "tier": "",
           "slide": ""
         },
@@ -819,7 +875,7 @@
           "name": "پادکست امی‌فر",
           "nameEn": "AmiFar Podcast",
           "logo": "/assets/img/sponsors/2023/amifar.jpg",
-          "url": "",
+          "url": "https://dotcast.org/Amifar/",
           "tier": "",
           "slide": ""
         }

@@ -49,6 +49,7 @@
     const r = await api("/api/admin/content");
     S = r.data; updatedAt = r.updatedAt; dirty = false;
     S.events.forEach((e) => ["speakers", "gallery", "sponsors", "team"].forEach((k) => (e[k] = e[k] || [])));
+    S.settings.filimo = S.settings.filimo || { url: "", registration: false };
   }
 
   function showLogin() {
@@ -206,6 +207,12 @@
           fields: (t) => [field(t, "id", "شناسه (انگلیسی)", "text", { en: true, help: "برای بلیت دانشجویی حتماً student باشد تا فیلدهای رشته/دانشگاه نمایش داده شوند." }),
             field(t, "label", "عنوان"), field(t, "labelEn", "Label (English)"), field(t, "price", "قیمت (فارسی)", "text", { ph: "۴۵۰ هزار تومان" }), field(t, "priceEn", "Price (English)", "text", { ph: "450,000 Toman" })],
         })),
+      h("div", { class: "box" }, h("h3", {}, "پخش آنلاین (فیلیمو)"),
+        h("p", { class: "help", style: "margin:-8px 0 12px" }, "دکمه‌ی فیلیمو در صفحه‌ی اصلی. تا وقتی ثبت‌نام آنلاین باز نشده عنوانش «مراجعه به صفحه فیلیمو تدکس شریف» است؛ با روشن کردن گزینه‌ی زیر عنوان به «ثبت‌نام تماشای آنلاین از طریق فیلیمو» تغییر می‌کند. لینک همان می‌ماند."),
+        h("div", { class: "fields" },
+          field(st.filimo, "url", "لینک صفحه‌ی TEDxSUT در فیلیمو", "url", { wide: true, help: "اگر خالی باشد، دکمه به صفحه‌ی اصلی فیلیمو می‌رود." }),
+          field(st.filimo, "registration", "ثبت‌نام حضوری تمام شده — عنوان دکمه «ثبت‌نام تماشای آنلاین از طریق فیلیمو» شود", "bool", { wide: true }),
+          field(st.filimo, "hidden", "بخش فیلیمو در صفحه‌ی اصلی نمایش داده نشود", "bool", { wide: true }))),
       h("div", { class: "box" }, h("h3", {}, "راه‌های ارتباطی"),
         h("div", { class: "fields" }, field(st.contact, "email", "ایمیل", "url", { ph: "" }), field(st.contact, "telegram", "آیدی تلگرام پشتیبانی (اختیاری — خالی بماند تا نمایش داده نشود)", "text", { en: true })),
         h("h3", { style: "margin-top:18px" }, "شبکه‌های اجتماعی"),
@@ -278,9 +285,9 @@
       h("div", { class: "box" }, h("h3", {}, "سخنرانان"),
         listEditor(e.speakers, {
           title: (s) => [s.name, s.title].filter(Boolean).join(" — "), thumb: "photo", addLabel: "سخنران جدید",
-          blank: { name: "", nameEn: "", title: "", titleEn: "", photo: "", bio: "", bioEn: "", youtube: "", aparat: "" },
+          blank: { name: "", nameEn: "", title: "", titleEn: "", photo: "", bio: "", bioEn: "", instagram: "", linkedin: "", youtube: "", aparat: "" },
           fields: (s) => [field(s, "name", "نام"), field(s, "nameEn", "Name (English)"), field(s, "title", "عنوان سخنرانی / حوزه"), field(s, "titleEn", "Talk title (English)"),
-            field(s, "photo", "عکس (عمودی ۴:۵)", "image", { wide: true }), field(s, "cutout", "عکس بدون پس‌زمینه (PNG/WebP شفاف — اختیاری؛ اگر باشد به سبک پوستر نمایش داده می‌شود)", "image", { wide: true }), field(s, "bio", "معرفی کوتاه (با بردن موس روی عکس نمایش داده می‌شود)", "textarea"), field(s, "bioEn", "Short bio (English)", "textarea"), field(s, "youtube", "لینک یوتیوب", "url"), field(s, "aparat", "لینک آپارات (اختیاری)", "url")],
+            field(s, "photo", "عکس (عمودی ۴:۵)", "image", { wide: true }), field(s, "cutout", "عکس بدون پس‌زمینه (PNG/WebP شفاف — اختیاری؛ اگر باشد به سبک پوستر نمایش داده می‌شود)", "image", { wide: true }), field(s, "bio", "معرفی کوتاه (با بردن موس روی عکس نمایش داده می‌شود)", "textarea"), field(s, "bioEn", "Short bio (English)", "textarea"), field(s, "instagram", "اینستاگرام (کلیک روی کارت سخنران به این صفحه می‌رود)", "url"), field(s, "linkedin", "لینکدین (اگر اینستاگرام نباشد، کلیک روی کارت به لینکدین می‌رود)", "url"), field(s, "youtube", "لینک سخنرانی در یوتیوب (دکمه‌ی «تماشای سخنرانی در یوتیوب»)", "url"), field(s, "aparat", "لینک آپارات (اختیاری)", "url")],
         })),
       h("div", { class: "box" }, h("h3", {}, "گالری"), gal,
         h("div", { style: "margin-top:12px" }, h("button", { type: "button", class: "btn sec xs", onclick: () => multi.click() }, "+ افزودن عکس‌ها"), multi)),

@@ -27,9 +27,10 @@
     <span class="eyebrow" data-i18n="reg.eyebrow">TEDxSUT</span>
     <h1 class="sec-title" data-i18n="reg.title">فرم ثبت‌نام</h1>
     <p class="sec-sub" data-i18n="reg.sub">تکمیل فرم حدود سه دقیقه زمان می‌برد. پاسخ به موارد اختیاری الزامی نیست، اما به شناخت بهتر شما کمک می‌کند.</p>
+    <p class="deadline" data-deadline></p>
   </div>
   <div id="guide" class="guide">
-    <span class="step-tag" data-i18n="guide.step">مرحله‌ی ۱ از ۲</span>
+    <span class="step-tag" data-i18n="guide.step">مرحله‌ی ۱ از ۳</span>
     <h2 data-i18n="guide.title">دستورالعمل ثبت‌نام</h2>
     <p data-i18n="guide.sub">لطفاً پیش از تکمیل فرم، نکات زیر را با دقت مطالعه کنید.</p>
     <ol id="guide-list"></ol>
@@ -38,7 +39,7 @@
   </div>
   <div class="form-wrap hidden" id="form-step">
     <form id="reg-form" class="form" novalidate>
-      <div class="toolbar-line"><span class="step-tag" data-i18n="guide.step2">مرحله‌ی ۲ از ۲</span> · <button type="button" class="edit-guide" id="show-guide" data-i18n="guide.again">مشاهده‌ی دوباره‌ی دستورالعمل</button></div>
+      <div class="toolbar-line"><span class="step-tag" data-i18n="guide.step2">مرحله‌ی ۲ از ۳</span> · <button type="button" class="edit-guide" id="show-guide" data-i18n="guide.again">مشاهده‌ی دوباره‌ی دستورالعمل</button></div>
       <input type="hidden" name="accepted_guidelines" id="accepted_guidelines" value="">
       <div id="reg-closed" class="notice hidden"><span data-i18n="reg.closed">ثبت‌نام هنوز آغاز نشده است. زمان شروع از طریق</span> <a class="purple" href="/links" data-i18n="reg.closed.link">صفحات رسمی TEDxSUT</a> <span data-i18n="reg.closed2">اطلاع‌رسانی می‌شود.</span></div>
       <fieldset>
@@ -70,21 +71,24 @@
           <div><label for="linkedin"><span data-i18n="reg.linkedin">لینکدین</span> <small data-i18n="reg.opt">(اختیاری)</small></label><input id="linkedin" name="linkedin" dir="ltr" maxlength="200" placeholder="linkedin.com/in/…"></div>
           <div><label for="instagram"><span data-i18n="reg.instagram">اینستاگرام</span> <small data-i18n="reg.opt">(اختیاری)</small></label><input id="instagram" name="instagram" dir="ltr" maxlength="100" placeholder="@username"></div>
         </div>
-        <div><label for="resume"><span data-i18n="reg.resume">لینک رزومه یا نمونه‌کار</span> <small data-i18n="reg.resume.hint">(اختیاری · گوگل‌درایو، سایت شخصی و…)</small></label><input id="resume" name="resume" dir="ltr" maxlength="300" placeholder="https://"></div>
         <div><label for="referral"><span data-i18n="reg.ref">نحوه‌ی آشنایی با TEDxSUT</span> <small data-i18n="reg.opt">(اختیاری)</small></label><select id="referral" name="referral"></select></div>
       </fieldset>
       <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
       <div id="reg-msg" role="alert"></div>
       <div><button type="submit" class="btn" disabled>…</button></div>
     </form>
-    <aside class="aside">
-      <div class="card">
-        <h3 data-i18n="reg.aside.prices">هزینه‌ی بلیت‌ها</h3>
-        <p style="margin-bottom:14px" data-i18n="reg.aside.prices.sub">پرداخت در مرحله‌ی ثبت‌نام نهایی انجام می‌شود.</p>
-        <div class="tickets" data-tickets></div>
-      </div>
-      <p class="purple" data-deadline></p>
-    </aside>
+  </div>
+  <div id="review-step" class="review hidden" tabindex="-1">
+    <span class="step-tag" data-i18n="guide.step3">مرحله‌ی ۳ از ۳</span>
+    <h2 data-i18n="rev.title">مرور و تأیید اطلاعات</h2>
+    <p class="review-sub" data-i18n="rev.sub">لطفاً اطلاعات واردشده را بررسی کنید. اگر موردی نیاز به اصلاح دارد، «ویرایش اطلاعات» را بزنید.</p>
+    <dl id="rev-list" class="rev-list"></dl>
+    <div class="price-box" id="rev-price"></div>
+    <div id="rev-msg" role="alert"></div>
+    <div class="rev-actions">
+      <button type="button" class="btn" id="rev-submit" data-i18n="rev.submit">تأیید و ارسال</button>
+      <button type="button" class="btn ghost" id="rev-edit" data-i18n="rev.edit">ویرایش اطلاعات</button>
+    </div>
   </div>
 </div></section></main>
 <div id="site-footer"></div>

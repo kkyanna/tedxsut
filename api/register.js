@@ -34,7 +34,6 @@ export default route({
       about: str(b.about, 1500),
       linkedin: str(b.linkedin, 200),
       instagram: str(b.instagram, 100),
-      resume: str(b.resume, 300),
       referral: str(b.referral, 60),
       lang: fa ? "fa" : "en",
       accepted_guidelines: b.accepted_guidelines === "yes",
@@ -50,7 +49,6 @@ export default route({
     if (!ticket) errors.push("ticket");
     if (r.motivation.length < 20) errors.push("motivation");
     if (r.ticket === "student" && (!r.major || !r.university)) errors.push("student");
-    if (r.resume && !/^https?:\/\//i.test(r.resume)) r.resume = "https://" + r.resume;
     if (errors.length) throw new HttpError(400, (fa ? "لطفاً فیلدها را بررسی کنید: " : "Please check: ") + errors.join(", "));
 
     const ip = clientIp(req);

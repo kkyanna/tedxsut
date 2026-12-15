@@ -104,20 +104,44 @@
 
   /* ---------------- components ---------------- */
   const initials = (n) => esc((n || "").trim().charAt(0));
-  // Photos are shown in a unified duotone; a short bio slides in on hover (tap/focus on touch devices).
-  const person = (p, { video } = {}) => {
-    const bio = L(p, "bio");
+  const ICON = {
+    ig: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>',
+    li: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9.5 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21h-4z"/></svg>',
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>',
+  };
+  const ext = 'target="_blank" rel="noopener"';
+  // Speaker card: poster-style photo; a short bio appears on hover (first tap on touch screens).
+  // The photo and name open the speaker's Instagram (or LinkedIn); the talk has its own YouTube button.
+  const person = (p) => {
+    const bio = L(p, "bio"), name = esc(L(p, "name"));
+    const profile = p.instagram || p.linkedin || "";
+    const photo = p.cutout ? `<span class="chev" aria-hidden="true"></span><img src="${esc(p.cutout)}" alt="${name}" loading="lazy">`
+      : p.photo ? `<img src="${esc(p.photo)}" alt="${name}" loading="lazy">` : `<span class="ini">${initials(L(p, "name"))}</span>`;
+    const over = bio ? `<div class="bio"><span class="bio-name">${name}</span><p>${esc(bio)}</p></div><span class="bio-hint" aria-hidden="true">i</span>` : "";
+    const phCls = `ph${p.cutout ? " cut" : ""}`;
+    const socials = [p.instagram && `<a class="soc-ic ig" href="${esc(p.instagram)}" ${ext} aria-label="${D().igOf(name)}" title="Instagram">${ICON.ig}</a>`,
+      p.linkedin && `<a class="soc-ic li" href="${esc(p.linkedin)}" ${ext} aria-label="${D().liOf(name)}" title="LinkedIn">${ICON.li}</a>`].filter(Boolean).join("");
     return `
-    <article class="person reveal${bio ? " has-bio" : ""}"${bio ? ' tabindex="0"' : ""}>
-      <div class="ph${p.cutout ? " cut" : ""}">${p.cutout ? `<span class="chev" aria-hidden="true"></span><img src="${esc(p.cutout)}" alt="${esc(L(p, "name"))}" loading="lazy">` : p.photo ? `<img src="${esc(p.photo)}" alt="${esc(L(p, "name"))}" loading="lazy">` : `<span class="ini">${initials(L(p, "name"))}</span>`}
-        ${bio ? `<div class="bio"><span class="bio-name">${esc(L(p, "name"))}</span><p>${esc(bio)}</p></div><span class="bio-hint" aria-hidden="true">i</span>` : ""}
-      </div>
-      <div class="info"><h3>${esc(L(p, "name"))}</h3><p>${esc(L(p, "title") || L(p, "role"))}</p>
-      ${video && (p.youtube || p.aparat) ? `<div class="vids">${p.youtube ? `<a class="yt" href="${esc(p.youtube)}" target="_blank" rel="noopener">${D().watch}</a>` : ""}${p.aparat ? `<a class="ap" href="${esc(p.aparat)}" target="_blank" rel="noopener">${D().aparat}</a>` : ""}</div>` : ""}
+    <article class="person reveal${bio ? " has-bio" : ""}${profile ? " has-link" : ""}"${bio && !profile ? ' tabindex="0"' : ""}>
+      ${profile ? `<a class="${phCls}" href="${esc(profile)}" ${ext} aria-label="${D().profileOf(name)}"${bio ? " data-tap" : ""}>${photo}${over}</a>` : `<div class="${phCls}">${photo}${over}</div>`}
+      <div class="info">
+        <div class="name-row"><h3>${profile ? `<a href="${esc(profile)}" ${ext}>${name}</a>` : name}</h3>${socials ? `<span class="socs">${socials}</span>` : ""}</div>
+        <p>${esc(L(p, "title") || L(p, "role"))}</p>
+        ${p.youtube || p.aparat ? `<div class="vids">${p.youtube ? `<a class="yt-btn" href="${esc(p.youtube)}" ${ext}>${ICON.play}<span>${D().watch}</span></a>` : ""}${p.aparat ? `<a class="ap" href="${esc(p.aparat)}" ${ext}>${D().aparat}</a>` : ""}</div>` : ""}
       </div>
     </article>`;
   };
-  const people =(list, empty, opts) => (list && list.length ? `<div class="grid g3">${list.map((p) => person(p, opts)).join("")}</div>` : `<div class="empty">${empty}</div>`);
+  // touch screens: the first tap on a speaker photo shows the bio, the second opens the profile
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest(".person a[data-tap]");
+    if (!a || matchMedia("(hover: hover)").matches || a.dataset.armed) return;
+    e.preventDefault();
+    $$(".person a[data-armed]").forEach((x) => delete x.dataset.armed);
+    a.dataset.armed = "1";
+    a.focus({ preventScroll: true });
+    a.addEventListener("blur", () => delete a.dataset.armed, { once: true });
+  });
+  const people = (list, empty) => (list && list.length ? `<div class="grid g3">${list.map((p) => person(p)).join("")}</div>` : `<div class="empty">${empty}</div>`);
   // a sponsor is a link only when it has a URL
   const sponsorTag = (s, cls, inner) => s.url
     ? `<a class="${cls}" href="${esc(s.url)}" target="_blank" rel="noopener sponsored" title="${esc(L(s, "name"))}">${inner}</a>`
@@ -198,6 +222,10 @@
       heroFill(e);
       $("#speakers").innerHTML = people(e.speakers, D().spkSoon);
       $("#tickets").innerHTML = tickets();
+      const fm = C.settings.filimo || {};
+      $("#live-sec").classList.toggle("hidden", !!fm.hidden);
+      $("#filimo-btn").href = fm.url || "https://www.filimo.com";
+      $("#filimo-label").textContent = fm.registration ? D().filimoReg : D().filimoVisit;
       const past = pastEvents();
       $("#past-sec").classList.toggle("hidden", !past.length);
       $("#past").innerHTML = `<div class="grid g3">${past.slice(0, 3).map(eventCard).join("")}</div>`;
@@ -225,7 +253,7 @@
             ${L(e, "intro") ? `<p class="lead">${esc(L(e, "intro"))}</p>` : ""}
           </div>
         </section>
-        ${sec(D().speakers, people(e.speakers, D().spkSoonPast, { video: true }), true)}
+        ${sec(D().speakers, people(e.speakers, D().spkSoonPast), true)}
         ${g.length ? sec(D().gallery, `<div class="gallery">${g.map((src) => `<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(e.title)}" loading="lazy"></a>`).join("")}</div>`) : ""}
         ${(e.sponsors || []).length ? sec(D().sponsors, sponsorsGrid(e.sponsors), true) : ""}
         ${(e.team || []).length ? sec(D().team, people(e.team, "")) : ""}`;
@@ -260,11 +288,10 @@
     const form = $("#reg-form");
     if (!form) return;
     const R = C.settings.registration;
-    $$("[data-tickets]").forEach((el) => (el.innerHTML = tickets()));
     const checked = $("input[name=ticket]:checked", form)?.value;
     $("#ticket-choice").innerHTML = R.tickets.map((t) => `
       <label><input type="radio" name="ticket" value="${esc(t.id)}" required${checked === t.id ? " checked" : ""}>
-      <b>${esc(L(t, "label"))}</b><span>${esc(L(t, "price") || D().priceSoon)}</span></label>`).join("");
+      <b>${esc(L(t, "label"))}</b><span class="price">${esc(L(t, "price") || D().priceSoon)}</span></label>`).join("");
     const ref = $("#referral"), refVal = ref.value;
     ref.innerHTML = `<option value="">${lang === "fa" ? "انتخاب کنید" : "Choose…"}</option>` + window.I18N.dyn.fa.referral.map((v, i) => `<option value="${esc(v)}">${esc(D().referral[i])}</option>`).join("");
     ref.value = refVal;
@@ -273,7 +300,9 @@
     const submit = $("button[type=submit]", form);
     $("#reg-closed").classList.toggle("hidden", R.open);
     submit.disabled = !R.open;
-    submit.textContent = R.open ? D().submit : D().closedBtn;
+    submit.textContent = R.open ? D().toReview : D().closedBtn;
+    const rs = $("#rev-submit");
+    if (rs && !rs.disabled) rs.textContent = D().confirm;
     syncStudent();
     // step 1: guidelines (shown before the form; must be acknowledged)
     const lines = (lang === "en" && (R.guidelinesEn || []).length ? R.guidelinesEn : R.guidelines) || [];
@@ -345,22 +374,70 @@
       store.set(KEY, JSON.stringify(o));
     });
 
-    form.addEventListener("submit", async (e) => {
+    // step 2 → step 3: check the form, then show a summary and the ticket price before sending
+    const review = $("#review-step"), formStep = $("#form-step"), revMsg = $("#rev-msg"), revSubmit = $("#rev-submit");
+    const go = (el) => { el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }); el.focus({ preventScroll: true }); };
+    const labelOf = (id) => {
+      const l = $(`label[for="${id}"]`, form);
+      if (!l) return id;
+      const c = l.cloneNode(true);
+      $$("small,.counter", c).forEach((x) => x.remove());
+      return c.textContent.trim();
+    };
+    let pending = null;
+    const collect = () => {
+      const body = Object.fromEntries(new FormData(form));
+      body.lang = lang;
+      body.birth_year = toEn(body.birth_year || "");
+      if (body.ticket !== "student") { body.major = ""; body.university = ""; }
+      return body;
+    };
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
       msg.className = ""; msg.textContent = "";
       if (!C.settings.registration.open) return;
       if (!form.checkValidity()) { form.reportValidity(); return; }
-      const body = Object.fromEntries(new FormData(form));
+      const body = collect();
       if (body.accepted_guidelines !== "yes") { $("#show-guide").click(); return; }
-      body.lang = lang;
-      body.birth_year = toEn(body.birth_year || "");
-      submit.disabled = true; submit.textContent = D().submitting;
+      pending = body;
+      const t = C.settings.registration.tickets.find((x) => x.id === body.ticket) || {};
+      const refI = window.I18N.dyn.fa.referral.indexOf(body.referral);
+      const rows = [
+        [D().fullName, `${body.first_name} ${body.last_name}`],
+        [labelOf("phone"), body.phone, true], [labelOf("email"), body.email, true],
+        [labelOf("birth_year"), body.birth_year && num(body.birth_year)],
+        [D().ticketType, L(t, "label")],
+        [labelOf("major"), body.major], [labelOf("university"), body.university],
+        [labelOf("motivation"), body.motivation], [labelOf("about"), body.about],
+        [labelOf("linkedin"), body.linkedin, true], [labelOf("instagram"), body.instagram, true],
+        [labelOf("referral"), refI >= 0 ? D().referral[refI] : body.referral],
+      ].filter((r) => r[1]);
+      $("#rev-list").innerHTML = rows.map(([k, v, ltr]) => `<div><dt>${esc(k)}</dt><dd${ltr ? ' dir="ltr"' : ""}>${esc(v)}</dd></div>`).join("");
+      $("#rev-price").innerHTML = `<p>${D().priceIs(esc(L(t, "label")), esc(L(t, "price") || D().priceSoon))}</p><small>${D().payNote}</small>`;
+      revMsg.className = ""; revMsg.textContent = "";
+      revSubmit.disabled = false; revSubmit.textContent = D().confirm;
+      formStep.classList.add("hidden");
+      review.classList.remove("hidden");
+      fixDir();
+      go(review);
+    });
+    $("#rev-edit").addEventListener("click", () => {
+      review.classList.add("hidden");
+      formStep.classList.remove("hidden");
+      go(formStep);
+    });
+    revSubmit.addEventListener("click", async () => {
+      if (!pending) return;
+      const body = pending;
+      revMsg.className = ""; revMsg.textContent = "";
+      revSubmit.disabled = true; revSubmit.textContent = D().submitting;
       try {
         const r = await fetch("/api/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
         const j = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(j.error || D().netErr);
         try { localStorage.removeItem(KEY); } catch (er) {}
-        form.outerHTML = `
+        formStep.classList.add("hidden");
+        review.outerHTML = `
           <div class="success" role="status">
             <div class="big">✓</div>
             <h2>${esc(D().okTitle(body.first_name))}</h2>
@@ -369,9 +446,9 @@
           </div>`;
         window.scrollTo({ top: 0, behavior: "smooth" });
       } catch (err) {
-        msg.className = "msg err";
-        msg.textContent = err.message && err.message !== "Failed to fetch" ? err.message : D().netErr;
-        submit.disabled = false; submit.textContent = D().submit;
+        revMsg.className = "msg err";
+        revMsg.textContent = err.message && err.message !== "Failed to fetch" ? err.message : D().netErr;
+        revSubmit.disabled = false; revSubmit.textContent = D().confirm;
       }
     });
   }
