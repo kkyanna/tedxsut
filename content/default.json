@@ -281,6 +281,21 @@
           "cutout": "/assets/img/speakers/2025/pouran-derakhshandeh.webp",
           "instagram": "https://www.instagram.com/pouranderakhshandeh",
           "linkedin": "https://www.linkedin.com/in/pouran-derakhshandeh-13565628"
+        },
+        {
+          "name": "پویا پاک‌نژاد",
+          "nameEn": "Pouya Paknejad",
+          "title": "مجری",
+          "titleEn": "Host",
+          "host": true,
+          "photo": "/assets/img/speakers/2025/pouya-paknejad.jpg",
+          "cutout": "/assets/img/speakers/2025/pouya-paknejad.webp",
+          "youtube": "",
+          "aparat": "",
+          "bio": "",
+          "bioEn": "",
+          "instagram": "https://www.instagram.com/pouyapaknejad",
+          "linkedin": "https://www.linkedin.com/in/pouyapaknejad"
         }
       ],
       "gallery": [
@@ -434,13 +449,13 @@
       "published": true,
       "title": "TEDxSUTWomen 2024",
       "yearFa": "۱۴۰۳",
-      "themeEn": "",
-      "themeFa": "",
+      "themeEn": "From silence to strength",
+      "themeFa": "از سکوت تا قدرت",
       "date": "پنجشنبه ۱۴ تیر ۱۴۰۳",
       "time": "",
       "venue": "دانشگاه صنعتی شریف",
       "mapUrl": "",
-      "intro": "TEDxSUTWomen 2024 با محوریت روایت‌ها و تجربه‌های زنان در دانشگاه صنعتی شریف برگزار شد.",
+      "intro": "TEDxSUTWomen 2024 با تم «از سکوت تا قدرت» و با محوریت روایت‌ها و تجربه‌های زنان در دانشگاه صنعتی شریف برگزار شد.",
       "cover": "/assets/img/gallery/2024/01.jpg",
       "speakers": [
         {
@@ -553,7 +568,8 @@
           "bioEn": "Radio and television presenter, announcer and writer.",
           "cutout": "/assets/img/speakers/2024/mojdeh-lavasani.webp",
           "instagram": "https://www.instagram.com/mozhdeh_lavasani",
-          "linkedin": ""
+          "linkedin": "",
+          "host": true
         }
       ],
       "gallery": [
@@ -663,7 +679,7 @@
       "team": [],
       "venueEn": "Sharif University of Technology",
       "dateEn": "Thursday, July 4, 2024",
-      "introEn": "TEDxSUTWomen 2024, held at Sharif University of Technology, centred on the stories and experiences of women."
+      "introEn": "TEDxSUTWomen 2024, themed \"From silence to strength\", was held at Sharif University of Technology and centred on the stories and experiences of women."
     },
     {
       "id": "2023",

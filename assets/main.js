@@ -185,6 +185,9 @@
   }
   const tickets = () => C.settings.registration.tickets.map((t) => `<div class="ticket"><span>${lang === "en" ? esc(L(t, "label")) + " ticket" : D().ticket + " " + esc(L(t, "label"))}</span><strong>${esc(L(t, "price") || D().priceSoon)}</strong></div>`).join("");
   const faqList = (list) => list.map((f) => `<details><summary>${esc(L(f, "q"))}</summary><p>${esc(L(f, "a"))}</p></details>`).join("");
+  // hosts/MCs are shown with the speakers but not counted as speakers
+  const isHost = (p) => !!p.host || /^(مجری|میزبان)/.test(p.title || "");
+  const talks = (e) => (e.speakers || []).filter((p) => !isHost(p)).length;
   const eventCard = (e) => `
     <a class="ev-card reveal" href="/events/${esc(e.id)}">
       ${e.cover ? `<img src="${esc(e.cover)}" alt="" loading="lazy">` : `<div class="ev-ph" aria-hidden="true"></div>`}
@@ -192,7 +195,7 @@
         <span class="purple">${esc(lang === "fa" && e.yearFa ? e.yearFa : e.id.match(/^\d{4}$/) ? e.id : "")}</span>
         <h3 class="ltr-text">${esc(e.title)}</h3>
         ${e.themeEn || e.themeFa ? `<p>${esc(lang === "fa" ? e.themeFa || e.themeEn : e.themeEn || e.themeFa)}</p>` : ""}
-        <small>${(e.speakers || []).length ? D().spkCount(num(e.speakers.length)) : ""}</small>
+        <small>${talks(e) ? D().spkCount(num(talks(e))) : ""}</small>
       </div>
     </a>`;
   const sec = (title, inner, alt) => `<section${alt ? ' class="alt"' : ""}><div class="wrap"><div class="sec-head reveal"><h2 class="sec-title">${title}</h2></div>${inner}</div></section>`;
@@ -333,6 +336,10 @@
     const form = $("#reg-form");
     const isStudent = $("input[name=ticket]:checked", form)?.value === "student";
     $("#student-fields").classList.toggle("hidden", !isStudent);
+    const picked = !!$("input[name=ticket]:checked", form);
+    const hint = $("#id-hint");
+    hint.classList.toggle("hidden", !picked);
+    hint.textContent = isStudent ? D().idStudent : D().idRegular;
     $$("#student-fields input").forEach((i) => (i.required = isStudent));
   }
 

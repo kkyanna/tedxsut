@@ -286,7 +286,7 @@
         listEditor(e.speakers, {
           title: (s) => [s.name, s.title].filter(Boolean).join(" — "), thumb: "photo", addLabel: "سخنران جدید",
           blank: { name: "", nameEn: "", title: "", titleEn: "", photo: "", bio: "", bioEn: "", instagram: "", linkedin: "", youtube: "", aparat: "" },
-          fields: (s) => [field(s, "name", "نام"), field(s, "nameEn", "Name (English)"), field(s, "title", "عنوان سخنرانی / حوزه"), field(s, "titleEn", "Talk title (English)"),
+          fields: (s) => [field(s, "name", "نام"), field(s, "nameEn", "Name (English)"), field(s, "title", "عنوان سخنرانی / حوزه"), field(s, "host", "مجری / میزبان رویداد است (در تعداد سخنرانان شمرده نمی‌شود)", "bool", { wide: true }), field(s, "titleEn", "Talk title (English)"),
             field(s, "photo", "عکس (عمودی ۴:۵)", "image", { wide: true }), field(s, "cutout", "عکس بدون پس‌زمینه (PNG/WebP شفاف — اختیاری؛ اگر باشد به سبک پوستر نمایش داده می‌شود)", "image", { wide: true }), field(s, "bio", "معرفی کوتاه (با بردن موس روی عکس نمایش داده می‌شود)", "textarea"), field(s, "bioEn", "Short bio (English)", "textarea"), field(s, "instagram", "اینستاگرام (کلیک روی کارت سخنران به این صفحه می‌رود)", "url"), field(s, "linkedin", "لینکدین (اگر اینستاگرام نباشد، کلیک روی کارت به لینکدین می‌رود)", "url"), field(s, "youtube", "لینک سخنرانی در یوتیوب (دکمه‌ی «تماشای سخنرانی در یوتیوب»)", "url"), field(s, "aparat", "لینک آپارات (اختیاری)", "url")],
         })),
       h("div", { class: "box" }, h("h3", {}, "گالری"), gal,

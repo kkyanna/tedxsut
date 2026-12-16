@@ -152,7 +152,7 @@ P["register.html"] = head("ثبت‌نام | TEDxSUT", "Register | TEDxSUT", "ف
           <div><label for="major" data-i18n="reg.major">رشته</label><input id="major" name="major" maxlength="100"></div>
           <div><label for="university" data-i18n="reg.uni">محل تحصیل</label><input id="university" name="university" maxlength="100" placeholder="مثلا دانشگاه صنعتی شریف" data-i18n-ph="ph.uni"></div>
         </div>
-        <p class="hint" data-i18n="reg.student.hint">ممکن است ارائه‌ی کارت دانشجویی معتبر هنگام ورود درخواست شود.</p>
+        <p class="hint hidden" id="id-hint"></p>
       </fieldset>
       <fieldset>
         <legend data-i18n="reg.you">درباره‌ی شما</legend>
